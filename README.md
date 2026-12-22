@@ -39,7 +39,7 @@ If you change the name, the first letter "o" in it becomes the marble.
 
 ## News about Haiti
 
-Under **Haiti**, new posts appear by themselves every four hours. A scheduled task in Claude looks for news, reads the reports, writes a post in `content/haiti` and publishes it. Every post says that it was written with AI.
+Under **Haiti**, new posts appear by themselves every four hours. A scheduled task in Claude looks for news, reads the reports, writes a post in `content/haiti` and publishes it. Posts are signed “Mondovelle”.
 
 - **The rules** for these posts are in `content/haiti/RULES.md`. A program checks each post (`lib/haiti.mjs`): at least two different sources, one of them trusted, no copied passages, no repetition. A post that fails is not shown.
 - **Photos** come from the list `content/haiti/photos.json`, with captions that say what is shown and when.

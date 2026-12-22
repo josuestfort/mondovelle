@@ -40,6 +40,7 @@ Posts in this folder are written automatically, several times a day, and go onli
 - No addresses, routes or positions that could put anyone in danger.
 - Health: say what the health authorities say. No advice of our own.
 - Mondovelle has no reporter in Haiti. Never write as if it had one.
+- A post says nothing about how it was made. It never claims that a person wrote or checked it, and it names no author.
 
 ## 5. Photo
 
