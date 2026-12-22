@@ -52,7 +52,7 @@
   "licUrl": "https://creativecommons.org/licenses/by/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Ilocos_Norte_Bangui_Windmills_LVS.jpg",
   "section": "environment",
-  "when": "wind (farm|power|turbine|energy)|offshore wind|philippine",
+  "when": "wind (farms?|power|turbines?|energy)|offshore wind",
   "pos": "60% 40%",
   "rank": 3
  },
@@ -71,9 +71,10 @@
   "licUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:LOC_Main_Reading_Room_Highsmith.jpg",
   "section": "politics",
-  "when": "library of congress|copyright office|\\blibrar(y|ies)\\b|archives?\\b",
+  "when": "library of congress|copyright office|\\blibrar(y|ies)\\b",
   "pos": "50% 55%",
-  "rank": 2
+  "rank": 2,
+  "title": true
  },
  {
   "id": "brasilia",
@@ -89,9 +90,10 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
   "page": "https://commons.wikimedia.org/wiki/File:National_Congress_of_Brazil.jpg",
   "section": "politics",
-  "when": "brazil|brasil",
+  "when": "\\bbrazil(ian)?s?\\b|bras[ií]lia",
   "pos": "50% 62%",
-  "rank": 2
+  "rank": 3,
+  "near": "bras[ií]lia"
  },
  {
   "id": "howe",
@@ -108,7 +110,7 @@
   "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Gordie_Howe_International_Bridge_-_July_2026.jpg",
   "section": "politics",
-  "when": "gordie howe|windsor, ont|canad(a|ian)",
+  "when": "gordie howe|windsor, ont|detroit river",
   "pos": "55% 40%",
   "rank": 3
  },
@@ -127,7 +129,7 @@
   "licUrl": "https://creativecommons.org/licenses/by/4.0/",
   "page": "https://commons.wikimedia.org/wiki/File:ESO-VLT-Laser-phot-33a-07.jpg",
   "section": "science",
-  "when": "planets?\\b|galax|milky way|telescope|astronom|\\bstars?\\b",
+  "when": "galax(y|ies)|milky way|telescopes?|astronom|night sky|dark matter|supernova",
   "pos": "50% 35%",
   "rank": 2
  },
@@ -146,9 +148,10 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Libraria_Carturesti_Carusel_-_Interior_ziua.jpg",
   "section": "culture",
-  "when": "\\bbooks?\\b|novels?\\b|bookstore|authors?\\b",
+  "when": "\\bbooks?\\b|\\bnovels?\\b|bookstores?",
   "pos": "50% 50%",
-  "rank": 2
+  "rank": 2,
+  "title": true
  },
  {
   "id": "polarbear",
@@ -165,7 +168,7 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Polar_Bear_AdF.jpg",
   "section": "environment",
-  "when": "polar bear|arctic|iceland|greenland",
+  "when": "polar bears?|\\barctic\\b|greenland",
   "pos": "45% 45%",
   "rank": 3
  },
@@ -183,9 +186,10 @@
   "licUrl": "https://creativecommons.org/licenses/by/2.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Huangpu_Park_20124-Shanghai_(32208802494).jpg",
   "section": "world",
-  "when": "china|chinese|beijing|shanghai",
+  "when": "\\bchina\\b|\\bchinese\\b|beijing|shanghai",
   "pos": "50% 55%",
-  "rank": 3
+  "rank": 3,
+  "near": "shanghai"
  },
  {
   "id": "market",
@@ -201,9 +205,10 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Westside_Market_in_Manhattan,_NYC_IMG_5615.JPG",
   "section": "world",
-  "when": "food label|ultra-processed|supermarket|grocer|food (price|industry)|snack",
+  "when": "food labels?|ultra-processed|supermarkets?|grocer(y|ies)|food (prices?|industry)|\\bsnacks?\\b",
   "pos": "50% 75%",
-  "rank": 3
+  "rank": 3,
+  "title": true
  },
  {
   "id": "quito",
@@ -219,9 +224,10 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
   "page": "https://commons.wikimedia.org/wiki/File:FACHADA_ASAMBLEA_NACIONAL._QUITO,_20_DE_FEBRERO_2020._01.jpg",
   "section": "world",
-  "when": "ecuador|quito",
+  "when": "\\becuador(ian)?\\b|\\bquito\\b",
   "pos": "60% 60%",
-  "rank": 4
+  "rank": 4,
+  "near": "\\bquito\\b"
  },
  {
   "id": "salvador",
@@ -237,9 +243,10 @@
   "licUrl": "https://creativecommons.org/licenses/by/2.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Salvador_BA_(cropped)_2.jpg",
   "section": "world",
-  "when": "latin america|brazilian|bahia",
+  "when": "latin america|\\bbahia\\b|salvador, brazil",
   "pos": "50% 50%",
-  "rank": 2
+  "rank": 1,
+  "near": "salvador, bahia"
  },
  {
   "id": "courtroom",
@@ -255,10 +262,11 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:European_Court_of_Human_Rights,_courtroom,_2014_(cropped).JPG",
   "section": "world",
-  "when": "justice|\\bcourts?\\b|judges?\\b|paralegal|lawyers?\\b|human rights|tribunal",
+  "when": "\\bcourts?\\b|\\bjudges?\\b|paralegals?|\\blawyers?\\b|tribunals?|justice systems?",
   "pos": "50% 45%",
   "plain": true,
-  "rank": 2
+  "rank": 2,
+  "title": true
  },
  {
   "id": "dhaka",
@@ -274,9 +282,10 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:National_Assembly_of_Bangladesh_(10).jpg",
   "section": "world",
-  "when": "bangladesh|dhaka",
+  "when": "bangladesh|\\bdhaka\\b",
   "pos": "50% 60%",
-  "rank": 4
+  "rank": 4,
+  "near": "\\bdhaka\\b"
  },
  {
   "id": "tehran",
@@ -292,9 +301,10 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:North_of_Tehran_Skyline_view.jpg",
   "section": "world",
-  "when": "\\biran|tehran|islamic republic",
+  "when": "\\biran(ian)?s?\\b|\\btehran\\b",
   "pos": "50% 45%",
-  "rank": 4
+  "rank": 4,
+  "near": "\\btehran\\b"
  },
  {
   "id": "capitol",
@@ -310,9 +320,10 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:US_Capitol_east_side.JPG",
   "section": "politics",
-  "when": "congress|senat(e|or)|lawmaker|republican|democrat|house of representatives|shutdown",
+  "when": "\\bcongress(ional|man|woman)?\\b|\\bsenat(e|ors?)\\b|\\blawmakers?\\b|\\brepublicans?\\b|\\bdemocrats?\\b|house of representatives|government shutdown|capitol hill",
   "pos": "50% 60%",
-  "rank": 2
+  "rank": 2,
+  "us": true
  },
  {
   "id": "scotus",
@@ -331,7 +342,8 @@
   "when": "supreme court",
   "pos": "50% 55%",
   "plain": true,
-  "rank": 3
+  "rank": 3,
+  "us": true
  },
  {
   "id": "mixer",
@@ -347,7 +359,7 @@
   "licUrl": "https://creativecommons.org/licenses/by/2.0/",
   "page": "https://commons.wikimedia.org/wiki/File:SSL_SL9000J_(72ch)_@_The_Cutting_Room_Recording_Studios,_NYC.jpg",
   "section": "culture",
-  "when": "\\bmusic\\b|songs?\\b|streaming|spotify|tidal|recording|album",
+  "when": "\\bmusic(ians?|al)?\\b|\\bsongs?\\b|spotify|\\btidal\\b|recording studio|\\balbums?\\b",
   "pos": "50% 50%",
   "rank": 3
  },
@@ -365,10 +377,11 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "page": "https://commons.wikimedia.org/wiki/File:SEG_DVD_430_-_Printed_circuit_board-4276.jpg",
   "section": "business",
-  "when": "tech failure|chips?\\b|semiconductor|gadgets?|electronic device|smart home|computer",
+  "when": "semiconductors?|chipmak|(computer|memory|ai) chips?|electronic devices?|smart home|\\bgadgets?\\b|tech failure",
   "pos": "50% 50%",
   "plain": true,
-  "rank": 2
+  "rank": 2,
+  "title": true
  },
  {
   "id": "servers",
@@ -384,10 +397,11 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Datove_centrum_TCP.jpg",
   "section": "business",
-  "when": "data cent|artificial intelligence|\\bAI\\b|chatbot|cyber|online|internet|open web|digital|software",
+  "when": "data cent(er|re)s?|artificial intelligence|\\bAI\\b|chatbots?|cyber|\\binternet\\b|open web|software|encryption|online (freedom|privacy|safety|rights)|digital (rights|markets?|privacy|repression|communities|competition)",
   "pos": "50% 50%",
   "plain": true,
-  "rank": 2
+  "rank": 2,
+  "title": true
  },
  {
   "id": "jet",
@@ -403,7 +417,7 @@
   "licUrl": "https://creativecommons.org/licenses/by/2.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Wider%C3%B8e,_LN-WEA,_Embraer_E190-E2_@_HEL.jpg",
   "section": "business",
-  "when": "\\bjets?\\b|airlines?|aircraft|airfare|embraer|aviation|airports?|flights?\\b",
+  "when": "\\bairlines?\\b|\\baircraft\\b|\\bairfares?\\b|embraer|\\baviation\\b|\\bairports?\\b|\\bairplanes?\\b|jetliners?|passenger jets?",
   "pos": "45% 50%",
   "rank": 4
  },
@@ -421,10 +435,11 @@
   "licUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:Eccles_Building_(26088200676).jpg",
   "section": "business",
-  "when": "federal reserve|fomc|interest rate|inflation|monetary|discount rate",
+  "when": "federal reserve|\\bfomc\\b|interest rates?|\\binflation\\b|monetary policy|discount rate",
   "pos": "50% 60%",
   "plain": true,
-  "rank": 4
+  "rank": 4,
+  "us": true
  },
  {
   "id": "nyse",
@@ -440,10 +455,11 @@
   "licUrl": "https://creativecommons.org/licenses/by/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange_-_panoramio_(2).jpg",
   "section": "business",
-  "when": "stock|wall street|market|compan|econom|business|bank",
+  "when": "stock (market|exchange|prices?)|wall street|\\bstocks\\b|\\bipos?\\b|shareholders?|\\binvestors?\\b",
   "pos": "50% 45%",
   "plain": true,
-  "rank": 1
+  "rank": 2,
+  "us": true
  },
  {
   "id": "shopping",
@@ -459,10 +475,11 @@
   "licUrl": "https://creativecommons.org/licenses/by/4.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Shopping_online_with_bank_card.jpg",
   "section": "business",
-  "when": "shopp|online shop|free returns|return polic|retail|customers?|credit card|consumer",
+  "when": "\\bshopp(ers?|ing)\\b|free returns|return polic|\\bretail(ers?)?\\b|credit cards?|\\bconsumers?\\b|\\bcustomers?\\b",
   "pos": "55% 55%",
   "plain": true,
-  "rank": 4
+  "rank": 3,
+  "title": true
  },
  {
   "id": "shackleton",
@@ -478,7 +495,7 @@
   "licUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:Shackleton_Crater.jpg",
   "section": "science",
-  "when": "moon base|lunar|crater|moon mission",
+  "when": "moon base|lunar (base|south|surface|crater|return|landing)|shackleton",
   "pos": "60% 50%",
   "rank": 3
  },
@@ -496,9 +513,9 @@
   "licUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:Blue_Ghost_M1_on_the_Moon.png",
   "section": "science",
-  "when": "moon mission|lunar (dust|lander|night)|private.{0,12}moon",
+  "when": "moon missions?|lunar (dust|landers?|night)|private.{0,12}moon",
   "pos": "50% 40%",
-  "rank": 1
+  "rank": 2
  },
  {
   "id": "mcc",
@@ -532,9 +549,9 @@
   "licUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg",
   "section": "science",
-  "when": "space station|starliner|astronaut|spacecraft|space exploration",
+  "when": "space station|starliner|\\bastronauts?\\b|crew dragon|spacecraft",
   "pos": "50% 50%",
-  "rank": 2
+  "rank": 3
  },
  {
   "id": "astana",
@@ -550,10 +567,11 @@
   "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Astana_Esil_view.jpg",
   "section": "science",
-  "when": "kazakhstan|astana",
+  "when": "kazakhstan|\\bastana\\b",
   "pos": "50% 60%",
   "plain": true,
-  "rank": 4
+  "rank": 4,
+  "near": "\\bastana\\b"
  },
  {
   "id": "exomoon",
@@ -569,7 +587,7 @@
   "licUrl": "https://creativecommons.org/licenses/by/4.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Exomoon_Kepler-1625b-I_orbiting_its_planet_(artist%E2%80%99s_impression).tiff",
   "section": "science",
-  "when": "exomoon|exoplanet|alien life",
+  "when": "exomoons?|exoplanets?|alien life",
   "pos": "60% 60%",
   "rank": 4
  },
@@ -586,7 +604,7 @@
   "licUrl": "https://creativecommons.org/licenses/by/2.0/",
   "page": "https://commons.wikimedia.org/wiki/File:SpaceX_Starship_ignition_during_IFT-5.jpg",
   "section": "science",
-  "when": "starship|spacex|rocket|launch(es|ed)?\\b",
+  "when": "\\bstarship\\b|spacex|\\brockets?\\b|falcon 9|liftoff",
   "pos": "50% 62%",
   "plain": true,
   "rank": 4
@@ -605,7 +623,7 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Underwater_World.jpg",
   "section": "environment",
-  "when": "reefs?\\b|coral|\\bfish\\b|marine|ocean|seafood",
+  "when": "\\breefs?\\b|\\bcorals?\\b|\\bfish(es|eries)?\\b|marine (life|reserves?|parks?)|\\boceans?\\b|seafood",
   "pos": "50% 55%",
   "rank": 3
  },
@@ -623,7 +641,7 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Kilimanjaro_from_Amboseli.jpg",
   "section": "environment",
-  "when": "maasai|masai|kenya|tanzania|serengeti|savanna|grassland|africa",
+  "when": "maasai|masai|\\bkenyan?s?\\b|tanzania|serengeti|\\bsavannas?\\b",
   "pos": "60% 60%",
   "rank": 3
  },
@@ -641,7 +659,7 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Uncompahgre_peak.jpg",
   "section": "environment",
-  "when": "colorado|san juan|shrew|rocky mountain",
+  "when": "\\bcolorado\\b|san juan mountains|rocky mountains?",
   "pos": "50% 60%",
   "rank": 4
  },
@@ -659,7 +677,7 @@
   "licUrl": "https://creativecommons.org/licenses/by/2.5/",
   "page": "https://commons.wikimedia.org/wiki/File:Flycatcher1.jpg",
   "section": "environment",
-  "when": "gal[aá]pagos|flycatcher|\\bbirds?\\b",
+  "when": "gal[aá]pagos|flycatchers?",
   "pos": "40% 45%",
   "rank": 4
  },
@@ -677,9 +695,9 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Amazon17_(5641020319).jpg",
   "section": "environment",
-  "when": "amazon(?!\\.com)|rainforest|deforest|\\bforests?\\b|rivers?\\b|indigenous",
+  "when": "\\bamazon(ia|ian)? (rainforest|basin|river|forest|region|deforest)|\\bamazonia\\b|\\bmanaus\\b|in the amazon\\b",
   "pos": "50% 60%",
-  "rank": 2
+  "rank": 3
  },
  {
   "id": "harvest",
@@ -695,9 +713,10 @@
   "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Corn_combine_harvest_with_grain_cart-4.jpg",
   "section": "environment",
-  "when": "\\bfarm|harvest|\\bcrops?\\b|\\bcorn\\b|wheat|agricultur|soil|fertilizer",
+  "when": "(?<!wind )(?<!solar )\\bfarm(s|ers?|ing|land)?\\b|\\bharvests?\\b|\\bcrops?\\b|\\bcorn\\b|\\bwheat\\b|agricultur|\\bsoils?\\b|fertili[sz]ers?",
   "pos": "55% 45%",
-  "rank": 2
+  "rank": 2,
+  "title": true
  },
  {
   "id": "kilauea",
@@ -713,7 +732,7 @@
   "licUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:Episode_4_of_Kilauea's_December_2024_eruption_2025-01-16.jpg",
   "section": "science",
-  "when": "volcan|eruption|lava|k[iī]lauea|hawaii",
+  "when": "k[iī]lauea|\\blava\\b|hawaii.{0,30}(volcan|erupt)|(volcan|erupt).{0,30}hawaii",
   "pos": "35% 50%",
   "rank": 4
  },
@@ -731,7 +750,7 @@
   "licUrl": "https://creativecommons.org/licenses/by/2.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Dramatic_Views_of_Hurricane_Florence_from_the_International_Space_Station_From_9_12_(42828603210)_(cropped).jpg",
   "section": "environment",
-  "when": "hurricane|cyclone|typhoon|storm|floods?\\b|climate|weather",
+  "when": "\\bhurricanes?\\b|\\bcyclones?\\b|\\btyphoons?\\b|tropical storms?",
   "pos": "55% 45%",
   "rank": 3
  },
@@ -749,9 +768,10 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
   "section": "health",
-  "when": "citrus|oranges?\\b|\\bfruit|vitamin",
+  "when": "\\bcitrus\\b|\\boranges\\b|orange (juice|trees?|groves?)|vitamin c\\b",
   "pos": "50% 40%",
-  "rank": 3
+  "rank": 3,
+  "title": true
  },
  {
   "id": "food",
@@ -767,9 +787,10 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "page": "https://commons.wikimedia.org/wiki/File:DIETA_MEDITERRANEA_ITALIA.JPG",
   "section": "health",
-  "when": "\\bfood\\b|\\bdiet|nutrition|\\beat(ing)?\\b|dinner|meals?\\b|obesity",
+  "when": "\\bfoods?\\b|\\bdiets?\\b|nutrition|\\beating\\b|\\bdinner\\b|\\bmeals?\\b|obesity",
   "pos": "45% 55%",
-  "rank": 2
+  "rank": 2,
+  "title": true
  },
  {
   "id": "sacramento",
@@ -785,9 +806,11 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Sacramento,-California---State-Capitol.jpg",
   "section": "politics",
-  "when": "california|sacramento",
+  "when": "\\bcalifornia\\b|sacramento",
   "pos": "50% 40%",
-  "rank": 3
+  "rank": 3,
+  "near": "sacramento",
+  "us": true
  },
  {
   "id": "columbia",
@@ -805,7 +828,9 @@
   "section": "politics",
   "when": "south carolina",
   "pos": "50% 45%",
-  "rank": 4
+  "rank": 4,
+  "near": "columbia, south carolina",
+  "us": true
  },
  {
   "id": "stethoscope",
@@ -821,7 +846,7 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "page": "https://commons.wikimedia.org/wiki/File:2023_Stetoskop.jpg",
   "section": "health",
-  "when": "health (insurance|care|plan)|medicaid|medicare|insur|doctors?\\b|patients?\\b|medical",
+  "when": "health (insurance|care|plans?|coverage|policy)|healthcare|medicaid|medicare|\\binsurers?\\b|\\bdoctors?\\b|\\bpatients?\\b|\\bphysicians?\\b|medical (care|costs?|bills?|debt)",
   "pos": "60% 55%",
   "plain": true,
   "rank": 2
@@ -840,7 +865,7 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Thailand_Nonthaburi_%E0%B8%A8%E0%B8%B9%E0%B8%99%E0%B8%A2%E0%B9%8C%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%9E%E0%B8%97%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%B1%E0%B8%8D%E0%B8%8D%E0%B8%B2%E0%B8%99%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%A0%E0%B8%B4%E0%B8%81%E0%B8%82%E0%B8%B8_%E0%B8%8A%E0%B8%A5%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B2%E0%B8%99_(%E0%B8%98%E0%B8%B1%E0%B8%99%E0%B8%A7%E0%B8%B2%E0%B8%84%E0%B8%A1_2022)_operating_room.jpg",
   "section": "health",
-  "when": "surger(y|ies)|hospitals?\\b|surgeon|\\bclinic|bowel|disease",
+  "when": "\\bsurger(y|ies)\\b|\\bsurgeons?\\b|operating rooms?|\\bhospitals?\\b",
   "pos": "50% 45%",
   "plain": true,
   "rank": 3
@@ -859,7 +884,7 @@
   "licUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:Smallpox_vaccine.jpg",
   "section": "health",
-  "when": "vaccin|outbreak|virus|pharma|medicines?\\b",
+  "when": "\\bvaccin|\\bmeasles\\b|\\boutbreaks?\\b|\\bflu (shots?|season)\\b|immuni[sz]ation",
   "pos": "55% 55%",
   "plain": true,
   "rank": 3
@@ -878,9 +903,11 @@
   "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Detroit_Skyline_from_Windsor_2025-09-01.jpg",
   "section": "culture",
-  "when": "detroit|michigan",
+  "when": "\\bdetroit\\b|\\bmichigan\\b",
   "pos": "60% 65%",
-  "rank": 4
+  "rank": 4,
+  "near": "\\bdetroit\\b",
+  "us": true
  },
  {
   "id": "blueridge",
@@ -896,9 +923,9 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Blue_Ridge_Parkway_Sunset_(43691100).jpeg",
   "section": "culture",
-  "when": "appalachia|blue ridge|pentecostal|church|north carolina|virginia",
+  "when": "appalachia|blue ridge|north carolina|west virginia",
   "pos": "50% 60%",
-  "rank": 2
+  "rank": 3
  },
  {
   "id": "sumidero",
@@ -914,9 +941,10 @@
   "licUrl": "https://creativecommons.org/licenses/by/4.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Canyon_sumidero_entrada.jpg",
   "section": "culture",
-  "when": "mexic|chiapas|zapatist|marcos",
+  "when": "\\bchiapas\\b|(?<!new )\\bmexic(o|ans?)\\b|zapatist",
   "pos": "50% 45%",
-  "rank": 3
+  "rank": 3,
+  "near": "sumidero|chiapas"
  },
  {
   "id": "controller",
@@ -932,9 +960,10 @@
   "licUrl": "",
   "page": "https://commons.wikimedia.org/wiki/File:SNES-Controller-in-Hand.jpg",
   "section": "culture",
-  "when": "video games?|gaming|gamers?|game console",
+  "when": "video games?|\\bgaming\\b|\\bgamers?\\b|game consoles?|grand theft auto",
   "pos": "50% 40%",
-  "rank": 3
+  "rank": 3,
+  "title": true
  },
  {
   "id": "stadium",
@@ -950,9 +979,10 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Allianz_Arena_2008-02-09.jpg",
   "section": "culture",
-  "when": "football|soccer|world cup|olympic|\\bleague\\b|stadium|championship|final\\b",
+  "when": "\\bsoccer\\b|football (clubs?|match|leagues?|fans?)|world cup|\\bstadiums?\\b|bundesliga|champions league",
   "pos": "50% 50%",
-  "rank": 2
+  "rank": 2,
+  "title": true
  },
  {
   "id": "citadelle",
@@ -968,9 +998,10 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Citadelle_Laferri%C3%A8re.jpg",
   "section": "world",
-  "when": "hait(i|ian)|port-au-prince",
+  "when": "\\bhait(i|ians?)\\b|port-au-prince|cap-ha[iï]tien",
   "pos": "50% 45%",
-  "rank": 4
+  "rank": 4,
+  "near": "citadelle|cap-ha[iï]tien"
  },
  {
   "id": "manhattan",
@@ -986,9 +1017,10 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Midtown_Manhattan_Skyline_004_(cropped).jpg",
   "section": "world",
-  "when": "united nations|\\bU\\.?N\\.?\\b|new york|security council|hochul",
+  "when": "united nations|\\bU\\.N\\.|\\bthe UN\\b|\\bnew york(?! times| post| stock| magazine)\\b|security council",
   "pos": "40% 45%",
-  "rank": 3
+  "rank": 3,
+  "near": "manhattan|midtown"
  },
  {
   "id": "malaysia",
@@ -1004,8 +1036,9 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Parliament_House_of_Malaysia_(cropped_4to3_landscape).jpg",
   "section": "politics",
-  "when": "malaysia|kuala lumpur|anwar",
+  "when": "malaysian?s?\\b|kuala lumpur",
   "pos": "50% 60%",
-  "rank": 4
+  "rank": 4,
+  "near": "kuala lumpur"
  }
 ]
