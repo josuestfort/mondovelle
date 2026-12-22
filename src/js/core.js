@@ -67,7 +67,7 @@ export async function weather(c) {
 /* ---- mounting ---- */
 let undo = [];
 async function mountIn(root, keep) { for (const box of $$('[data-mount]', root)) { const n = box.dataset.mount; try { const f = mods[n] || (await import(`./m/${n}.js`)).default, u = await f(box, JSON.parse(box.dataset.props || '{}')); if (typeof u === 'function' && !keep) undo.push(u); box.dataset.ready = ''; } catch (e) { console.error(n, e); } } }
-export async function mountAll(root = $('#page')) { undo.forEach(f => { try { f(); } catch { /* gone */ } }); undo = []; dress(root); await mountIn(root); }
+export async function mountAll(root = $('#page')) { undo.forEach(f => { try { f(); } catch { /* gone */ } }); undo = []; dress(root); views(root); await mountIn(root); }
 /** Relative times, saved marks and finished puzzles. */
 export function dress(root = D) {
   for (const t of $$('time[datetime*=T]', root)) { const m = Math.max(1, Math.round((Date.now() - Date.parse(t.dateTime)) / 6e4)); t.textContent = m < 60 ? `${m} min ago` : m < 1410 ? `${Math.round(m / 60)} hour${Math.round(m / 60) === 1 ? '' : 's'} ago` : m < 2880 ? 'yesterday' : `${Math.round(m / 1440)} days ago`; }
@@ -82,13 +82,23 @@ export const isoToday = () => { const u = A.un(today()); return `${u.y}-${String
 export function finish(game, text, date) { const all = store.get('done', {}), k = date || isoToday(); all[k] = { ...all[k], [game]: text }; const keep = Object.keys(all).sort().slice(-60); store.set('done', Object.fromEntries(keep.map(d => [d, all[d]]))); }
 export function streak(game) { const all = store.get('done', {}); let n = 0; for (let t = today(); ; t = A.addDays(t, -1)) { const u = A.un(t), k = `${u.y}-${String(u.m).padStart(2, '0')}-${String(u.d).padStart(2, '0')}`; if (all[k]?.[game]) n++; else if (t !== today()) return n; if (n > 400) return n; } }
 
+/* ---- how often an article was opened ---- */
+const VIEWS = R.dataset.views, opened = {}, many = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
+const eyes = () => { for (const e of $$('.vw')) { const n = opened[e.dataset.v]; if (n) { $('b', e).textContent = n < 1e4 ? n.toLocaleString('en-US') : many.format(n); e.lastElementChild.textContent = n === 1 ? ' view' : ' views'; e.hidden = false; } } };
+/** Counts this visit, once per article in half an hour, and fills in the numbers beside the eyes. Without views.php on the host the eyes stay hidden. */
+async function views(root) {
+  const ids = [...new Set($$('.vw', root).map(e => e.dataset.v))]; if (PREVIEW || !VIEWS || !ids.length) return; if (D.hidden) await new Promise(r => D.addEventListener('visibilitychange', r, { once: true }));
+  const a = $('[data-open]', root)?.dataset.open, hits = Object.fromEntries(Object.entries(store.get('hits', {})).filter(([, t]) => Date.now() - t < 18e5)), hit = a && !hits[a] ? a : '';
+  try { const r = await fetch(VIEWS, { method: 'POST', body: new URLSearchParams({ hit, ids: ids.join() }) }); Object.assign(opened, (await r.json()).v); if (hit) store.set('hits', { ...hits, [a]: Date.now() }); eyes(); } catch { /* not installed, or offline */ }
+}
+
 /* ---- the reader: stories open over the page, with an address of their own ---- */
 const pages = new Map(), slugOf = h => h.replace(/^#/, ''), rd = $('#reader'), rb = $('.rbody', rd); let under = '', depth = 0, hush = null, title0 = D.title, at0 = '';
 const load = h => { if (!pages.has(h)) pages.set(h, PREVIEW ? all().then(m => m.get(slugOf(h)) || '') : fetch(h).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })); return pages.get(h).then(t => { const d = new DOMParser().parseFromString(t, 'text/html'), m = $('#main', d); if (!m) throw new Error('no page'); return { m, title: m.dataset.title || d.title }; }); };
 let bank; const all = () => bank ||= fetch('data/pages.json').then(r => r.json()).then(l => new Map(l));
 async function read(h) {
   let p; try { p = await load(h); } catch { pages.delete(h); if (PREVIEW) announce('That page is not in this preview.'); else location.href = h; return false; }
-  hush?.(); if (!rd.open) { title0 = D.title; rd.showModal(); } rb.replaceChildren(...[...D.importNode(p.m, true).childNodes]); rd.setAttribute('aria-label', p.title.split(' | ')[0]); D.title = p.title; rb.scrollTop = 0; rb.focus({ preventScroll: true }); at0 = h; dress(rb); bar();
+  hush?.(); if (!rd.open) { title0 = D.title; rd.showModal(); } rb.replaceChildren(...[...D.importNode(p.m, true).childNodes]); rd.setAttribute('aria-label', p.title.split(' | ')[0]); D.title = p.title; rb.scrollTop = 0; rb.focus({ preventScroll: true }); at0 = h; dress(rb); views(rb); bar();
   hush = voice($('[data-r=listen]', rd), () => [$('h1', rb).textContent + '.', ...$$('.story .dek,.copy p,.copy li,.copy h2,.copy h3', rb).map(e => e.textContent)]); return true;
 }
 const bar = () => { const h = rb.scrollHeight - rb.clientHeight; $('.rprog i', rd).style.width = (h > 0 ? Math.min(100, rb.scrollTop / h * 100) : 100) + '%'; };

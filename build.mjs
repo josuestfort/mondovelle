@@ -25,24 +25,30 @@ cfg._feeds = feeds; const S = site({ cfg, ed, preview, out });
 // your note for the day: content/note.md, shown only on its own date and the day after
 if (fs.existsSync(path.join(root, 'content/note.md'))) { const n = fm(read('content/note.md')); if (n.body.trim() && n.meta.date && Math.abs(Date.parse(n.meta.date) - ed.T) < 2 * 864e5) { S.note = { html: md(n.body) }; const i = n.meta.link ? ed.ranked.findIndex(s => s.link === n.meta.link || n.meta.link.replace(/\/+$/, '').endsWith('-' + s.id)) : -1; if (i >= 0) { const l = ed.ranked.splice(i, 1, ed.lead)[0]; ed.lead = l; S.picked = true; } } }
 
-X.load(S, root); St.takes(S, root); F.front(S); F.sections(S); St.pages(S); X.pages(S); T.pages(S); G.pages(S); Pl.pages(S); St.credits(S);
+// your newest article is the big cover for a day and a half
+if (!S.picked) { const mine = s => s.own && ed.now - s.t < 36 * 36e5, i = mine(ed.lead) ? -1 : ed.ranked.findIndex(mine); if (i >= 0) { const [s] = ed.ranked.splice(i, 1); ed.ranked.unshift(ed.lead); ed.lead = s; } S.picked = mine(ed.lead); }
+X.load(S, root); St.takes(S, root); F.front(S); F.sections(S); St.pages(S); St.mine(S); X.pages(S); T.pages(S); G.pages(S); Pl.pages(S); St.credits(S);
+const fresh = [...ed.own, ...(S.explainers || [])].sort((a, b) => b.t - a.t);
 
 out('assets/site.css', read('src/css/site.css') + read('src/css/app.css'));
 copy('src/fonts', 'assets'); copy('src/3d', 'assets/3d'); copy('src/js', 'js'); copy('src/img/static', 'assets');
-for (const p of S.used.values()) for (const f of Object.values(p.v)) { const from = path.join(root, p.dir === 'data' ? 'data' : 'src', f), to = path.join(dist, f); if (!fs.existsSync(from)) { console.log('! missing photo ' + f); continue; } fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(from, to); }
+for (const p of S.used.values()) for (const f of [...Object.values(p.v), p.share?.f].filter(Boolean)) { const from = path.join(root, p.dir === 'data' || f === p.share?.f ? 'data' : 'src', f), to = path.join(dist, f); if (!fs.existsSync(from)) { console.log('! missing photo ' + f); continue; } fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(from, to); }
 if (preview) out('data/pages.json', '[\n' + S.bundle.map(p => JSON.stringify(p)).join(',\n') + '\n]');
 out('assets/world.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440"><path d="${read('src/img/world.txt')}"/></svg>`);
 out('data/ask.json', JSON.stringify({ rates: ed.rates, pages: S.pages.filter(p => !p.noindex && !p.front).map(p => [p.title.split(' | ')[0], p.path]), stories: [...ed.stories.map(s => [s.title, s.path, s.srcName]), ...ed.briefs.map(b => [b.text.length > 110 ? b.text.slice(0, 110).replace(/\s+\S*$/, '…') : b.text, b.path, b.label])] }));
+out('data/ids.json', JSON.stringify([...new Set([...ed.stories, ...ed.own, ...ed.briefs, ...(S.explainers || [])].map(s => s.id).filter(Boolean))])); // what deploy/views.php may count
 out('data/edition.json', JSON.stringify({ id: ed.now, lead: ed.lead.title }));
 if (preview && fs.existsSync(path.join(root, 'test/fixtures/wx.json'))) out('data/wx.json', read('test/fixtures/wx.json'));
 if (!preview) {
   const urls = S.pages.filter(p => !p.noindex), iso = t => new Date(t).toISOString().slice(0, 19) + 'Z';
   out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(p => `<url><loc>${esc(S.abs(p.path))}</loc><lastmod>${iso(p.mod)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-  out('robots.txt', `User-agent: *\nAllow: /\n${cfg.updater ? `Disallow: ${cfg.updater}\n` : ''}\nSitemap: ${S.abs('/sitemap.xml')}\n`);
+  out('robots.txt', `User-agent: *\nAllow: /\n${[cfg.updater, cfg.views].filter(Boolean).map(p => `Disallow: ${p}\n`).join('')}\nSitemap: ${S.abs('/sitemap.xml')}\n${ed.own.some(a => ed.now - a.t < 48 * 36e5) ? `Sitemap: ${S.abs('/sitemap-news.xml')}\n` : ''}`);
   if (cfg.adsense.publisherId) out('ads.txt', `google.com, ${cfg.adsense.publisherId}, DIRECT, f08c47fec0942fa0\n`);
   out('manifest.webmanifest', JSON.stringify({ name: cfg.name, short_name: cfg.name, description: cfg.description, start_url: S.file(''), display: 'standalone', background_color: '#ffffff', theme_color: '#ffffff', icons: [192, 512].map(s => ({ src: S.file(`assets/icon-${s}.png`), sizes: `${s}x${s}`, type: 'image/png', purpose: 'any' })) }));
   out('sw.js', read('src/sw.js').replace('__V__', S.v).replace('__BASE__', (cfg.basePath || '').replace(/\/$/, '')));
-  out('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(cfg.name)} explainers</title><link>${esc(S.abs('/explainers/'))}</link><description>${esc(cfg.tagline)}</description><language>en</language>${(S.explainers || []).map(e => `<item><title>${esc(e.title)}</title><link>${esc(S.abs(e.path))}</link><guid>${esc(S.abs(e.path))}</guid><pubDate>${new Date(e.t).toUTCString()}</pubDate><description>${esc(e.desc)}</description></item>`).join('')}</channel></rss>\n`);
+  out('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(cfg.name)}</title><link>${esc(S.abs('/'))}</link><description>${esc(cfg.tagline)}</description><language>en</language>${fresh.slice(0, 40).map(e => `<item><title>${esc(e.title)}</title><link>${esc(S.abs(e.path))}</link><guid>${esc(S.abs(e.path))}</guid><pubDate>${new Date(e.t).toUTCString()}</pubDate><description>${esc(e.desc || e.text)}</description></item>`).join('')}</channel></rss>\n`);
+  // Google News reads this one: your own articles of the last two days
+  const recent = ed.own.filter(a => ed.now - a.t < 48 * 36e5); if (recent.length) out('sitemap-news.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${recent.map(a => `<url><loc>${esc(S.abs(a.path))}</loc><news:news><news:publication><news:name>${esc(cfg.name)}</news:name><news:language>${(a.lang || 'en').slice(0, 2)}</news:language></news:publication><news:publication_date>${iso(a.t)}</news:publication_date><news:title>${esc(a.title)}</news:title></news:news></url>`).join('\n')}\n</urlset>\n`);
 }
 const kb = n => (n / 1024).toFixed(1) + ' KB', idx = path.join(dist, 'index.html');
 console.log(`${S.pages.length} pages, front page ${kb(fs.statSync(idx).size)}, ${ed.stories.length} stories, ${ed.briefs.length} events, ${S.used.size} photos. ${path.relative(process.cwd(), dist)}/`);

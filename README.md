@@ -4,20 +4,22 @@ A glossy daily news site with photos, converters, calculators and puzzles. It re
 
 ## How it stays up to date
 
-GitHub gathers the news, builds the site twice an hour and leaves the finished pages in the "Live site" release of this repository. One small file on the web host, `update.php`, collects them. No passwords are stored anywhere, and nothing has to be uploaded again.
+GitHub gathers the news, builds the site at least twice an hour and leaves the finished pages in the "Live site" release of this repository. One small file on the web host, `update.php`, collects them. No passwords are stored anywhere, and nothing has to be uploaded again.
 
 ## Put it online
 
-1. **Upload one file.** In Bluehost, open the File Manager and go to the folder of mondovelle.com. Upload `deploy/update.php` there. Nothing else from this project belongs in that folder.
-2. **Open it once.** Visit `https://mondovelle.com/update.php` and wait until it says "Mondovelle is online".
+1. **Upload two files.** In Bluehost, open the File Manager and go to the folder of mondovelle.com. Upload `deploy/update.php` and `deploy/views.php` there. Nothing else from this project belongs in that folder.
+2. **Open the first one once.** Visit `https://mondovelle.com/update.php` and wait until it says "Mondovelle is online".
 
-From then on GitHub builds the site at about 7 and 37 minutes past each hour and calls that address. GitHub sometimes runs late or skips a turn. If a call gets lost, the browser of the next reader makes it. If a news source is down, its last good copy is used.
+From then on GitHub builds the site up to four times an hour and calls that address. GitHub often runs late or skips a turn. If a call gets lost, the browser of the next reader makes it. If a news source is down, its last good copy is used.
 
 What `update.php` does in the folder: it writes the site's pages, pictures, styles and browser scripts, adds a marked block at the top of `.htaccess`, and removes files of its own that the site no longer uses. It leaves everything else alone and never writes PHP.
 
+What `views.php` does: it counts how often each article is opened, for the number beside the eye. It counts a reader once per article in half an hour, leaves out search engines and other programs, and keeps nothing about the reader. The counts are in the folder `.htviews`. Without this file the site works as before and shows no eyes. To see whether it works, visit `https://mondovelle.com/views.php`.
+
 **If something looks wrong:** open `update.php` again. It says in plain words what is missing. The log of the latest build is `report.txt` in the "Live site" release.
 
-**Another domain or repository:** change `domain` in `site.config.json` and the two addresses at the top of `deploy/update.php`. **Another host:** any host with PHP 7.4 or newer works the same way. For a host without PHP, run `node build.mjs` and upload the contents of the `dist` folder; set `updater` to `""` first.
+**Another domain or repository:** change `domain` in `site.config.json` and the two addresses at the top of `deploy/update.php`. **Another host:** any host with PHP 7.4 or newer works the same way. For a host without PHP, run `node build.mjs` and upload the contents of the `dist` folder; set `updater` and `views` to `""` first.
 
 ## Fill in `site.config.json`
 
@@ -31,6 +33,7 @@ What `update.php` does in the folder: it writes the site's pages, pictures, styl
 | `analyticsId` | A Google Analytics ID, such as `G-XXXX`. Optional. |
 | `domain` | The site's address. Everything Google sees is built from it. |
 | `updater` | The address of the file that collects new builds on the web host |
+| `views` | The address of the file that counts views on the web host. Set it to `""` to hide the eyes. |
 
 If you change the name, the first letter "o" in it becomes the marble.
 
@@ -43,7 +46,7 @@ Every headline opens on this site, in a reader that slides over the page. How mu
 
 Each story names its author, publisher and license, and links to the original once, at the end. Those credits are a condition of the licenses. Please keep them.
 
-Because the articles belong to their publishers, story pages tell Google not to list them. A site full of copied articles would be marked down, and its tools and explainers with it. To have a story listed, add your own comment: see `content/takes/README.md`.
+Because the articles belong to their publishers, story pages tell Google not to list them. A site full of copied articles would be marked down, and its tools and explainers with it. To have a story listed, add your own comment: see `content/takes/README.md`. Your own articles are listed from the start.
 
 A story stays readable for three weeks.
 
@@ -55,17 +58,17 @@ To add a picture to the library, put it in `src/photos` as `name-480.webp` and `
 
 ## Get found on Google
 
-1. Add the site to [Google Search Console](https://search.google.com/search-console) and submit `sitemap.xml`.
+1. Add the site to [Google Search Console](https://search.google.com/search-console) and submit `sitemap.xml`. Google finds the news sitemap by itself, through `robots.txt`.
 2. Expect the tool pages to bring the first visitors: conversions, countdowns, moon and sun times. New sites rarely rank for breaking news.
-3. Write. Google ranks original work. One good explainer a week will do more than any setting here.
+3. Write. Google ranks original work. One good article or explainer a week will do more than any setting here.
 
 No one can promise a first-page position. What is already in place: a fast page, one clear title and description per page, structured data, a sitemap, clean links between pages, and a phone layout.
 
 ## Switch on the ads
 
-Google does not allow ads on pages of copied or automatic content that nobody has reviewed. For that reason ads here appear on tools, games and explainers, on stories with your own comment, and on the front page only on days when you have written an editor's note.
+Google does not allow ads on pages of copied or automatic content that nobody has reviewed. For that reason ads here appear on tools, games, explainers and your own articles, on stories with your own comment, and on the front page only on days when you have written an editor's note.
 
-1. Publish 15 to 20 explainers of your own first. Google often turns down sites with little original writing.
+1. Publish 15 to 20 articles or explainers of your own first. Google often turns down sites with little original writing.
 2. Apply at [AdSense](https://www.google.com/adsense). Put your ID in `publisherId`, in the form `pub-1234567890123456`. This also creates the `ads.txt` file Google asks for.
 3. When you are approved, create four display ad units and paste their numbers into `slots`.
 4. In AdSense, open Privacy & messaging and turn on the message for European visitors. Google requires a certified consent tool there, and this is the free one.
@@ -74,6 +77,7 @@ Ads on game pages sit well below the board, because Google asks for at least 150
 
 ## Write
 
+- **An article.** See `content/articles/README.md`. Your articles have their own page, a place on the front page, and a sitemap for Google News.
 - **An explainer.** Copy any file in `content/explainers`, rename it (the name becomes the address), and change the title, description, date and text. `icon` picks one of the pictures in `src/3d`; `tone` is blue, orange, green, gold or violet.
 - **Today's note.** Edit `content/note.md`: set the date, write two or three sentences in your own words. Add a story's address after `link:` to put it in the middle of the front page.
 - **Your view on a story.** See `content/takes/README.md`.

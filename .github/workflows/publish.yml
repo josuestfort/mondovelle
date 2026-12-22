@@ -1,9 +1,10 @@
 name: Publish
 
-# Twice an hour: gather the news, build the site, hand it over to the web host.
+# Gather the news, build the site, hand it over to the web host. GitHub skips or delays some of these turns,
+# so there are four an hour in order to get at least two.
 on:
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "7,22,37,52 * * * *"
   push:
     branches: [main]
   workflow_dispatch:
@@ -70,10 +71,10 @@ jobs:
           key: state2-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Keep the day's puzzles
         run: |
-          if [ -n "$(git status --porcelain data/puzzles)" ]; then
+          if [ -n "$(git status --porcelain data/puzzles data/articles.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/puzzles
+            git add data/puzzles; [ -f data/articles.json ] && git add data/articles.json
             git commit -m "Puzzles for $(date -u +%F)"
             git pull --rebase --autostash && git push || echo "::warning::Could not save today's puzzles. The next run will try again."
           fi
