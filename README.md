@@ -30,7 +30,7 @@ What `views.php` does: it counts how often each article is opened, for the numbe
 | `city`, `timezone` | The default city, and when midnight falls for the daily puzzles |
 | `adsense` | See below |
 | `googleSiteVerification` | The code from Google Search Console, if you verify by HTML tag |
-| `analyticsId` | A Google Analytics ID, such as `G-XXXX`. Optional. |
+| `analyticsId` | Your Google tag: `GTM-XXXX` (Tag Manager, with Google Analytics inside it) or `G-XXXX` (Google Analytics alone). Optional. |
 | `domain` | The site's address. Everything Google sees is built from it. |
 | `updater` | The address of the file that collects new builds on the web host |
 | `views` | The address of the file that counts views on the web host. Set it to `""` to hide the eyes. |
