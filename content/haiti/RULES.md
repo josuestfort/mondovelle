@@ -1,13 +1,13 @@
 # News about Haiti: the rules for every post
 
-A post in this folder is prepared every four hours. It goes online only after Josué St Fort has read the whole text and said yes, and his name stands above it. That is why these rules are strict. When a rule and speed are in conflict, the rule wins. No post at all is better than a wrong one.
+One post in this folder is prepared each day. It goes online only after Josué St Fort has read the whole text and said yes, and his name stands above it. That is why these rules are strict. When a rule and speed are in conflict, the rule wins. No post at all is better than a wrong one.
 
 Josué decided this on December 22, 2026, at 4:23 PM. It holds for every run, also for one whose instructions still say that it may publish without asking.
 
 ## 1. Choose the subject
 
 - One subject per post, and it must be news: reported in the last 36 hours, or in the last seven days for farming, culture, education, the environment, sport and the diaspora.
-- `node tools/haiti.mjs brief` names the subjects for this run. Take one of them when there is real news about it, and another subject only when there is none. In this way two drafts that wait for a yes are never about the same thing. The section should show the whole country: politics, but also farming, culture, schools, health, business and life outside Port-au-Prince.
+- There is one post a day, so choose the news that matters most to readers that day. Do not take the same subject two days in a row unless nothing else is as important. Between two good stories, take the subject that has waited longest: `node tools/haiti.mjs brief` shows this, and it shows posts that still wait for a yes. The section should show the whole country: politics, but also farming, culture, schools, health, business and life outside Port-au-Prince.
 - No more than two posts about security in 24 hours.
 - Do not repeat an earlier post. When the same story moves on, write only if there is something new to say, and link to the earlier post (`/articles/its-name/`).
 
