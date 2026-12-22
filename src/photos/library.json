@@ -1,0 +1,1011 @@
+[
+ {
+  "id": "frog",
+  "w": 1276,
+  "h": 851,
+  "sizes": [
+   480,
+   960,
+   1280
+  ],
+  "alt": "Wallace’s flying frog on a green stem",
+  "by": "Rushenb",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Rhacophorus_nigropalmatus.jpg",
+  "section": "environment",
+  "when": "\\bfrogs?\\b|amphibian|toad",
+  "pos": "50% 45%",
+  "rank": 3
+ },
+ {
+  "id": "earthset",
+  "w": 1278,
+  "h": 851,
+  "sizes": [
+   480,
+   960,
+   1280
+  ],
+  "alt": "The Earth setting behind the Moon, photographed by the Artemis II crew",
+  "by": "NASA",
+  "lic": "Public domain",
+  "licUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Earthset_(art002e009288).jpg",
+  "section": "science",
+  "when": "artemis ii|moon joy|earthrise|earth from space",
+  "pos": "60% 60%",
+  "rank": 3
+ },
+ {
+  "id": "wind",
+  "w": 1278,
+  "h": 787,
+  "sizes": [
+   480,
+   960,
+   1280
+  ],
+  "alt": "Wind turbines along the shore at Bangui in the Philippines",
+  "by": "Luke Vlog Series",
+  "lic": "CC BY 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Ilocos_Norte_Bangui_Windmills_LVS.jpg",
+  "section": "environment",
+  "when": "wind (farm|power|turbine|energy)|offshore wind|philippine",
+  "pos": "60% 40%",
+  "rank": 3
+ },
+ {
+  "id": "loc",
+  "w": 1276,
+  "h": 851,
+  "sizes": [
+   480,
+   960,
+   1280
+  ],
+  "alt": "The main reading room of the Library of Congress",
+  "by": "Carol M. Highsmith",
+  "lic": "Public domain",
+  "licUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:LOC_Main_Reading_Room_Highsmith.jpg",
+  "section": "politics",
+  "when": "library of congress|copyright office|\\blibrar(y|ies)\\b|archives?\\b",
+  "pos": "50% 55%",
+  "rank": 2
+ },
+ {
+  "id": "brasilia",
+  "w": 1136,
+  "h": 681,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "Brazil’s National Congress in Brasília",
+  "by": "Marcelo Jorge Vieira",
+  "lic": "CC BY-SA 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:National_Congress_of_Brazil.jpg",
+  "section": "politics",
+  "when": "brazil|brasil",
+  "pos": "50% 62%",
+  "rank": 2
+ },
+ {
+  "id": "howe",
+  "w": 1278,
+  "h": 617,
+  "sizes": [
+   480,
+   960,
+   1280
+  ],
+  "alt": "The Gordie Howe International Bridge between Detroit and Windsor",
+  "by": "WMrapids",
+  "lic": "CC0",
+  "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Gordie_Howe_International_Bridge_-_July_2026.jpg",
+  "section": "politics",
+  "when": "gordie howe|windsor, ont|canad(a|ian)",
+  "pos": "55% 40%",
+  "rank": 3
+ },
+ {
+  "id": "milkyway",
+  "w": 1278,
+  "h": 849,
+  "sizes": [
+   480,
+   960,
+   1280
+  ],
+  "alt": "The Milky Way above the Very Large Telescope in Chile",
+  "by": "ESO/Y. Beletsky",
+  "lic": "CC BY 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:ESO-VLT-Laser-phot-33a-07.jpg",
+  "section": "science",
+  "when": "planets?\\b|galax|milky way|telescope|astronom|\\bstars?\\b",
+  "pos": "50% 35%",
+  "rank": 2
+ },
+ {
+  "id": "books",
+  "w": 1266,
+  "h": 851,
+  "sizes": [
+   480,
+   960,
+   1280
+  ],
+  "alt": "Inside the Cărturești Carusel bookstore in Bucharest",
+  "by": "Mihai Petre",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Libraria_Carturesti_Carusel_-_Interior_ziua.jpg",
+  "section": "culture",
+  "when": "\\bbooks?\\b|novels?\\b|bookstore|authors?\\b",
+  "pos": "50% 50%",
+  "rank": 2
+ },
+ {
+  "id": "polarbear",
+  "w": 1278,
+  "h": 851,
+  "sizes": [
+   480,
+   960,
+   1280
+  ],
+  "alt": "A polar bear leaping between ice floes",
+  "by": "Arturo de Frias Marques",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Polar_Bear_AdF.jpg",
+  "section": "environment",
+  "when": "polar bear|arctic|iceland|greenland",
+  "pos": "45% 45%",
+  "rank": 3
+ },
+ {
+  "id": "shanghai",
+  "w": 956,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "The skyline of Shanghai",
+  "by": "xiquinhosilva",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Huangpu_Park_20124-Shanghai_(32208802494).jpg",
+  "section": "world",
+  "when": "china|chinese|beijing|shanghai",
+  "pos": "50% 55%",
+  "rank": 3
+ },
+ {
+  "id": "market",
+  "w": 958,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "Fruit and vegetables outside a grocery store in New York",
+  "by": "Billy Hathorn",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Westside_Market_in_Manhattan,_NYC_IMG_5615.JPG",
+  "section": "world",
+  "when": "food label|ultra-processed|supermarket|grocer|food (price|industry)|snack",
+  "pos": "50% 75%",
+  "rank": 3
+ },
+ {
+  "id": "quito",
+  "w": 958,
+  "h": 466,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "Quito, the capital of Ecuador",
+  "by": "Asamblea Nacional del Ecuador",
+  "lic": "CC BY-SA 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:FACHADA_ASAMBLEA_NACIONAL._QUITO,_20_DE_FEBRERO_2020._01.jpg",
+  "section": "world",
+  "when": "ecuador|quito",
+  "pos": "60% 60%",
+  "rank": 4
+ },
+ {
+  "id": "salvador",
+  "w": 958,
+  "h": 426,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "The coast at Salvador in Bahia, Brazil",
+  "by": "Fotos Gov/Ba",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Salvador_BA_(cropped)_2.jpg",
+  "section": "world",
+  "when": "latin america|brazilian|bahia",
+  "pos": "50% 50%",
+  "rank": 2
+ },
+ {
+  "id": "courtroom",
+  "w": 902,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "The courtroom of the European Court of Human Rights",
+  "by": "Adrian Grycuk",
+  "lic": "CC BY-SA 3.0 pl",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:European_Court_of_Human_Rights,_courtroom,_2014_(cropped).JPG",
+  "section": "world",
+  "when": "justice|\\bcourts?\\b|judges?\\b|paralegal|lawyers?\\b|human rights|tribunal",
+  "pos": "50% 45%",
+  "plain": true,
+  "rank": 2
+ },
+ {
+  "id": "dhaka",
+  "w": 958,
+  "h": 592,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "The National Assembly building in Dhaka, Bangladesh",
+  "by": "Saiful Aopu and Nahid Sultan",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:National_Assembly_of_Bangladesh_(10).jpg",
+  "section": "world",
+  "when": "bangladesh|dhaka",
+  "pos": "50% 60%",
+  "rank": 4
+ },
+ {
+  "id": "tehran",
+  "w": 808,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "Northern Tehran below the Alborz mountains",
+  "by": "Ninara",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:North_of_Tehran_Skyline_view.jpg",
+  "section": "world",
+  "when": "\\biran|tehran|islamic republic",
+  "pos": "50% 45%",
+  "rank": 4
+ },
+ {
+  "id": "capitol",
+  "w": 958,
+  "h": 508,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "The United States Capitol",
+  "by": "Martin Falbisoner",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:US_Capitol_east_side.JPG",
+  "section": "politics",
+  "when": "congress|senat(e|or)|lawmaker|republican|democrat|house of representatives|shutdown",
+  "pos": "50% 60%",
+  "rank": 2
+ },
+ {
+  "id": "scotus",
+  "w": 958,
+  "h": 492,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "The US Supreme Court at dusk",
+  "by": "Joe Ravi",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Panorama_of_United_States_Supreme_Court_Building_at_Dusk.jpg",
+  "section": "politics",
+  "when": "supreme court",
+  "pos": "50% 55%",
+  "plain": true,
+  "rank": 3
+ },
+ {
+  "id": "mixer",
+  "w": 958,
+  "h": 636,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "A mixing console in a New York recording studio",
+  "by": "Rebecca Wilson",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:SSL_SL9000J_(72ch)_@_The_Cutting_Room_Recording_Studios,_NYC.jpg",
+  "section": "culture",
+  "when": "\\bmusic\\b|songs?\\b|streaming|spotify|tidal|recording|album",
+  "pos": "50% 50%",
+  "rank": 3
+ },
+ {
+  "id": "pcb",
+  "w": 738,
+  "h": 460,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "A printed circuit board",
+  "by": "Raimond Spekking",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:SEG_DVD_430_-_Printed_circuit_board-4276.jpg",
+  "section": "business",
+  "when": "tech failure|chips?\\b|semiconductor|gadgets?|electronic device|smart home|computer",
+  "pos": "50% 50%",
+  "plain": true,
+  "rank": 2
+ },
+ {
+  "id": "servers",
+  "w": 958,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "A row of server cabinets in a data center",
+  "by": "Eclipse55",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Datove_centrum_TCP.jpg",
+  "section": "business",
+  "when": "data cent|artificial intelligence|\\bAI\\b|chatbot|cyber|online|internet|open web|digital|software",
+  "pos": "50% 50%",
+  "plain": true,
+  "rank": 2
+ },
+ {
+  "id": "jet",
+  "w": 958,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "An Embraer E190-E2 coming in to land",
+  "by": "Valentin Hintikka",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Wider%C3%B8e,_LN-WEA,_Embraer_E190-E2_@_HEL.jpg",
+  "section": "business",
+  "when": "\\bjets?\\b|airlines?|aircraft|airfare|embraer|aviation|airports?|flights?\\b",
+  "pos": "45% 50%",
+  "rank": 4
+ },
+ {
+  "id": "eccles",
+  "w": 938,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "The Federal Reserve’s Eccles Building in Washington",
+  "by": "Federal Reserve",
+  "lic": "Public domain",
+  "licUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Eccles_Building_(26088200676).jpg",
+  "section": "business",
+  "when": "federal reserve|fomc|interest rate|inflation|monetary|discount rate",
+  "pos": "50% 60%",
+  "plain": true,
+  "rank": 4
+ },
+ {
+  "id": "nyse",
+  "w": 958,
+  "h": 636,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "The New York Stock Exchange",
+  "by": "TomasEE",
+  "lic": "CC BY 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange_-_panoramio_(2).jpg",
+  "section": "business",
+  "when": "stock|wall street|market|compan|econom|business|bank",
+  "pos": "50% 45%",
+  "plain": true,
+  "rank": 1
+ },
+ {
+  "id": "shopping",
+  "w": 958,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "Paying for an online order with a bank card",
+  "by": "Bogdan Hoyaux/European Commission",
+  "lic": "CC BY 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Shopping_online_with_bank_card.jpg",
+  "section": "business",
+  "when": "shopp|online shop|free returns|return polic|retail|customers?|credit card|consumer",
+  "pos": "55% 55%",
+  "plain": true,
+  "rank": 4
+ },
+ {
+  "id": "shackleton",
+  "w": 734,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "Shackleton crater at the Moon’s south pole",
+  "by": "NASA/KARI/ASU",
+  "lic": "Public domain",
+  "licUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Shackleton_Crater.jpg",
+  "section": "science",
+  "when": "moon base|lunar|crater|moon mission",
+  "pos": "60% 50%",
+  "rank": 3
+ },
+ {
+  "id": "blueghost",
+  "w": 852,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "The shadow of the Blue Ghost lander on the Moon, with the Earth above",
+  "by": "NASA/Firefly Aerospace",
+  "lic": "Public domain",
+  "licUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Blue_Ghost_M1_on_the_Moon.png",
+  "section": "science",
+  "when": "moon mission|lunar (dust|lander|night)|private.{0,12}moon",
+  "pos": "50% 40%",
+  "rank": 1
+ },
+ {
+  "id": "mcc",
+  "w": 958,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "Mission Control at NASA’s Johnson Space Center",
+  "by": "NASA",
+  "lic": "Public domain",
+  "licUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Mission_control_center.jpg",
+  "section": "science",
+  "when": "mission control|gene kranz|johnson space",
+  "pos": "50% 45%",
+  "rank": 4
+ },
+ {
+  "id": "iss",
+  "w": 958,
+  "h": 636,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "The International Space Station",
+  "by": "NASA",
+  "lic": "Public domain",
+  "licUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg",
+  "section": "science",
+  "when": "space station|starliner|astronaut|spacecraft|space exploration",
+  "pos": "50% 50%",
+  "rank": 2
+ },
+ {
+  "id": "astana",
+  "w": 958,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "Astana, the capital of Kazakhstan",
+  "by": "Dauren Nabijan",
+  "lic": "CC0",
+  "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Astana_Esil_view.jpg",
+  "section": "science",
+  "when": "kazakhstan|astana",
+  "pos": "50% 60%",
+  "plain": true,
+  "rank": 4
+ },
+ {
+  "id": "exomoon",
+  "w": 958,
+  "h": 574,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "An artist’s impression of a moon orbiting a distant planet",
+  "by": "NASA, ESA",
+  "lic": "CC BY 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Exomoon_Kepler-1625b-I_orbiting_its_planet_(artist%E2%80%99s_impression).tiff",
+  "section": "science",
+  "when": "exomoon|exoplanet|alien life",
+  "pos": "60% 60%",
+  "rank": 4
+ },
+ {
+  "id": "starship",
+  "w": 596,
+  "h": 638,
+  "sizes": [
+   480
+  ],
+  "alt": "A SpaceX Starship lifting off from Texas",
+  "by": "Steve Jurvetson",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:SpaceX_Starship_ignition_during_IFT-5.jpg",
+  "section": "science",
+  "when": "starship|spacex|rocket|launch(es|ed)?\\b",
+  "pos": "50% 62%",
+  "plain": true,
+  "rank": 4
+ },
+ {
+  "id": "reef",
+  "w": 958,
+  "h": 538,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "Fish above a coral reef",
+  "by": "Fascinating Universe",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Underwater_World.jpg",
+  "section": "environment",
+  "when": "reefs?\\b|coral|\\bfish\\b|marine|ocean|seafood",
+  "pos": "50% 55%",
+  "rank": 3
+ },
+ {
+  "id": "kilimanjaro",
+  "w": 954,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "Acacias on the savanna below Kilimanjaro",
+  "by": "Sergey Pesterev",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Kilimanjaro_from_Amboseli.jpg",
+  "section": "environment",
+  "when": "maasai|masai|kenya|tanzania|serengeti|savanna|grassland|africa",
+  "pos": "60% 60%",
+  "rank": 3
+ },
+ {
+  "id": "sanjuan",
+  "w": 852,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "Uncompahgre Peak in Colorado’s San Juan Mountains",
+  "by": "Gregstoner88",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Uncompahgre_peak.jpg",
+  "section": "environment",
+  "when": "colorado|san juan|shrew|rocky mountain",
+  "pos": "50% 60%",
+  "rank": 4
+ },
+ {
+  "id": "flycatcher",
+  "w": 852,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "A male flycatcher in the Galápagos Islands",
+  "by": "Thomas O’Neil",
+  "lic": "CC BY 2.5",
+  "licUrl": "https://creativecommons.org/licenses/by/2.5/",
+  "page": "https://commons.wikimedia.org/wiki/File:Flycatcher1.jpg",
+  "section": "environment",
+  "when": "gal[aá]pagos|flycatcher|\\bbirds?\\b",
+  "pos": "40% 45%",
+  "rank": 4
+ },
+ {
+  "id": "amazon",
+  "w": 958,
+  "h": 636,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "Flooded forest along the Amazon near Manaus",
+  "by": "CIAT",
+  "lic": "CC BY-SA 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Amazon17_(5641020319).jpg",
+  "section": "environment",
+  "when": "amazon(?!\\.com)|rainforest|deforest|\\bforests?\\b|rivers?\\b|indigenous",
+  "pos": "50% 60%",
+  "rank": 2
+ },
+ {
+  "id": "harvest",
+  "w": 852,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "A combine unloading corn during the harvest",
+  "by": "Wikideas1",
+  "lic": "CC0",
+  "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Corn_combine_harvest_with_grain_cart-4.jpg",
+  "section": "environment",
+  "when": "\\bfarm|harvest|\\bcrops?\\b|\\bcorn\\b|wheat|agricultur|soil|fertilizer",
+  "pos": "55% 45%",
+  "rank": 2
+ },
+ {
+  "id": "kilauea",
+  "w": 852,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "Lava fountains at Kīlauea in Hawaii",
+  "by": "USGS/K. Lynn",
+  "lic": "Public domain",
+  "licUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Episode_4_of_Kilauea's_December_2024_eruption_2025-01-16.jpg",
+  "section": "science",
+  "when": "volcan|eruption|lava|k[iī]lauea|hawaii",
+  "pos": "35% 50%",
+  "rank": 4
+ },
+ {
+  "id": "hurricane",
+  "w": 934,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "A hurricane seen from the International Space Station",
+  "by": "NASA Goddard",
+  "lic": "CC BY 2.0",
+  "licUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Dramatic_Views_of_Hurricane_Florence_from_the_International_Space_Station_From_9_12_(42828603210)_(cropped).jpg",
+  "section": "environment",
+  "when": "hurricane|cyclone|typhoon|storm|floods?\\b|climate|weather",
+  "pos": "55% 45%",
+  "rank": 3
+ },
+ {
+  "id": "oranges",
+  "w": 958,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "An orange, whole and halved",
+  "by": "Ivar Leidus",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg",
+  "section": "health",
+  "when": "citrus|oranges?\\b|\\bfruit|vitamin",
+  "pos": "50% 40%",
+  "rank": 3
+ },
+ {
+  "id": "food",
+  "w": 920,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "A table with fruit, bread and vegetables",
+  "by": "G.steph.rocket",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:DIETA_MEDITERRANEA_ITALIA.JPG",
+  "section": "health",
+  "when": "\\bfood\\b|\\bdiet|nutrition|\\beat(ing)?\\b|dinner|meals?\\b|obesity",
+  "pos": "45% 55%",
+  "rank": 2
+ },
+ {
+  "id": "sacramento",
+  "w": 928,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "The California State Capitol in Sacramento",
+  "by": "Andre m",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Sacramento,-California---State-Capitol.jpg",
+  "section": "politics",
+  "when": "california|sacramento",
+  "pos": "50% 40%",
+  "rank": 3
+ },
+ {
+  "id": "columbia",
+  "w": 852,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "The South Carolina State House in Columbia",
+  "by": "HaloMasterMind",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:South_Carolina_State_House.JPG",
+  "section": "politics",
+  "when": "south carolina",
+  "pos": "50% 45%",
+  "rank": 4
+ },
+ {
+  "id": "stethoscope",
+  "w": 934,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "A stethoscope",
+  "by": "Jacek Halicki",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:2023_Stetoskop.jpg",
+  "section": "health",
+  "when": "health (insurance|care|plan)|medicaid|medicare|insur|doctors?\\b|patients?\\b|medical",
+  "pos": "60% 55%",
+  "plain": true,
+  "rank": 2
+ },
+ {
+  "id": "surgery",
+  "w": 852,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "An operating room",
+  "by": "Chainwit.",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Thailand_Nonthaburi_%E0%B8%A8%E0%B8%B9%E0%B8%99%E0%B8%A2%E0%B9%8C%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%9E%E0%B8%97%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%B1%E0%B8%8D%E0%B8%8D%E0%B8%B2%E0%B8%99%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%A0%E0%B8%B4%E0%B8%81%E0%B8%82%E0%B8%B8_%E0%B8%8A%E0%B8%A5%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B2%E0%B8%99_(%E0%B8%98%E0%B8%B1%E0%B8%99%E0%B8%A7%E0%B8%B2%E0%B8%84%E0%B8%A1_2022)_operating_room.jpg",
+  "section": "health",
+  "when": "surger(y|ies)|hospitals?\\b|surgeon|\\bclinic|bowel|disease",
+  "pos": "50% 45%",
+  "plain": true,
+  "rank": 3
+ },
+ {
+  "id": "vaccine",
+  "w": 958,
+  "h": 634,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "A vial of vaccine with a syringe",
+  "by": "James Gathany/CDC",
+  "lic": "Public domain",
+  "licUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Smallpox_vaccine.jpg",
+  "section": "health",
+  "when": "vaccin|outbreak|virus|pharma|medicines?\\b",
+  "pos": "55% 55%",
+  "plain": true,
+  "rank": 3
+ },
+ {
+  "id": "detroit",
+  "w": 958,
+  "h": 558,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "The skyline of Detroit across the river",
+  "by": "TheWxResearcher",
+  "lic": "CC0",
+  "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Detroit_Skyline_from_Windsor_2025-09-01.jpg",
+  "section": "culture",
+  "when": "detroit|michigan",
+  "pos": "60% 65%",
+  "rank": 4
+ },
+ {
+  "id": "blueridge",
+  "w": 958,
+  "h": 538,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "Sunset over the Blue Ridge Mountains",
+  "by": "J Guth",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Blue_Ridge_Parkway_Sunset_(43691100).jpeg",
+  "section": "culture",
+  "when": "appalachia|blue ridge|pentecostal|church|north carolina|virginia",
+  "pos": "50% 60%",
+  "rank": 2
+ },
+ {
+  "id": "sumidero",
+  "w": 958,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "Sumidero Canyon in Chiapas, Mexico",
+  "by": "Jan Harenburg",
+  "lic": "CC BY 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Canyon_sumidero_entrada.jpg",
+  "section": "culture",
+  "when": "mexic|chiapas|zapatist|marcos",
+  "pos": "50% 45%",
+  "rank": 3
+ },
+ {
+  "id": "controller",
+  "w": 886,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "Hands holding a game controller",
+  "by": "Evan-Amos",
+  "lic": "Public domain",
+  "licUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:SNES-Controller-in-Hand.jpg",
+  "section": "culture",
+  "when": "video games?|gaming|gamers?|game console",
+  "pos": "50% 40%",
+  "rank": 3
+ },
+ {
+  "id": "stadium",
+  "w": 958,
+  "h": 538,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "The Allianz Arena in Munich at dusk",
+  "by": "2015 Michael 2015",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Allianz_Arena_2008-02-09.jpg",
+  "section": "culture",
+  "when": "football|soccer|world cup|olympic|\\bleague\\b|stadium|championship|final\\b",
+  "pos": "50% 50%",
+  "rank": 2
+ },
+ {
+  "id": "citadelle",
+  "w": 852,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "The Citadelle Laferrière in Haiti",
+  "by": "Rémi Kaupp",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Citadelle_Laferri%C3%A8re.jpg",
+  "section": "world",
+  "when": "hait(i|ian)|port-au-prince",
+  "pos": "50% 45%",
+  "rank": 4
+ },
+ {
+  "id": "manhattan",
+  "w": 852,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "The United Nations headquarters and Midtown Manhattan",
+  "by": "Kidfly182",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Midtown_Manhattan_Skyline_004_(cropped).jpg",
+  "section": "world",
+  "when": "united nations|\\bU\\.?N\\.?\\b|new york|security council|hochul",
+  "pos": "40% 45%",
+  "rank": 3
+ },
+ {
+  "id": "malaysia",
+  "w": 852,
+  "h": 638,
+  "sizes": [
+   480,
+   960
+  ],
+  "alt": "Malaysia’s Houses of Parliament in Kuala Lumpur",
+  "by": "Pangalau",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Parliament_House_of_Malaysia_(cropped_4to3_landscape).jpg",
+  "section": "politics",
+  "when": "malaysia|kuala lumpur|anwar",
+  "pos": "50% 60%",
+  "rank": 4
+ }
+]

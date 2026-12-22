@@ -1,0 +1,12 @@
+#EventID|Time|Latitude|Longitude|Depth/km|Author|Catalog|Contributor|ContributorID|MagType|Magnitude|MagAuthor|EventLocationName
+us7000u7vj|2026-12-22T11:33:18.465|55.5117|165.4691|10|us|us|us|us7000u7vj|mb|4.5|us|203 km ESE of Ust’-Kamchatsk Staryy, Russia
+us7000u7v7|2026-12-22T09:30:13.456|-6.0516|104.4741|30.82|us|us|us|us7000u7v7|mb|5|us|111 km SW of Bandar Lampung, Indonesia
+us7000u7uc|2026-12-22T05:42:50.246|-38.9123|-73.5616|34.867|us|us|us|us7000u7uc|mb|4.9|us|41 km WSW of Carahue, Chile
+us7000u7u1|2026-12-22T03:46:50.062|-18.7536|-173.463|10|us|us|us|us7000u7u1|mb|4.7|us|56 km ESE of Neiafu, Tonga
+us7000u7tr|2026-12-22T02:20:41.181|-38.8972|-73.7341|32.091|us|us|us|us7000u7tr|mb|4.5|us|53 km WSW of Carahue, Chile
+us7000u7tf|2026-12-22T01:16:19.029|51.8132|160.2466|23.278|us|us|us|us7000u7tf|mb|4.9|us|176 km SE of Vilyuchinsk, Russia
+us7000u7qu|2026-12-21T20:47:04.311|52.2169|-174.9995|118.503|us|us|us|us7000u7qu|mb|5.5|us|54 km W of Atka, Alaska
+us7000u7pn|2026-12-21T18:55:31.717|29.1149|141.4622|54.115|us|us|us|us7000u7pn|mb|5.1|us|Izu Islands, Japan region
+us7000u7nf|2026-12-21T16:56:42.307|-9.4352|112.8761|35|us|us|us|us7000u7nf|mb|4.6|us|136 km S of Dampit, Indonesia
+us7000u7n8|2026-12-21T16:53:05.186|-11.1023|34.3729|10|us|us|us|us7000u7n8|mb|4.9|us|28 km W of Liuli, Tanzania
+us7000u7lr|2026-12-21T13:15:54.068|38.9596|141.9074|56.682|us|us|us|us7000u7lr|mb|4.5|us|20 km SE of Ōfunato, Japan

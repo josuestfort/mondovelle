@@ -1,0 +1,16 @@
+{
+ "id": "potd",
+ "w": 656,
+ "h": 990,
+ "v": {
+  "480": "photos/potd-480.webp",
+  "960": "photos/potd-960.webp"
+ },
+ "title": "The lamps of Avinguda de Gaudí",
+ "alt": "An ornate iron street lamp in Barcelona, seen from below",
+ "text": "This iron and stone street light in Barcelona was designed by the architect Pere Falqués i Urpí in 1909. It stands on the avenue that links the Sagrada Família to the Hospital de Sant Pau.",
+ "by": "Selbymay",
+ "lic": "CC BY-SA 3.0",
+ "licUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+ "page": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Farola_Avenida_Gaudi.jpg"
+}

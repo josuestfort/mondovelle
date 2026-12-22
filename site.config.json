@@ -1,0 +1,12 @@
+{
+  "name": "Mondovelle",
+  "tagline": "The world, freshly told",
+  "description": "World news today with photos, updated twice an hour, plus free converters, a world clock, moon and sun times, and five daily puzzles.",
+  "domain": "https://www.example.com",
+  "timezone": "America/New_York",
+  "city": "new-york",
+  "publisher": { "name": "", "email": "", "country": "" },
+  "adsense": { "publisherId": "", "slots": { "tool": "", "game": "", "article": "", "front": "" }, "frontPage": "with-note" },
+  "googleSiteVerification": "",
+  "analyticsId": ""
+}

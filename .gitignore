@@ -1,0 +1,6 @@
+dist/
+preview/
+node_modules/
+data/photos/
+data/archive.json
+.DS_Store
