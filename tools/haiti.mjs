@@ -7,7 +7,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 import * as H from '../lib/haiti.mjs'; import { when, own } from '../lib/own.mjs'; import { front } from '../lib/markdown.mjs'; import { SECTIONS, hash } from '../lib/edition.mjs';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), cfg = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8')), tz = cfg.timezone, [cmd, ...args] = process.argv.slice(2), sleep = s => new Promise(r => setTimeout(r, s * 1000));
-const git = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim(), tryGit = (...a) => { try { return git(...a); } catch { return null; } }, stop = (...say) => { console.log(say.join('\n')); process.exit(1); };
+const git = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trimEnd(), tryGit = (...a) => { try { return git(...a); } catch { return null; } }, stop = (...say) => { console.log(say.join('\n')); process.exit(1); };
 const files = args.map(a => path.relative(root, path.resolve(a)).split(path.sep).join('/')), online = f => tryGit('cat-file', '-e', `origin/main:${f}`) !== null;
 function wrong(f) {
   if (!/^content\/haiti\/20\d\d-\d\d\/[a-z0-9]+(-[a-z0-9]+){1,11}\.md$/.test(f)) return ['the file must stand in content/haiti/YEAR-MONTH/ and have a short name of small letters, digits and hyphens, such as content/haiti/2026-12/coffee-harvest-north.md']; if (!fs.existsSync(path.join(root, f))) return ['there is no such file'];
@@ -27,7 +27,7 @@ else if (cmd === 'publish' && files.length) {
   git('add', '--', ...files); if (!git('diff', '--cached', '--name-only')) stop('There is nothing new to publish.'); git(...who, 'commit', '-q', '-m', `Haiti: ${title}`);
   let sent = false; for (let i = 0; i < 4 && !sent; i++) { if (i) await sleep(5 * i); if (tryGit(...who, 'pull', '-q', '--rebase', 'origin', 'main') === null) { tryGit('rebase', '--abort'); continue; } sent = tryGit('push', '-q', 'origin', 'HEAD:main') !== null; }
   if (!sent) stop('The post is ready but could not be sent to the repository. This run may have no permission to write there.');
-  const start = Date.now() - 6e4, sha = git('rev-parse', 'HEAD'), repo = 'josuestfort/mondovelle', page = files.map(f => `${cfg.domain}/articles/${path.basename(f, '.md')}/`).join('\n'); console.log('Sent. Waiting for the site to be built (about a minute).');
+  const start = Date.now() - 6e4, sha = git('rev-parse', 'HEAD'), repo = 'josuestfort/mondovelle', page = files.map(f => `${cfg.domain}/articles/${path.basename(f, '.md')}/`).join('\n'); if (process.env.MONDOVELLE_NO_WAIT) { console.log('Sent.'); process.exit(0); } console.log('Sent. Waiting for the site to be built (about a minute).');
   for (let i = 0; i < 40; i++) {
     await sleep(12); let runs; try { const r = await fetch(`https://api.github.com/repos/${repo}/actions/runs?per_page=8`, { headers: { accept: 'application/vnd.github+json', 'user-agent': 'Mondovelle' } }); if (!r.ok) throw new Error(); runs = (await r.json()).workflow_runs; } catch { runs = null; }
     const done = runs?.find(r => r.status === 'completed' && r.conclusion !== 'cancelled' && (r.head_sha === sha || Date.parse(r.created_at) > start)); if (!done) continue;
