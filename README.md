@@ -1,16 +1,23 @@
 # Mondovelle
 
-A glossy daily news site with photos, converters, calculators and puzzles. It rebuilds itself every half hour, costs nothing to run except the domain, and needs no database or server.
+A glossy daily news site with photos, converters, calculators and puzzles. It rebuilds itself every half hour and needs no database.
+
+## How it stays up to date
+
+GitHub gathers the news, builds the site twice an hour and leaves the finished pages in the "Live site" release of this repository. One small file on the web host, `update.php`, collects them. No passwords are stored anywhere, and nothing has to be uploaded again.
 
 ## Put it online
 
-1. **GitHub.** Create a free account and a new public repository. Put every file in this folder into it, including the hidden `.github` folder. The branch must be called `main`.
-2. **Turn on the website.** In the repository: Settings, Pages, Source, choose **GitHub Actions**. Then Actions, Publish, **Run workflow**. A few minutes later the site is live at `yourname.github.io/repository`.
-3. **Your own address.** Buy a domain from any registrar. In Settings, Pages, enter it under Custom domain and add the DNS records GitHub shows you. The site picks up the new address by itself on the next build.
+1. **Upload one file.** In Bluehost, open the File Manager and go to the folder of mondovelle.com. Upload `deploy/update.php` there. Nothing else from this project belongs in that folder.
+2. **Open it once.** Visit `https://mondovelle.com/update.php` and wait until it says "Mondovelle is online".
 
-From then on it updates at about 7 and 37 minutes past each hour. GitHub sometimes runs a little late. If a news source is down, the last good copy is used.
+From then on GitHub builds the site at about 7 and 37 minutes past each hour and calls that address. GitHub sometimes runs late or skips a turn. If a call gets lost, the browser of the next reader makes it. If a news source is down, its last good copy is used.
 
-GitHub's terms rule out online shops and paid services on Pages and set a soft limit of 100 GB of traffic a month, which is roughly 100,000 visits here. When you get close to that, run `node build.mjs` and upload the `dist` folder to any host that serves plain files.
+What `update.php` does in the folder: it writes the site's pages, pictures, styles and browser scripts, adds a marked block at the top of `.htaccess`, and removes files of its own that the site no longer uses. It leaves everything else alone and never writes PHP.
+
+**If something looks wrong:** open `update.php` again. It says in plain words what is missing. The log of the latest build is `report.txt` in the "Live site" release.
+
+**Another domain or repository:** change `domain` in `site.config.json` and the two addresses at the top of `deploy/update.php`. **Another host:** any host with PHP 7.4 or newer works the same way. For a host without PHP, run `node build.mjs` and upload the contents of the `dist` folder; set `updater` to `""` first.
 
 ## Fill in `site.config.json`
 
@@ -22,7 +29,8 @@ GitHub's terms rule out online shops and paid services on Pages and set a soft l
 | `adsense` | See below |
 | `googleSiteVerification` | The code from Google Search Console, if you verify by HTML tag |
 | `analyticsId` | A Google Analytics ID, such as `G-XXXX`. Optional. |
-| `domain` | Only needed if you do not host on GitHub |
+| `domain` | The site's address. Everything Google sees is built from it. |
+| `updater` | The address of the file that collects new builds on the web host |
 
 If you change the name, the first letter "o" in it becomes the marble.
 
@@ -76,6 +84,6 @@ Ads on game pages sit well below the board, because Google asks for at least 150
 
 ## Files
 
-`build.mjs` builds the site. `lib` gathers news and makes pages. `src` holds the design, artwork, tools and games. `data` keeps the last good copy of each source. Run `npm test` to check everything.
+`build.mjs` builds the site. `lib` gathers news and makes pages. `src` holds the design, artwork, tools and games. `deploy` packs the site and hands it to the web host. `data` keeps the last good copy of each source. Run `npm test` to check everything.
 
 Fonts: Wix Madefor, SIL Open Font License 1.1 (see `src/fonts/OFL.txt`). Map: Natural Earth, public domain. The marbles and 3D icons were made for this site.

@@ -1,6 +1,9 @@
 dist/
 preview/
+package/
 node_modules/
 data/photos/
 data/archive.json
+build.log
+report.txt
 .DS_Store

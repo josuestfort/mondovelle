@@ -112,7 +112,18 @@ if (!PREVIEW) D.addEventListener('pointerover', e => { const a = e.target.closes
 $('#theme').onclick = () => { const dark = R.dataset.theme !== 'dark'; if (dark) R.dataset.theme = 'dark'; else delete R.dataset.theme; store.set('theme', dark ? 'dark' : 'light'); night(); };
 const night = () => { const dark = R.dataset.theme === 'dark'; $('#theme').setAttribute('aria-pressed', dark); const m = $('meta[name=theme-color]'); if (m) m.content = dark ? '#070c1a' : '#ffffff'; };
 /* ---- a newer edition? ---- */
-if (!PREVIEW && $('.flow')) { let mine; const look = async () => { if (D.hidden) return; try { const j = await (await fetch(file('data/edition.json'), { cache: 'no-store' })).json(); if (!mine) mine = j.id; else if (j.id !== mine) announce('There is fresh news.', 'Show it', () => location.reload()); } catch { /* offline */ } }; look(); setInterval(look, 3e5); D.addEventListener('visibilitychange', look); }
+if (!PREVIEW) {
+  const mine = +R.dataset.at || 0, up = R.dataset.update, ask = async u => (await (await fetch(u, { cache: 'no-store' })).json()).id || 0; let told = mine;
+  const look = async () => {
+    if (D.hidden) return; try {
+      let id = await ask(file('data/edition.json'));
+      // The web host collects a new build when GitHub calls it. If that call got lost, a reader's browser makes it, at most every ten minutes.
+      if (up && Date.now() - id > 27e5 && Date.now() - store.get('asked', 0) > 6e5) { store.set('asked', Date.now()); id = Math.max(id, await ask(up + '?q=1')); }
+      if (id > told && $('.flow')) { told = id; announce('There is fresh news.', 'Show it', () => location.reload()); }
+    } catch { /* offline */ }
+  };
+  setTimeout(look, 3000); setInterval(look, 3e5); D.addEventListener('visibilitychange', look);
+}
 if (!PREVIEW && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(file('sw.js')).catch(() => {});
 D.addEventListener('keydown', e => { if (e.key === '/' && !rd.open && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) { e.preventDefault(); $('#ask').focus(); $('#ask').select(); } });
 const here = () => { const a = $('.nav a[aria-current]'), w = $('.nav>.wrap'); if (a) w.scrollLeft = a.offsetLeft - w.offsetLeft - (w.clientWidth - a.offsetWidth) / 2; };

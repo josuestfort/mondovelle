@@ -38,12 +38,10 @@ if (preview && fs.existsSync(path.join(root, 'test/fixtures/wx.json'))) out('dat
 if (!preview) {
   const urls = S.pages.filter(p => !p.noindex), iso = t => new Date(t).toISOString().slice(0, 19) + 'Z';
   out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(p => `<url><loc>${esc(S.abs(p.path))}</loc><lastmod>${iso(p.mod)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-  out('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${S.abs('/sitemap.xml')}\n`);
+  out('robots.txt', `User-agent: *\nAllow: /\n${cfg.updater ? `Disallow: ${cfg.updater}\n` : ''}\nSitemap: ${S.abs('/sitemap.xml')}\n`);
   if (cfg.adsense.publisherId) out('ads.txt', `google.com, ${cfg.adsense.publisherId}, DIRECT, f08c47fec0942fa0\n`);
-  const host = new URL(cfg.domain).hostname; if (!/example\.com|github\.io/.test(host)) out('CNAME', host + '\n');
   out('manifest.webmanifest', JSON.stringify({ name: cfg.name, short_name: cfg.name, description: cfg.description, start_url: S.file(''), display: 'standalone', background_color: '#ffffff', theme_color: '#ffffff', icons: [192, 512].map(s => ({ src: S.file(`assets/icon-${s}.png`), sizes: `${s}x${s}`, type: 'image/png', purpose: 'any' })) }));
   out('sw.js', read('src/sw.js').replace('__V__', S.v).replace('__BASE__', (cfg.basePath || '').replace(/\/$/, '')));
-  out('.nojekyll', '');
   out('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(cfg.name)} explainers</title><link>${esc(S.abs('/explainers/'))}</link><description>${esc(cfg.tagline)}</description><language>en</language>${(S.explainers || []).map(e => `<item><title>${esc(e.title)}</title><link>${esc(S.abs(e.path))}</link><guid>${esc(S.abs(e.path))}</guid><pubDate>${new Date(e.t).toUTCString()}</pubDate><description>${esc(e.desc)}</description></item>`).join('')}</channel></rss>\n`);
 }
 const kb = n => (n / 1024).toFixed(1) + ' KB', idx = path.join(dist, 'index.html');

@@ -38,5 +38,8 @@ test('a full build from the samples', () => {
   const f = p => fs.readFileSync(path.join(dir, p), 'utf8'), front = f('index.html'), main = front.slice(front.indexOf('<main'), front.indexOf('</main>')), out = [...main.matchAll(/href="(https?:[^"]+)"/g)].map(m => m[1]);
   assert.ok(out.every(u => /wikimedia\.org|creativecommons\.org/.test(u)), 'headlines stay on the site: ' + out); assert.match(front, /index,follow/); assert.ok((main.match(/data-read/g) || []).length > 30);
   const st = fs.readdirSync(path.join(dir, 'story')), one = f(`story/${st[0]}/index.html`); assert.ok(st.length > 40); assert.match(one, /noindex,follow/); assert.match(one, /class="src"/); assert.ok(!f('sitemap.xml').includes('/story/')); assert.ok(f('sitemap.xml').includes('/convert/'));
-  for (const m of front.matchAll(/(?:src|href)="\/((?:assets|photos|js)\/[^"]+)"/g)) assert.ok(fs.existsSync(path.join(dir, m[1])), m[1]); for (const j of ['data/ask.json', 'data/edition.json', 'manifest.webmanifest']) JSON.parse(f(j)); fs.rmSync(dir, { recursive: true });
+  for (const m of front.matchAll(/(?:src|href)="\/((?:assets|photos|js)\/[^"]+)"/g)) assert.ok(fs.existsSync(path.join(dir, m[1])), m[1]); for (const j of ['data/ask.json', 'data/edition.json', 'manifest.webmanifest']) JSON.parse(f(j));
+  // the web host accepts only names like these (see allowed() in deploy/update.php)
+  for (const n of fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter(e => e.isFile()).map(e => path.relative(dir, path.join(e.parentPath, e.name)))) assert.match(n, /^[A-Za-z0-9_-][A-Za-z0-9._-]*(\/[A-Za-z0-9_-][A-Za-z0-9._-]*)*\.(html|css|js|json|webp|jpe?g|png|svg|woff2|txt|xml|webmanifest)$/);
+  assert.match(front, /data-at="\d+" data-update="\/update\.php"/); assert.match(f('robots.txt'), /Disallow: \/update\.php/); fs.rmSync(dir, { recursive: true });
 });

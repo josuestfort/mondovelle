@@ -1,6 +1,6 @@
 name: Publish
 
-# Twice an hour: gather the news, build the site, put it online.
+# Twice an hour: gather the news, build the site, hand it over to the web host.
 on:
   schedule:
     - cron: "7,37 * * * *"
@@ -10,20 +10,22 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: publish
   cancel-in-progress: false
 
+defaults:
+  run:
+    shell: bash
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -45,18 +47,14 @@ jobs:
           restore-keys: state-
       - name: Install the photo resizer
         run: npm install --no-save --no-audit --no-fund sharp || echo "::warning::Photos will be shown at their original size this time."
-      - id: pages
-        uses: actions/configure-pages@v6
       - name: Build
-        run: node build.mjs
-        env:
-          SITE_DOMAIN: ${{ steps.pages.outputs.origin }}
-          SITE_BASE: ${{ steps.pages.outputs.base_path }}
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist
-      - id: deploy
-        uses: actions/deploy-pages@v5
+        run: node build.mjs 2>&1 | tee build.log
+      - name: Pack
+        run: node deploy/package.mjs 2>&1 | tee -a build.log
+      - name: Hand over to the web host
+        run: |
+          deploy/handover.sh 2>&1 | tee -a build.log
+          deploy/ping.sh 2>&1 | tee -a build.log
       - name: Keep the photos
         if: hashFiles('data/photos/index.json') != ''
         uses: actions/cache/save@v5
@@ -79,3 +77,8 @@ jobs:
             git commit -m "Puzzles for $(date -u +%F)"
             git pull --rebase --autostash && git push || echo "::warning::Could not save today's puzzles. The next run will try again."
           fi
+      - name: Leave a report beside the build
+        if: always()
+        run: |
+          { echo "Run ${{ github.run_id }}, $(date -u '+%F %H:%M') UTC, ${{ job.status }}"; cat build.log 2>/dev/null; } > report.txt
+          gh release upload live report.txt --clobber || echo "No report this time."
