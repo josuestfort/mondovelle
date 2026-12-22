@@ -39,9 +39,9 @@ If you change the name, the first letter "o" in it becomes the marble.
 
 ## News about Haiti
 
-Under **Haiti**, new posts appear by themselves every four hours. A scheduled task in Claude looks for news, reads the reports, writes a post in `content/haiti` and publishes it. Posts are signed “Mondovelle”.
+Under **Haiti**, a scheduled task prepares a new post every four hours: it looks for news, reads the reports and writes a draft. Josué St Fort reads each one. It goes online under his name after he has said yes, and the build leaves out any post without his approval.
 
-- **The rules** for these posts are in `content/haiti/RULES.md`. A program checks each post (`lib/haiti.mjs`): at least two different sources, one of them trusted, no copied passages, no repetition. A post that fails is not shown.
+- **The rules** for these posts are in `content/haiti/RULES.md`. A program checks each post (`lib/haiti.mjs`): at least two different sources, one of them trusted, no long quotations, no repetition. A post that fails, or that has no approval, is not shown.
 - **Photos** come from the list `content/haiti/photos.json`, with captions that say what is shown and when.
 - **To remove a post**, delete its file in `content/haiti`. **To stop or slow down the posts**, change the scheduled task in Claude.
 - **Your own articles** stay separate, in `content/articles`. An article with the line `topic: Haiti` also appears under Haiti.
