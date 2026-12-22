@@ -37,6 +37,15 @@ What `views.php` does: it counts how often each article is opened, for the numbe
 
 If you change the name, the first letter "o" in it becomes the marble.
 
+## News about Haiti
+
+Under **Haiti**, new posts appear by themselves every four hours. A scheduled task in Claude looks for news, reads the reports, writes a post in `content/haiti` and publishes it. Every post says that it was written with AI.
+
+- **The rules** for these posts are in `content/haiti/RULES.md`. A program checks each post (`lib/haiti.mjs`): at least two different sources, one of them trusted, no copied passages, no repetition. A post that fails is not shown.
+- **Photos** come from the list `content/haiti/photos.json`, with captions that say what is shown and when.
+- **To remove a post**, delete its file in `content/haiti`. **To stop or slow down the posts**, change the scheduled task in Claude.
+- **Your own articles** stay separate, in `content/articles`. An article with the line `topic: Haiti` also appears under Haiti.
+
 ## How stories work
 
 Every headline opens on this site, in a reader that slides over the page. How much of an article appears depends on what its publisher allows:

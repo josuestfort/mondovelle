@@ -2,7 +2,7 @@
 // Mondovelle builder. node build.mjs [--offline] [--preview] [--fixtures] [--out dir]
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { gather } from './lib/edition.mjs'; import { photos } from './lib/photos.mjs'; import { background } from './lib/background.mjs'; import { site, esc } from './lib/html.mjs'; import { front as fm, md } from './lib/markdown.mjs';
-import * as F from './lib/pages/front.mjs'; import * as X from './lib/pages/explainers.mjs'; import * as St from './lib/pages/story.mjs'; import * as T from './lib/pages/tools.mjs'; import * as G from './lib/pages/games-pages.mjs'; import * as Pl from './lib/pages/plain.mjs';
+import * as F from './lib/pages/front.mjs'; import * as X from './lib/pages/explainers.mjs'; import * as St from './lib/pages/story.mjs'; import * as T from './lib/pages/tools.mjs'; import * as G from './lib/pages/games-pages.mjs'; import * as Pl from './lib/pages/plain.mjs'; import { haiti } from './lib/pages/haiti.mjs';
 const root = path.dirname(fileURLToPath(import.meta.url)), arg = n => process.argv.includes('--' + n), val = n => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : null; };
 const preview = arg('preview'), fixtures = arg('fixtures'), offline = arg('offline') || fixtures, dist = path.resolve(root, val('out') || (preview ? 'preview' : 'dist')), read = f => fs.readFileSync(path.join(root, f), 'utf8'), sleep = ms => new Promise(r => setTimeout(r, ms));
 const cfg = JSON.parse(read('site.config.json')), feeds = JSON.parse(read('feeds.json'));
@@ -25,9 +25,11 @@ cfg._feeds = feeds; const S = site({ cfg, ed, preview, out });
 // your note for the day: content/note.md, shown only on its own date and the day after
 if (fs.existsSync(path.join(root, 'content/note.md'))) { const n = fm(read('content/note.md')); if (n.body.trim() && n.meta.date && Math.abs(Date.parse(n.meta.date) - ed.T) < 2 * 864e5) { S.note = { html: md(n.body) }; const i = n.meta.link ? ed.ranked.findIndex(s => s.link === n.meta.link || n.meta.link.replace(/\/+$/, '').endsWith('-' + s.id)) : -1; if (i >= 0) { const l = ed.ranked.splice(i, 1, ed.lead)[0]; ed.lead = l; S.picked = true; } } }
 
+// of the posts about Haiti, the newest one stands beside the big cover; the others have a row of their own
+{ const autos = ed.ranked.filter(s => s.auto).sort((a, b) => b.t - a.t); ed.ranked = ed.ranked.filter(s => !s.auto); if (autos[0] && ed.now - autos[0].t < 24 * 36e5) ed.ranked.unshift(autos[0]); }
 // your newest article is the big cover for a day and a half
-if (!S.picked) { const mine = s => s.own && ed.now - s.t < 36 * 36e5, i = mine(ed.lead) ? -1 : ed.ranked.findIndex(mine); if (i >= 0) { const [s] = ed.ranked.splice(i, 1); ed.ranked.unshift(ed.lead); ed.lead = s; } S.picked = mine(ed.lead); }
-X.load(S, root); St.takes(S, root); F.front(S); F.sections(S); St.pages(S); St.mine(S); X.pages(S); T.pages(S); G.pages(S); Pl.pages(S); St.credits(S);
+if (!S.picked) { const mine = s => s.own && !s.auto && ed.now - s.t < 36 * 36e5, i = mine(ed.lead) ? -1 : ed.ranked.findIndex(mine); if (i >= 0) { const [s] = ed.ranked.splice(i, 1); ed.ranked.splice(ed.ranked[0]?.auto ? 1 : 0, 0, ed.lead); ed.lead = s; } S.picked = mine(ed.lead); }
+X.load(S, root); St.takes(S, root); F.front(S); F.sections(S); St.pages(S); St.mine(S); haiti(S); X.pages(S); T.pages(S); G.pages(S); Pl.pages(S); St.credits(S);
 const fresh = [...ed.own, ...(S.explainers || [])].sort((a, b) => b.t - a.t);
 
 out('assets/site.css', read('src/css/site.css') + read('src/css/app.css'));

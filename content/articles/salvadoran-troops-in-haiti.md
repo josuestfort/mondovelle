@@ -3,6 +3,7 @@ title: Salvadoran troops in Haiti: where the mission stands after two months
 desc: Haiti is opening corridors so that civilians can leave Carrefour. Here is what the Salvadoran deployment has achieved, what it has cost, and what is still unknown.
 date: 2026-12-22 14:44
 section: world
+topic: haiti
 photo: Haitians demonstrating during the Salvadoran intervention, 17 November 2026.png
 caption: People march in Port-au-Prince on November 17, 2026, in support of the Salvadoran troops. One sign reads “Bukele”
 ---
