@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Mondovelle builder. node build.mjs [--offline] [--preview] [--fixtures] [--out dir]
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { gather } from './lib/edition.mjs'; import { photos } from './lib/photos.mjs'; import { background } from './lib/background.mjs'; import { site, esc } from './lib/html.mjs'; import { front as fm, md } from './lib/markdown.mjs';
+import { gather } from './lib/edition.mjs'; import { photos } from './lib/photos.mjs'; import { background } from './lib/background.mjs'; import { site, esc, adsId } from './lib/html.mjs'; import { front as fm, md } from './lib/markdown.mjs';
 import * as F from './lib/pages/front.mjs'; import * as X from './lib/pages/explainers.mjs'; import * as St from './lib/pages/story.mjs'; import * as T from './lib/pages/tools.mjs'; import * as G from './lib/pages/games-pages.mjs'; import * as Pl from './lib/pages/plain.mjs'; import { haiti } from './lib/pages/haiti.mjs';
 const root = path.dirname(fileURLToPath(import.meta.url)), arg = n => process.argv.includes('--' + n), val = n => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : null; };
 const preview = arg('preview'), fixtures = arg('fixtures'), offline = arg('offline') || fixtures, dist = path.resolve(root, val('out') || (preview ? 'preview' : 'dist')), read = f => fs.readFileSync(path.join(root, f), 'utf8'), sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -12,6 +12,7 @@ if (fixtures) { const map = JSON.parse(read('test/fixtures/map.json')); get = as
 console.log(`Building ${cfg.name}${preview ? ' preview' : ''}`);
 const ed = await gather({ root, cfg, feeds, now, offline: arg('offline'), get });
 if (!ed.lead) { console.error('No stories from any source and nothing in data/cache. Nothing published.'); process.exit(1); }
+if (ed.few && cfg.others.description) cfg.description = cfg.others.description;
 // Wikipedia and Wikimedia Commons ask for a named program that waits between requests
 const ua = { 'user-agent': `${cfg.name}/2.0 (+${cfg.domain}/sources/)` }, ask = async (u, how) => { for (let i = 0; ; i++) { const r = await fetch(u, { headers: ua, signal: AbortSignal.timeout(30e3) }); if (r.ok) return how(r); if (i > 1 || ![429, 500, 502, 503].includes(r.status)) throw new Error('HTTP ' + r.status); await sleep(Math.min(60, +r.headers.get('retry-after') || 8 * (i + 1)) * 1000); } };
 const net = u => ask(u, r => r.text()), bin = async u => { try { return await ask(u, async r => Buffer.from(await r.arrayBuffer())); } catch { return null; } };
@@ -25,8 +26,9 @@ cfg._feeds = feeds; const S = site({ cfg, ed, preview, out });
 // your note for the day: content/note.md, shown only on its own date and the day after
 if (fs.existsSync(path.join(root, 'content/note.md'))) { const n = fm(read('content/note.md')); if (n.body.trim() && n.meta.date && Math.abs(Date.parse(n.meta.date) - ed.T) < 2 * 864e5) { S.note = { html: md(n.body) }; const i = n.meta.link ? ed.ranked.findIndex(s => s.link === n.meta.link || n.meta.link.replace(/\/+$/, '').endsWith('-' + s.id)) : -1; if (i >= 0) { const l = ed.ranked.splice(i, 1, ed.lead)[0]; ed.lead = l; S.picked = true; } } }
 
+if (ed.few) S.picked = true; // your own work is in its place already (see "others" in site.config.json)
 // of the posts about Haiti, the newest one stands beside the big cover; the others have a row of their own
-{ const autos = ed.ranked.filter(s => s.auto).sort((a, b) => b.t - a.t); ed.ranked = ed.ranked.filter(s => !s.auto); if (autos[0] && ed.now - autos[0].t < 24 * 36e5) ed.ranked.unshift(autos[0]); }
+if (!ed.few) { const autos = ed.ranked.filter(s => s.auto).sort((a, b) => b.t - a.t); ed.ranked = ed.ranked.filter(s => !s.auto); if (autos[0] && ed.now - autos[0].t < 24 * 36e5) ed.ranked.unshift(autos[0]); }
 // your newest article is the big cover for a day and a half
 if (!S.picked) { const mine = s => s.own && !s.auto && ed.now - s.t < 36 * 36e5, i = mine(ed.lead) ? -1 : ed.ranked.findIndex(mine); if (i >= 0) { const [s] = ed.ranked.splice(i, 1); ed.ranked.splice(ed.ranked[0]?.auto ? 1 : 0, 0, ed.lead); ed.lead = s; } S.picked = mine(ed.lead); }
 X.load(S, root); St.takes(S, root); F.front(S); F.sections(S); St.pages(S); St.mine(S); haiti(S); X.pages(S); T.pages(S); G.pages(S); Pl.pages(S); St.credits(S);
@@ -47,7 +49,7 @@ if (!preview) {
   out('robots.txt', `User-agent: *\nAllow: /\n${[cfg.updater, cfg.views].filter(Boolean).map(p => `Disallow: ${p}\n`).join('')}\nSitemap: ${S.abs('/sitemap.xml')}\n${ed.own.some(a => ed.now - a.t < 48 * 36e5) ? `Sitemap: ${S.abs('/sitemap-news.xml')}\n` : ''}`);
   { // the key that lets deploy/tell.mjs tell search engines about new pages: made once, kept with the cache, readable at the top of the site
     const at = path.join(root, 'data/cache/indexnow.txt'); let key = fs.existsSync(at) ? fs.readFileSync(at, 'utf8').trim() : ''; if (!/^[a-f0-9]{32}$/.test(key)) { key = fixtures ? '0'.repeat(32) : [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''); if (!fixtures) { fs.mkdirSync(path.dirname(at), { recursive: true }); fs.writeFileSync(at, key); } } out(key + '.txt', key); }
-  if (cfg.adsense.publisherId) out('ads.txt', `google.com, ${cfg.adsense.publisherId}, DIRECT, f08c47fec0942fa0\n`);
+  if (adsId(cfg)) out('ads.txt', `google.com, ${adsId(cfg)}, DIRECT, f08c47fec0942fa0\n`);
   out('manifest.webmanifest', JSON.stringify({ name: cfg.name, short_name: cfg.name, description: cfg.description, start_url: S.file(''), display: 'standalone', background_color: '#ffffff', theme_color: '#ffffff', icons: [192, 512].map(s => ({ src: S.file(`assets/icon-${s}.png`), sizes: `${s}x${s}`, type: 'image/png', purpose: 'any' })) }));
   out('sw.js', read('src/sw.js').replace('__V__', S.v).replace('__BASE__', (cfg.basePath || '').replace(/\/$/, '')));
   out('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(cfg.name)}</title><link>${esc(S.abs('/'))}</link><description>${esc(cfg.tagline)}</description><language>en</language>${fresh.slice(0, 40).map(e => `<item><title>${esc(e.title)}</title><link>${esc(S.abs(e.path))}</link><guid>${esc(S.abs(e.path))}</guid><pubDate>${new Date(e.t).toUTCString()}</pubDate><description>${esc(e.desc || e.text)}</description></item>`).join('')}</channel></rss>\n`);

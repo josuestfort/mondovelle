@@ -68,3 +68,4 @@ input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:48px
 .tri{display:grid;gap:14px}.tri .big{font-size:clamp(30px,8vw,46px);margin-top:10px}.tri .side p{font-size:14px;color:var(--dim);margin:2px 0 0}.tri+.fine{margin-top:16px}@media(min-width:760px){.tri{grid-template-columns:repeat(3,1fr)}.tri .big{font-size:clamp(28px,3.4vw,42px)}}
 .rate{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 20px;padding:14px 20px;border-radius:20px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--line);font:650 16px/1.4 var(--d)}.rate span{color:var(--dim)}.rate a{font-weight:800}
 .reads h2 a{color:inherit;text-decoration:none}.reads h2 a:hover{text-decoration:underline}
+.ours+.duo2{margin-top:44px}

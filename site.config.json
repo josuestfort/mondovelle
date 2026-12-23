@@ -9,6 +9,7 @@
   "city": "new-york",
   "publisher": { "name": "", "email": "", "country": "" },
   "adsense": { "publisherId": "", "slots": { "tool": "", "game": "", "article": "", "front": "" }, "frontPage": "with-note" },
+  "others": { "from": "2027-01-02", "max": 10, "description": "News from Haiti and the world with links to the sources, clear explainers, the dollar to gourde rate, free converters and five daily puzzles." },
   "googleSiteVerification": "",
   "analyticsId": "GTM-PBVDHB55"
 }

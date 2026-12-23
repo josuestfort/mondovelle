@@ -29,6 +29,7 @@ What `views.php` does: it counts how often each article is opened, for the numbe
 | `publisher` | Your name, email and country, for the About, Contact and Privacy pages. Google looks for these. |
 | `city`, `timezone` | The default city, and when midnight falls for the daily puzzles |
 | `adsense` | See below |
+| `others` | From the day in `from` on, your own work fills the site: the front page shows it first, and at most `max` stories of other publishers stay, in one short list and in their sections. `description` is the text that Google then shows. Remove the line to go back to the full news. |
 | `googleSiteVerification` | The code from Google Search Console, if you verify by HTML tag |
 | `analyticsId` | Your Google tag: `GTM-XXXX` (Tag Manager, with Google Analytics inside it) or `G-XXXX` (Google Analytics alone). Optional. |
 | `domain` | The site's address. Everything Google sees is built from it. |
@@ -78,7 +79,7 @@ No one can promise a first-page position. What is already in place: a fast page,
 Google does not allow ads on pages of copied or automatic content that nobody has reviewed. For that reason ads here appear on tools, games, explainers and your own articles, on stories with your own comment, and on the front page only on days when you have written an editor's note.
 
 1. Publish 15 to 20 articles or explainers of your own first. Google often turns down sites with little original writing.
-2. Apply at [AdSense](https://www.google.com/adsense). Put your ID in `publisherId`, in the form `pub-1234567890123456`. This also creates the `ads.txt` file Google asks for.
+2. Apply at [AdSense](https://www.google.com/adsense). Put your ID in `publisherId`, in the form `pub-1234567890123456`. This creates the `ads.txt` file, and the line on every page, by which Google sees that the site is yours.
 3. When you are approved, create four display ad units and paste their numbers into `slots`.
 4. In AdSense, open Privacy & messaging and turn on the message for European visitors. Google requires a certified consent tool there, and this is the free one.
 
