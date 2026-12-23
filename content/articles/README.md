@@ -1,6 +1,6 @@
 # Your own articles
 
-Every file in this folder is one article on the site, under **Our articles**. The newest one is the big cover of the front page for a day and a half. Unlike the stories from other publishers, these pages are offered to Google and Google News, and they can carry ads.
+Every file in this folder is one article on the site, under **Our articles**. The newest one is the big cover of the front page for three days. Unlike the stories from other publishers, these pages are offered to Google and Google News, and they can carry ads.
 
 ## Write one
 
