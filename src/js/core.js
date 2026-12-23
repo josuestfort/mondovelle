@@ -37,7 +37,7 @@ const mods = {
     const draw = async () => {
       const now = Date.now(), c = home(), p = A.partsIn(now, c.tz), s = A.sunTimes(p.y, p.m, p.d, c.lat, c.lon, c.tz), m = A.moonAt(now);
       put('sunh', `Sun, ${c.name}`); put('sun', s.polar ? (s.polar === 'day' ? 'Up all day' : 'Below the horizon') : `Sets ${clock(s.set, c.tz)}`); put('len', s.polar ? '' : `Rises ${clock(s.rise, c.tz)}`); f('disc').innerHTML = moonSvg(m.phase, 20, c.lat < 0); put('moon', A.moonName(m.phase)); put('lit', Math.round(m.lit * 100) + '% lit');
-      const w = await weather(c), b = f('wx'); if (w && b) { b.hidden = false; $('.nowr', box).scrollLeft = 0; $('small', b).textContent = `Weather, ${c.name}`; $('b', b).textContent = w.now ? `${w.now}, ${w.sky}` : w.sky[0].toUpperCase() + w.sky.slice(1); $('i', b).textContent = `High ${w.hi}, low ${w.lo}`; const night = w.now && !s.polar && (now < s.rise || now > s.set); $('img', b).src = file(`assets/3d/i-${/snow|sleet/.test(w.sky) ? 'snow' : /rain|shower|thunder/.test(w.sky) ? 'rain' : /partly|mostly/.test(w.sky) ? 'partly' : /cloud|fog/.test(w.sky) ? 'cloud' : night ? 'moon' : 'sun'}.webp`); }
+      const w = await weather(c), b = f('wx'); if (w && b) { b.hidden = false; b.href = link(c.cc === 'HT' ? '/haiti/' : '/world/') + (PREVIEW ? '' : '#weather'); $('.nowr', box).scrollLeft = 0; $('small', b).textContent = `Weather, ${c.name}`; $('b', b).textContent = w.now ? `${w.now}, ${w.sky}` : w.sky[0].toUpperCase() + w.sky.slice(1); $('i', b).textContent = `High ${w.hi}, low ${w.lo}`; const night = w.now && !s.polar && (now < s.rise || now > s.set); $('img', b).src = file(`assets/3d/i-${/snow|sleet/.test(w.sky) ? 'snow' : /rain|shower|thunder/.test(w.sky) ? 'rain' : /partly|mostly/.test(w.sky) ? 'partly' : /cloud|fog/.test(w.sky) ? 'cloud' : night ? 'moon' : 'sun'}.webp`); }
     };
     draw(); addEventListener('mv:city', draw); return () => removeEventListener('mv:city', draw);
   },
@@ -55,7 +55,7 @@ function voice(btn, lines) {
 /* Weather: MET Norway, free for commercial sites with credit. Kept for an hour. */
 const SKY = { clearsky: 'clear', fair: 'mostly clear', partlycloudy: 'partly cloudy', cloudy: 'cloudy', fog: 'fog', lightrain: 'light rain', rain: 'rain', heavyrain: 'heavy rain', lightsnow: 'light snow', snow: 'snow', heavysnow: 'heavy snow', lightsleet: 'light sleet', sleet: 'sleet' };
 export async function weather(c) {
-  const F = c.cc === 'US' || c.cc === 'PR', g = x => Math.round(F ? x * 1.8 + 32 : x) + '°' + (F ? 'F' : 'C');
+  const F = store.get('units', c.cc === 'US' || c.cc === 'PR'), g = x => Math.round(F ? x * 1.8 + 32 : x) + '°' + (F ? 'F' : 'C');
   if (PREVIEW) try { const x = (await (await fetch('data/wx.json')).json())[c.id][isoToday()]; return { now: '', lo: g(x[0]), hi: g(x[1]), sky: SKY[x[2]] }; } catch { return null; }
   const k = 'wx.' + c.id; let w = store.get(k); if (!w || Date.now() - w.at > 36e5) try {
     const r = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${c.lat}&lon=${c.lon}`); if (!r.ok) throw 0; const ts = (await r.json()).properties.timeseries, d = A.partsIn(Date.now(), c.tz).d, day = ts.filter(x => A.partsIn(Date.parse(x.time), c.tz).d === d).map(x => x.data.instant.details.air_temperature), sy = (ts[0].data.next_1_hours || ts[0].data.next_6_hours).summary.symbol_code.split('_')[0];
@@ -142,7 +142,7 @@ const here = () => { const a = $('.nav a[aria-current]'), w = $('.nav>.wrap'); i
 /* ---- preview only: open the site's pages inside this one ---- */
 if (PREVIEW) {
   const go = async () => {
-    const s = slugOf(location.hash) || 'front'; if (s === 'main') return; if (/^(story|event)--/.test(s) && under) return read('#' + s); shut(); if (s === under) return;
+    const s = slugOf(location.hash) || 'front'; if (s === 'main' || s === 'weather') return; if (/^(story|event)--/.test(s) && under) return read('#' + s); shut(); if (s === under) return;
     try { const { m, title } = await load('#' + s); under = s; $('#page').replaceChildren(D.importNode(m, true)); D.title = title; scrollTo(0, 0); for (const a of $$('.nav a')) { const h = a.getAttribute('href'); h === '#' + s ? a.setAttribute('aria-current', 'page') : h === '#' + m.dataset.nav ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); } here(); await mountAll(); window.mvQuery = ''; } catch { announce('That page is not in this preview.'); }
   };
   addEventListener('hashchange', go); if (location.hash.length > 1 && slugOf(location.hash) !== 'front') go(); else under = 'front';

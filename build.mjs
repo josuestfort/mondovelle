@@ -2,7 +2,7 @@
 // Mondovelle builder. node build.mjs [--offline] [--preview] [--fixtures] [--out dir]
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { gather } from './lib/edition.mjs'; import { photos } from './lib/photos.mjs'; import { background } from './lib/background.mjs'; import { site, esc, adsId } from './lib/html.mjs'; import { front as fm, md } from './lib/markdown.mjs';
-import * as F from './lib/pages/front.mjs'; import * as X from './lib/pages/explainers.mjs'; import * as St from './lib/pages/story.mjs'; import * as T from './lib/pages/tools.mjs'; import * as G from './lib/pages/games-pages.mjs'; import * as Pl from './lib/pages/plain.mjs'; import { haiti, news } from './lib/pages/haiti.mjs';
+import * as F from './lib/pages/front.mjs'; import * as X from './lib/pages/explainers.mjs'; import * as St from './lib/pages/story.mjs'; import * as T from './lib/pages/tools.mjs'; import * as G from './lib/pages/games-pages.mjs'; import * as Pl from './lib/pages/plain.mjs'; import { haiti, news } from './lib/pages/haiti.mjs'; import { weather } from './lib/weather.mjs';
 const root = path.dirname(fileURLToPath(import.meta.url)), arg = n => process.argv.includes('--' + n), val = n => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : null; };
 const preview = arg('preview'), fixtures = arg('fixtures'), offline = arg('offline') || fixtures, dist = path.resolve(root, val('out') || (preview ? 'preview' : 'dist')), read = f => fs.readFileSync(path.join(root, f), 'utf8'), sleep = ms => new Promise(r => setTimeout(r, ms));
 const cfg = JSON.parse(read('site.config.json')), feeds = JSON.parse(read('feeds.json'));
@@ -16,7 +16,7 @@ if (ed.few && cfg.others.description) cfg.description = cfg.others.description;
 // Wikipedia and Wikimedia Commons ask for a named program that waits between requests
 const ua = { 'user-agent': `${cfg.name}/2.0 (+${cfg.domain}/sources/)` }, ask = async (u, how) => { for (let i = 0; ; i++) { const r = await fetch(u, { headers: ua, signal: AbortSignal.timeout(30e3) }); if (r.ok) return how(r); if (i > 1 || ![429, 500, 502, 503].includes(r.status)) throw new Error('HTTP ' + r.status); await sleep(Math.min(60, +r.headers.get('retry-after') || 8 * (i + 1)) * 1000); } };
 const net = u => ask(u, r => r.text()), bin = async u => { try { return await ask(u, async r => Buffer.from(await r.arrayBuffer())); } catch { return null; } };
-await background({ root, ed, net, offline }); await photos({ root, ed, net, bin, offline });
+await background({ root, ed, net, offline }); await photos({ root, ed, net, bin, offline }); ed.weather = await weather({ root, now, ask, offline, get });
 if (fixtures && preview) { const miss = (await import('./test/fixtures/preview.mjs')).default(ed); if (miss.length) console.log(`! no preview text for: ${miss.join(' | ')}`); }
 
 fs.rmSync(dist, { recursive: true, force: true });
@@ -41,6 +41,7 @@ if (preview) out('data/pages.json', '[\n' + S.bundle.map(p => JSON.stringify(p))
 out('assets/world.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440"><path d="${read('src/img/world.txt')}"/></svg>`);
 out('data/ask.json', JSON.stringify({ rates: ed.rates, pages: S.pages.filter(p => !p.noindex && !p.front).map(p => [p.title.split(' | ')[0], p.path]), stories: [...ed.stories.map(s => [s.title, s.path, s.srcName]), ...ed.briefs.map(b => [b.text.length > 110 ? b.text.slice(0, 110).replace(/\s+\S*$/, '…') : b.text, b.path, b.label])] }));
 out('data/ids.json', JSON.stringify([...new Set([...ed.stories, ...ed.own, ...ed.briefs, ...(S.explainers || [])].map(s => s.id).filter(Boolean))])); // what deploy/views.php may count
+for (const [k, w] of Object.entries(ed.weather)) out(`data/weather-${k}.json`, JSON.stringify(w));
 out('data/edition.json', JSON.stringify({ id: ed.now, lead: ed.lead.title }));
 if (preview && fs.existsSync(path.join(root, 'test/fixtures/wx.json'))) out('data/wx.json', read('test/fixtures/wx.json'));
 if (!preview) {

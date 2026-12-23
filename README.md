@@ -55,6 +55,10 @@ A second scheduled task prepares one short piece a day for every section: World,
 - **On the site**, the piece of the day leads its section, and **News by day** (`/news/`) lists them all.
 - **To remove a piece**, delete its file in `content/news`. **To stop or slow down the pieces**, change the scheduled task in Claude.
 
+## Weather
+
+The Haiti page and the World page show the weather now and for seven days: eleven cities in Haiti, 18 around the world, and any of the site's other cities from a list. The forecast comes from MET Norway (free, CC BY 4.0) with every build. When a page is more than twelve hours old, the reader's browser asks for a newer one. The cities are in `src/js/lib/forecast.js`.
+
 ## How stories work
 
 Every headline opens on this site, in a reader that slides over the page. How much of an article appears depends on what its publisher allows:
