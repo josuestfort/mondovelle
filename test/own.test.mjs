@@ -14,6 +14,9 @@ test('an article with everything', () => {
   assert.deepEqual([a.path, a.title, a.text, a.section, a.by, new Date(a.t).toISOString(), new Date(a.upd).toISOString()], ['/articles/troops-in-haiti/', 'Troops in Haiti: what we know', 'Two months later.', 'politics', 'Ann Example', '2026-12-22T14:00:00.000Z', '2026-12-22T16:00:00.000Z']);
   assert.deepEqual(a.photo, { name: 'a (1).jpg', caption: 'A street', credit: 'Bo Li' }); assert.deepEqual(a.inside, [{ name: 'b (29 October 2026).png', caption: 'Inside', credit: 'Cy Doe' }]); assert.match(a.html, /href="https:\/\/example\.org\/a_\(b\)"/); assert.match(a.html, /<!--pic 0-->\n<h2 id="next">/);
 });
+test('a name stands above an article only when the article gives it, not because it stands in the settings', () => {
+  const raw = '---\ntitle: A text without a name on it\ndate: 2026-12-22 09:00\n---\nText of the article.', c = { ...cfg, publisher: { name: 'Pat Publisher' } }; assert.equal(article('a.md', raw, { cfg: c, now, sections: SECTIONS, hash }).by, ''); assert.equal(article('a.md', raw.replace('date:', 'author: Ann Example\ndate:'), { cfg: c, now, sections: SECTIONS, hash }).by, 'Ann Example');
+});
 test('slips do not stop an article', () => {
   const a = one('Été à Jacmel.md', '\n--- \nTitle: "It\'s summer"\nSection: beach\nPhoto:\n---\n\nSome text with a ![stray](picture.jpg) in it.'); assert.deepEqual([a.slug, a.title, a.section, a.photo, a.by, a.undated], ['ete-a-jacmel', 'It’s summer', 'world', null, '', true]); assert.ok(!/stray|picture/.test(a.html)); assert.equal(a.t, now);
   assert.equal(one('x.md', '# Only a headline\n\nAnd text.').title, 'Only a headline'); assert.match(one('x.md', '---\ntitle: A\ndraft: yes\n---\nText').why, /draft/); assert.match(one('x.md', '---\ntitle: A\ndate: 2026-12-23 08:00\n---\nText').why, /still to come/); for (const t of ['', '---\ntitle:\n---\n', 'No headline here.']) assert.match(one('x.md', t).why, /no title or no text/);

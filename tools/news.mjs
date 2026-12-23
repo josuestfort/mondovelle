@@ -4,7 +4,8 @@
 //                                         and the events and headlines of the latest edition as a start
 //   node tools/news.mjs check FILE...     everything that is wrong with the pieces
 //   node tools/news.mjs publish FILE... --approved
-//                                         after Josué has read these very texts and said yes: adds his name and the time, checks,
+//                                         after Josué has read these very texts and said yes: adds the time of his yes, checks,
 //                                         puts them online together and waits until the web host has them
+//                                         Texts are signed “Mondovelle”. Only when he asks for his name on a text: add --with-his-name.
 import { run } from '../lib/desk.mjs';
 await run('news', process.argv.slice(2));

@@ -40,7 +40,7 @@ If you change the name, the first letter "o" in it becomes the marble.
 
 ## News about Haiti
 
-Under **Haiti**, a scheduled task prepares a new post once a day: it looks for news, reads the reports and writes a draft. Josué St Fort reads each one. It goes online under his name after he has said yes, and the build leaves out any post without his approval.
+Under **Haiti**, a scheduled task prepares a new post once a day: it looks for news, reads the reports and writes a draft. You read each one. It goes online after your yes, and the build leaves out any post that you have not approved. Posts are signed "Mondovelle", and with your name only when you ask for it.
 
 - **The rules** for these posts are in `content/haiti/RULES.md`. A program checks each post (`lib/haiti.mjs`): at least two different sources, one of them trusted, no long quotations, no repetition. A post that fails, or that has no approval, is not shown.
 - **Photos** come from the list `content/haiti/photos.json`, with captions that say what is shown and when.
@@ -49,7 +49,7 @@ Under **Haiti**, a scheduled task prepares a new post once a day: it looks for n
 
 ## News of the day
 
-A second scheduled task prepares one short piece a day for every section: World, Politics, Business, Science, Environment, Health and Culture. Josué St Fort reads them. The ones that he approves go online under his name; the build leaves out any piece without his approval.
+A second scheduled task prepares one short piece a day for every section: World, Politics, Business, Science, Environment, Health and Culture. You read them. The ones that you approve go online; the build leaves out any other. They are signed "Mondovelle", and with your name only when you ask for it.
 
 - **The rules** are in `content/news/RULES.md`. The same program checks each piece (`lib/haiti.mjs`), and `node tools/news.mjs` prepares, checks and publishes them.
 - **On the site**, the piece of the day leads its section, and **News by day** (`/news/`) lists them all.
