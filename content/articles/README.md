@@ -19,7 +19,7 @@ To change an article, open its file, press the pencil, and commit again.
 | `photo` | The big photo: see below. |
 | `caption` | What the photo shows. |
 | `credit` | Who took the photo, for a photo of your own. |
-| `date` | Optional, such as `2026-12-22 15:30`, New York time. Without it, the time of publishing counts. With a later time, the article waits until then. |
+| `date` | Optional, such as `2026-12-22 15:30`, New York time. Without it, the time of publishing counts. With a later time, the article waits until then, and its photos are fetched beforehand. |
 | `updated` | The time of a correction or an addition, written the same way. |
 | `draft` | `yes` keeps the article off the site. Anyone can still read the file here, because this repository is public. |
 | `lang` | The language of the text if it is not English, such as `fr` or `ht`. |
