@@ -2,7 +2,7 @@
 // Mondovelle builder. node build.mjs [--offline] [--preview] [--fixtures] [--out dir]
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { gather } from './lib/edition.mjs'; import { photos } from './lib/photos.mjs'; import { background } from './lib/background.mjs'; import { site, esc, adsId } from './lib/html.mjs'; import { front as fm, md } from './lib/markdown.mjs';
-import * as F from './lib/pages/front.mjs'; import * as X from './lib/pages/explainers.mjs'; import * as St from './lib/pages/story.mjs'; import * as T from './lib/pages/tools.mjs'; import * as G from './lib/pages/games-pages.mjs'; import * as Pl from './lib/pages/plain.mjs'; import { haiti, news } from './lib/pages/haiti.mjs'; import { weather } from './lib/weather.mjs';
+import * as F from './lib/pages/front.mjs'; import * as X from './lib/pages/explainers.mjs'; import * as St from './lib/pages/story.mjs'; import * as T from './lib/pages/tools.mjs'; import * as G from './lib/pages/games-pages.mjs'; import * as Pl from './lib/pages/plain.mjs'; import { haiti, news } from './lib/pages/haiti.mjs'; import { weather } from './lib/weather.mjs'; import { walk, version, stamp } from './lib/version.mjs';
 const root = path.dirname(fileURLToPath(import.meta.url)), arg = n => process.argv.includes('--' + n), val = n => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : null; };
 const preview = arg('preview'), fixtures = arg('fixtures'), offline = arg('offline') || fixtures, dist = path.resolve(root, val('out') || (preview ? 'preview' : 'dist')), read = f => fs.readFileSync(path.join(root, f), 'utf8'), sleep = ms => new Promise(r => setTimeout(r, ms));
 const cfg = JSON.parse(read('site.config.json')), feeds = JSON.parse(read('feeds.json'));
@@ -22,7 +22,7 @@ if (fixtures && preview) { const miss = (await import('./test/fixtures/preview.m
 fs.rmSync(dist, { recursive: true, force: true });
 const out = (f, data) => { const p = path.join(dist, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, data); };
 const copy = (from, to) => { if (fs.existsSync(path.join(root, from))) for (const e of fs.readdirSync(path.join(root, from), { withFileTypes: true })) e.isDirectory() ? copy(`${from}/${e.name}`, `${to}/${e.name}`) : (fs.mkdirSync(path.join(dist, to), { recursive: true }), fs.copyFileSync(path.join(root, from, e.name), path.join(dist, to, e.name))); };
-cfg._feeds = feeds; const S = site({ cfg, ed, preview, out });
+cfg._feeds = feeds; const S = site({ cfg, ed, preview, out }), css = read('src/css/site.css') + read('src/css/app.css'), js = walk(path.join(root, 'src/js')).map(f => [f, read('src/js/' + f)]); S.q = preview ? '' : '?v=' + version([css, ...js.flat()]);
 // your note for the day: content/note.md, shown only on its own date and the day after
 if (fs.existsSync(path.join(root, 'content/note.md'))) { const n = fm(read('content/note.md')); if (n.body.trim() && n.meta.date && Math.abs(Date.parse(n.meta.date) - ed.T) < 2 * 864e5) { S.note = { html: md(n.body) }; const i = n.meta.link ? ed.ranked.findIndex(s => s.link === n.meta.link || n.meta.link.replace(/\/+$/, '').endsWith('-' + s.id)) : -1; if (i >= 0) { const l = ed.ranked.splice(i, 1, ed.lead)[0]; ed.lead = l; S.picked = true; } } }
 
@@ -34,8 +34,8 @@ if (!S.picked) { const mine = s => s.own && !s.auto && ed.now - s.t < 72 * 36e5,
 X.load(S, root); St.takes(S, root); F.front(S); F.sections(S); St.pages(S); St.mine(S); haiti(S); news(S); X.pages(S); T.pages(S); G.pages(S); Pl.pages(S); St.credits(S);
 const fresh = [...ed.own, ...(S.explainers || [])].sort((a, b) => b.t - a.t);
 
-out('assets/site.css', read('src/css/site.css') + read('src/css/app.css'));
-copy('src/fonts', 'assets'); copy('src/3d', 'assets/3d'); copy('src/js', 'js'); copy('src/img/static', 'assets');
+out('assets/site.css', css); for (const [f, t] of js) out('js/' + f, stamp(t, S.q));
+copy('src/fonts', 'assets'); copy('src/3d', 'assets/3d'); copy('src/img/static', 'assets');
 for (const p of S.used.values()) for (const f of [...Object.values(p.v), p.share?.f].filter(Boolean)) { const from = path.join(root, p.dir === 'data' || f === p.share?.f ? 'data' : 'src', f), to = path.join(dist, f); if (!fs.existsSync(from)) { console.log('! missing photo ' + f); continue; } fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(from, to); }
 if (preview) out('data/pages.json', '[\n' + S.bundle.map(p => JSON.stringify(p)).join(',\n') + '\n]');
 out('assets/world.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440"><path d="${read('src/img/world.txt')}"/></svg>`);
@@ -52,7 +52,7 @@ if (!preview) {
     const at = path.join(root, 'data/cache/indexnow.txt'); let key = fs.existsSync(at) ? fs.readFileSync(at, 'utf8').trim() : ''; if (!/^[a-f0-9]{32}$/.test(key)) { key = fixtures ? '0'.repeat(32) : [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''); if (!fixtures) { fs.mkdirSync(path.dirname(at), { recursive: true }); fs.writeFileSync(at, key); } } out(key + '.txt', key); }
   if (adsId(cfg)) out('ads.txt', `google.com, ${adsId(cfg)}, DIRECT, f08c47fec0942fa0\n`);
   out('manifest.webmanifest', JSON.stringify({ name: cfg.name, short_name: cfg.name, description: cfg.description, start_url: S.file(''), display: 'standalone', background_color: '#ffffff', theme_color: '#ffffff', icons: [192, 512].map(s => ({ src: S.file(`assets/icon-${s}.png`), sizes: `${s}x${s}`, type: 'image/png', purpose: 'any' })) }));
-  out('sw.js', read('src/sw.js').replace('__V__', S.v).replace('__BASE__', (cfg.basePath || '').replace(/\/$/, '')));
+  out('sw.js', read('src/sw.js').replace('__V__', version(['assets', 'js'].flatMap(d => walk(path.join(dist, d)).flatMap(f => [f, fs.readFileSync(path.join(dist, d, f))])))).replace('__BASE__', (cfg.basePath || '').replace(/\/$/, '')));
   out('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(cfg.name)}</title><link>${esc(S.abs('/'))}</link><description>${esc(cfg.tagline)}</description><language>en</language>${fresh.slice(0, 40).map(e => `<item><title>${esc(e.title)}</title><link>${esc(S.abs(e.path))}</link><guid>${esc(S.abs(e.path))}</guid><pubDate>${new Date(e.t).toUTCString()}</pubDate><description>${esc(e.desc || e.text)}</description></item>`).join('')}</channel></rss>\n`);
   // Google News reads this one: your own articles of the last two days
   const recent = ed.own.filter(a => ed.now - a.t < 48 * 36e5); if (recent.length) out('sitemap-news.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${recent.map(a => `<url><loc>${esc(S.abs(a.path))}</loc><news:news><news:publication><news:name>${esc(cfg.name)}</news:name><news:language>${(a.lang || 'en').slice(0, 2)}</news:language></news:publication><news:publication_date>${iso(a.t)}</news:publication_date><news:title>${esc(a.title)}</news:title></news:news></url>`).join('\n')}\n</urlset>\n`);
