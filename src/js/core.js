@@ -112,6 +112,7 @@ if (!PREVIEW) addEventListener('popstate', e => { const s = e.state; if (s?.read
 
 D.addEventListener('click', e => {
   const b = e.target.closest('.save'); if (b) { const a = b.closest('[data-id]'), s = saved(), i = s.findIndex(x => x.id === a.dataset.id); if (i >= 0) s.splice(i, 1); else { const l = $('h2 a,h3 a', a); s.unshift({ id: a.dataset.id, title: (a.dataset.path ? $('h1', a) : l).textContent.trim().replace(/\s+/g, ' '), path: a.dataset.path || l.getAttribute('href'), src: $('.by span', a)?.textContent || '', at: Date.now() }); } store.set('saved', s.slice(0, 200)); dress(); announce(i >= 0 ? 'Removed from Saved' : 'Saved on this device'); return; }
+  const p = e.target.closest('[data-pass]'); if (p) return share(p.dataset.pass, p.dataset.to, 'Link copied, ready to paste');
   const q = e.target.closest('a[data-q]'); if (q && PREVIEW) window.mvQuery = q.dataset.q;
   const a = e.target.closest('a[data-read]'); if (!a || PREVIEW || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault(); const h = a.getAttribute('href'); read(h).then(ok => { if (ok) { depth++; history.pushState({ read: h, n: depth }, '', h); } });

@@ -1,7 +1,7 @@
 {
   "name": "Mondovelle",
   "tagline": "The world, freshly told",
-  "description": "World news today with photos, updated twice an hour, plus free converters, a world clock, moon and sun times, and five daily puzzles.",
+  "description": "World news today with photos, news from Haiti, free converters, a world clock, moon and sun times, and five daily puzzles.",
   "domain": "https://mondovelle.com",
   "updater": "/update.php",
   "views": "/views.php",

@@ -4,7 +4,7 @@ A glossy daily news site with photos, converters, calculators and puzzles. It re
 
 ## How it stays up to date
 
-GitHub gathers the news, builds the site at least twice an hour and leaves the finished pages in the "Live site" release of this repository. One small file on the web host, `update.php`, collects them. No passwords are stored anywhere, and nothing has to be uploaded again.
+GitHub gathers the news, builds the site several times a day, and after every change, and leaves the finished pages in the "Live site" release of this repository. One small file on the web host, `update.php`, collects them. No passwords are stored anywhere, and nothing has to be uploaded again.
 
 ## Put it online
 
