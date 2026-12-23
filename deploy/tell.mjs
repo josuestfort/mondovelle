@@ -4,7 +4,7 @@ import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath }
 /** Which addresses are worth telling: pages never told before, articles that changed, and with a new article also the two pages that list it. */
 export function news(sitemap, told, domain) {
   const all = [...sitemap.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(m => [m[1].replace(/&amp;/g, '&'), m[2]]), is = u => /^\/(articles|explainers)\/[^/]+\/$/.test(u.slice(domain.length)), out = all.filter(([u, t]) => !(u in told) || (is(u) && told[u] !== t));
-  if (out.some(([u]) => is(u))) for (const p of ['/', '/haiti/', '/articles/']) { const x = all.find(a => a[0] === domain + p); if (x && !out.includes(x)) out.push(x); }
+  if (out.some(([u]) => is(u))) for (const p of ['/', '/haiti/', '/news/', '/articles/']) { const x = all.find(a => a[0] === domain + p); if (x && !out.includes(x)) out.push(x); }
   return out;
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

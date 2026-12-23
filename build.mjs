@@ -2,7 +2,7 @@
 // Mondovelle builder. node build.mjs [--offline] [--preview] [--fixtures] [--out dir]
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { gather } from './lib/edition.mjs'; import { photos } from './lib/photos.mjs'; import { background } from './lib/background.mjs'; import { site, esc, adsId } from './lib/html.mjs'; import { front as fm, md } from './lib/markdown.mjs';
-import * as F from './lib/pages/front.mjs'; import * as X from './lib/pages/explainers.mjs'; import * as St from './lib/pages/story.mjs'; import * as T from './lib/pages/tools.mjs'; import * as G from './lib/pages/games-pages.mjs'; import * as Pl from './lib/pages/plain.mjs'; import { haiti } from './lib/pages/haiti.mjs';
+import * as F from './lib/pages/front.mjs'; import * as X from './lib/pages/explainers.mjs'; import * as St from './lib/pages/story.mjs'; import * as T from './lib/pages/tools.mjs'; import * as G from './lib/pages/games-pages.mjs'; import * as Pl from './lib/pages/plain.mjs'; import { haiti, news } from './lib/pages/haiti.mjs';
 const root = path.dirname(fileURLToPath(import.meta.url)), arg = n => process.argv.includes('--' + n), val = n => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : null; };
 const preview = arg('preview'), fixtures = arg('fixtures'), offline = arg('offline') || fixtures, dist = path.resolve(root, val('out') || (preview ? 'preview' : 'dist')), read = f => fs.readFileSync(path.join(root, f), 'utf8'), sleep = ms => new Promise(r => setTimeout(r, ms));
 const cfg = JSON.parse(read('site.config.json')), feeds = JSON.parse(read('feeds.json'));
@@ -28,10 +28,10 @@ if (fs.existsSync(path.join(root, 'content/note.md'))) { const n = fm(read('cont
 
 if (ed.few) S.picked = true; // your own work is in its place already (see "others" in site.config.json)
 // of the posts about Haiti, the newest one stands beside the big cover; the others have a row of their own
-if (!ed.few) { const autos = ed.ranked.filter(s => s.auto).sort((a, b) => b.t - a.t); ed.ranked = ed.ranked.filter(s => !s.auto); if (autos[0] && ed.now - autos[0].t < 24 * 36e5) ed.ranked.unshift(autos[0]); }
+if (!ed.few) { const autos = ed.ranked.filter(s => s.desk === 'haiti').sort((a, b) => b.t - a.t); ed.ranked = ed.ranked.filter(s => s.desk !== 'haiti'); if (autos[0] && ed.now - autos[0].t < 24 * 36e5) ed.ranked.unshift(autos[0]); }
 // your newest article is the big cover for three days
-if (!S.picked) { const mine = s => s.own && !s.auto && ed.now - s.t < 72 * 36e5, i = mine(ed.lead) ? -1 : ed.ranked.findIndex(mine); if (i >= 0) { const [s] = ed.ranked.splice(i, 1); ed.ranked.splice(ed.ranked[0]?.auto ? 1 : 0, 0, ed.lead); ed.lead = s; } S.picked = mine(ed.lead); }
-X.load(S, root); St.takes(S, root); F.front(S); F.sections(S); St.pages(S); St.mine(S); haiti(S); X.pages(S); T.pages(S); G.pages(S); Pl.pages(S); St.credits(S);
+if (!S.picked) { const mine = s => s.own && !s.auto && ed.now - s.t < 72 * 36e5, i = mine(ed.lead) ? -1 : ed.ranked.findIndex(mine); if (i >= 0) { const [s] = ed.ranked.splice(i, 1); ed.ranked.splice(ed.ranked[0]?.desk === 'haiti' ? 1 : 0, 0, ed.lead); ed.lead = s; } S.picked = mine(ed.lead); }
+X.load(S, root); St.takes(S, root); F.front(S); F.sections(S); St.pages(S); St.mine(S); haiti(S); news(S); X.pages(S); T.pages(S); G.pages(S); Pl.pages(S); St.credits(S);
 const fresh = [...ed.own, ...(S.explainers || [])].sort((a, b) => b.t - a.t);
 
 out('assets/site.css', read('src/css/site.css') + read('src/css/app.css'));
@@ -56,6 +56,7 @@ if (!preview) {
   // Google News reads this one: your own articles of the last two days
   const recent = ed.own.filter(a => ed.now - a.t < 48 * 36e5); if (recent.length) out('sitemap-news.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${recent.map(a => `<url><loc>${esc(S.abs(a.path))}</loc><news:news><news:publication><news:name>${esc(cfg.name)}</news:name><news:language>${(a.lang || 'en').slice(0, 2)}</news:language></news:publication><news:publication_date>${iso(a.t)}</news:publication_date><news:title>${esc(a.title)}</news:title></news:news></url>`).join('\n')}\n</urlset>\n`);
 }
+if (!preview && !fixtures) console.log(`LEADS for the news desk (tools/news.mjs shows them)\n${ed.leads.join('\n')}\nEND OF LEADS`);
 const kb = n => (n / 1024).toFixed(1) + ' KB', idx = path.join(dist, 'index.html');
 console.log(`${S.pages.length} pages, front page ${kb(fs.statSync(idx).size)}, ${ed.stories.length} stories, ${ed.briefs.length} events, ${S.used.size} photos. ${path.relative(process.cwd(), dist)}/`);
 if (/example\.com/.test(cfg.domain) && !preview) console.log('! Set "domain" in site.config.json. Until then every page tells search engines not to index it.');

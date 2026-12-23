@@ -47,6 +47,14 @@ Under **Haiti**, a scheduled task prepares a new post once a day: it looks for n
 - **To remove a post**, delete its file in `content/haiti`. **To stop or slow down the posts**, change the scheduled task in Claude.
 - **Your own articles** stay separate, in `content/articles`. An article with the line `topic: Haiti` also appears under Haiti.
 
+## News of the day
+
+A second scheduled task prepares one short piece a day for every section: World, Politics, Business, Science, Environment, Health and Culture. Josué St Fort reads them. The ones that he approves go online under his name; the build leaves out any piece without his approval.
+
+- **The rules** are in `content/news/RULES.md`. The same program checks each piece (`lib/haiti.mjs`), and `node tools/news.mjs` prepares, checks and publishes them.
+- **On the site**, the piece of the day leads its section, and **News by day** (`/news/`) lists them all.
+- **To remove a piece**, delete its file in `content/news`. **To stop or slow down the pieces**, change the scheduled task in Claude.
+
 ## How stories work
 
 Every headline opens on this site, in a reader that slides over the page. How much of an article appears depends on what its publisher allows:
