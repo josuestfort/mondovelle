@@ -84,6 +84,10 @@ To add a picture to the library, put it in `src/photos` as `name-480.webp` and `
 2. Expect the tool pages to bring the first visitors: conversions, countdowns, moon and sun times. New sites rarely rank for breaking news.
 3. Write. Google ranks original work. One good article or explainer a week will do more than any setting here.
 
+One address for every page: at the web host, switch on the way from `http://` to `https://` (in cPanel: Domains, "Force HTTPS Redirect"). Until then a line at the top of every page does it, which Google follows too, but later and less surely.
+
+The dates in `sitemap.xml` are true: `lib/dates.mjs` moves the date of a page only when its words or links change, and keeps its notes in `data/cache/dates.json`. In Search Console, "Excluded by noindex" is right for stories of other publishers, short event notes, the photo credits, saved stories, and the newest month of a list, which only repeats `/haiti/` or `/news/`.
+
 No one can promise a first-page position. What is already in place: a fast page, one clear title and description per page, structured data, a sitemap, clean links between pages, and a phone layout.
 
 ## Switch on the ads

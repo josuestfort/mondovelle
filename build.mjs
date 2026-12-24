@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Mondovelle builder. node build.mjs [--offline] [--preview] [--fixtures] [--out dir]
+// Mondovelle builder. node build.mjs [--offline] [--preview] [--fixtures] [--out dir] [--dates file]
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { gather } from './lib/edition.mjs'; import { photos } from './lib/photos.mjs'; import { background } from './lib/background.mjs'; import { site, esc, adsId } from './lib/html.mjs'; import { front as fm, md } from './lib/markdown.mjs';
-import * as F from './lib/pages/front.mjs'; import * as X from './lib/pages/explainers.mjs'; import * as St from './lib/pages/story.mjs'; import * as T from './lib/pages/tools.mjs'; import * as G from './lib/pages/games-pages.mjs'; import * as Pl from './lib/pages/plain.mjs'; import { haiti, news } from './lib/pages/haiti.mjs'; import { weather } from './lib/weather.mjs'; import { walk, version, stamp } from './lib/version.mjs';
+import { dates } from './lib/dates.mjs'; import * as F from './lib/pages/front.mjs'; import * as X from './lib/pages/explainers.mjs'; import * as St from './lib/pages/story.mjs'; import * as T from './lib/pages/tools.mjs'; import * as G from './lib/pages/games-pages.mjs'; import * as Pl from './lib/pages/plain.mjs'; import { haiti, news } from './lib/pages/haiti.mjs'; import { weather } from './lib/weather.mjs'; import { walk, version, stamp } from './lib/version.mjs';
 const root = path.dirname(fileURLToPath(import.meta.url)), arg = n => process.argv.includes('--' + n), val = n => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : null; };
 const preview = arg('preview'), fixtures = arg('fixtures'), offline = arg('offline') || fixtures, dist = path.resolve(root, val('out') || (preview ? 'preview' : 'dist')), read = f => fs.readFileSync(path.join(root, f), 'utf8'), sleep = ms => new Promise(r => setTimeout(r, ms));
 const cfg = JSON.parse(read('site.config.json')), feeds = JSON.parse(read('feeds.json'));
@@ -45,8 +45,9 @@ for (const [k, w] of Object.entries(ed.weather)) out(`data/weather-${k}.json`, J
 out('data/edition.json', JSON.stringify({ id: ed.now, lead: ed.lead.title }));
 if (preview && fs.existsSync(path.join(root, 'test/fixtures/wx.json'))) out('data/wx.json', read('test/fixtures/wx.json'));
 if (!preview) {
-  const urls = S.pages.filter(p => !p.noindex), iso = t => new Date(t).toISOString().slice(0, 19) + 'Z';
-  out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(p => `<url><loc>${esc(S.abs(p.path))}</loc><lastmod>${iso(p.mod)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+  const urls = S.pages.filter(p => !p.noindex), iso = t => new Date(t).toISOString().slice(0, 19) + 'Z', kept = val('dates') || (fixtures ? '' : path.join(root, 'data/cache/dates.json')); let was = {}; if (kept) try { was = JSON.parse(fs.readFileSync(kept, 'utf8')); } catch {}
+  const when = dates(urls.filter(p => !p.mod), was, ed.now); if (kept) { fs.mkdirSync(path.dirname(kept), { recursive: true }); fs.writeFileSync(kept, JSON.stringify(when)); }
+  out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(p => `<url><loc>${esc(S.abs(p.path))}</loc><lastmod>${iso(p.mod ?? when[p.path][1])}</lastmod></url>`).join('\n')}\n</urlset>\n`);
   out('robots.txt', `User-agent: *\nAllow: /\n${[cfg.updater, cfg.views].filter(Boolean).map(p => `Disallow: ${p}\n`).join('')}\nSitemap: ${S.abs('/sitemap.xml')}\n${ed.own.some(a => ed.now - a.t < 48 * 36e5) ? `Sitemap: ${S.abs('/sitemap-news.xml')}\n` : ''}`);
   { // the key that lets deploy/tell.mjs tell search engines about new pages: made once, kept with the cache, readable at the top of the site
     const at = path.join(root, 'data/cache/indexnow.txt'); let key = fs.existsSync(at) ? fs.readFileSync(at, 'utf8').trim() : ''; if (!/^[a-f0-9]{32}$/.test(key)) { key = fixtures ? '0'.repeat(32) : [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''); if (!fixtures) { fs.mkdirSync(path.dirname(at), { recursive: true }); fs.writeFileSync(at, key); } } out(key + '.txt', key); }
