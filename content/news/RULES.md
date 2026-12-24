@@ -13,6 +13,7 @@ The pieces are signed "Mondovelle". His own name stands above a piece only when 
 - Across the seven pieces, take different countries and different subjects. No more than two pieces a day about war or violence.
 - News from Haiti belongs to the other desk (`content/haiti`), which has its own post every day.
 - `node tools/news.mjs brief` shows what was written lately. Do not repeat a subject. When a story moves on, write only if there is something new, and link to the earlier piece (`/articles/its-name/`).
+- Something large that has just happened does not wait for the morning: it has its own rules in `BREAKING.md`. If the brief names a breaking piece that is still short, and there is more to say now, extend that file instead of writing a second piece about the same event.
 - If a section has no good story, leave it out and say so. Google marks down sites that publish many thin pages, and readers do not come back to them.
 
 ## 2. Read the sources

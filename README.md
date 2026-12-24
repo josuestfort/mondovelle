@@ -55,6 +55,15 @@ A second scheduled task prepares one short piece a day for every section: World,
 - **On the site**, the piece of the day leads its section, and **News by day** (`/news/`) lists them all.
 - **To remove a piece**, delete its file in `content/news`. **To stop or slow down the pieces**, change the scheduled task in Claude.
 
+## Breaking news
+
+A third scheduled task looks at the news every hour during the day. It stays silent unless something large has just happened. Then it shows you a short first report and asks. After your yes, the site has it about a minute later.
+
+- **On the site**, the newest breaking piece stands first on the front page with a red label, and a red line leads to it from every other page. This ends by itself six hours after the piece went online or was last updated, and after 24 hours at the latest.
+- **The rules** are in `content/news/BREAKING.md`: two trusted sources, what is certain, and what is not known yet. `node tools/news.mjs pulse` shows what stands on the site and how such a piece looks.
+- **For your own article**, write the line `breaking: yes` at its top. Take the line out, and the label is gone.
+- **To look less often**, change the scheduled task in Claude.
+
 ## Weather
 
 The Haiti page and the World page show the weather now and for seven days: eleven cities in Haiti, 18 around the world, and any of the site's other cities from a list. The forecast comes from MET Norway (free, CC BY 4.0) with every build. When a page is more than twelve hours old, the reader's browser asks for a newer one. The cities are in `src/js/lib/forecast.js`.

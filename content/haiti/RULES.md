@@ -11,6 +11,7 @@ The posts are signed "Mondovelle". His own name stands above a post only when he
 - One subject per post, and it must be news: reported in the last 36 hours, or in the last seven days for farming, culture, education, the environment, sport and the diaspora.
 - There is one post a day, so choose the news that matters most to readers that day. Do not take the same subject two days in a row unless nothing else is as important. Between two good stories, take the subject that has waited longest: `node tools/haiti.mjs brief` shows this, and it shows posts that still wait for a yes. The section should show the whole country: politics, but also farming, culture, schools, health, business and life outside Port-au-Prince.
 - No more than two posts about security in 24 hours.
+- Something large that has just happened does not wait for the next post: it has its own rules in `content/news/BREAKING.md`. If the brief names a breaking post that is still short, and there is more to say now, extend that file instead of writing a second post about the same event.
 - Do not repeat an earlier post. When the same story moves on, write only if there is something new to say, and link to the earlier post (`/articles/its-name/`).
 
 ## 2. Read the sources

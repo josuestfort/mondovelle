@@ -31,6 +31,8 @@ if (ed.few) S.picked = true; // your own work is in its place already (see "othe
 if (!ed.few) { const autos = ed.ranked.filter(s => s.desk === 'haiti').sort((a, b) => b.t - a.t); ed.ranked = ed.ranked.filter(s => s.desk !== 'haiti'); if (autos[0] && ed.now - autos[0].t < 24 * 36e5) ed.ranked.unshift(autos[0]); }
 // your newest article is the big cover for three days
 if (!S.picked) { const mine = s => s.own && !s.auto && ed.now - s.t < 72 * 36e5, i = mine(ed.lead) ? -1 : ed.ranked.findIndex(mine); if (i >= 0) { const [s] = ed.ranked.splice(i, 1); ed.ranked.splice(ed.ranked[0]?.desk === 'haiti' ? 1 : 0, 0, ed.lead); ed.lead = s; } S.picked = mine(ed.lead); }
+// breaking news comes before everything else for some hours
+if (S.hot.length) { const all = [ed.lead, ...ed.ranked].filter(s => !S.hot.includes(s)); [ed.lead, ...ed.ranked] = [...S.hot, ...all]; S.picked = true; }
 X.load(S, root); St.takes(S, root); F.front(S); F.sections(S); St.pages(S); St.mine(S); haiti(S); news(S); X.pages(S); T.pages(S); G.pages(S); Pl.pages(S); St.credits(S);
 const fresh = [...ed.own, ...(S.explainers || [])].sort((a, b) => b.t - a.t);
 

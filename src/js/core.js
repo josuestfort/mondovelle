@@ -70,6 +70,7 @@ async function mountIn(root, keep) { for (const box of $$('[data-mount]', root))
 export async function mountAll(root = $('#page')) { undo.forEach(f => { try { f(); } catch { /* gone */ } }); undo = []; dress(root); views(root); await mountIn(root); }
 /** Relative times, saved marks and finished puzzles. */
 export function dress(root = D) {
+  for (const e of $$('[data-until]', root)) if (+e.dataset.until < Date.now()) e.remove(); // breaking news is over
   for (const t of $$('time[datetime*=T]', root)) { const m = Math.max(1, Math.round((Date.now() - Date.parse(t.dateTime)) / 6e4)); t.textContent = m < 60 ? `${m} min ago` : m < 1410 ? `${Math.round(m / 60)} hour${Math.round(m / 60) === 1 ? '' : 's'} ago` : m < 2880 ? 'yesterday' : `${Math.round(m / 1440)} days ago`; }
   const s = saved(), ids = new Set(s.map(x => x.id)); $('#savedn').textContent = s.length || '';
   for (const a of $$('[data-id]', root)) { const b = $('.save', a); if (b) { const on = ids.has(a.dataset.id); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Remove from saved stories' : 'Save this story'); } if (seen && a.dataset.t && +a.dataset.t > seen) a.classList.add('new'); }
