@@ -57,12 +57,11 @@ A second scheduled task prepares one short piece a day for every section: World,
 
 ## Breaking news
 
-A third scheduled task looks at the news every hour during the day. It stays silent unless something large has just happened. Then it shows you a short first report and asks. After your yes, the site has it about a minute later.
+When something large has just happened, the site can carry a short first report. Send Claude one line about the event, and it writes the report, shows it to you and asks. After your yes, the site has it about a minute later. A scheduled task in Claude can also look for such events every hour, if you want one.
 
 - **On the site**, the newest breaking piece stands first on the front page with a red label, and a red line leads to it from every other page. This ends by itself six hours after the piece went online or was last updated, and after 24 hours at the latest.
 - **The rules** are in `content/news/BREAKING.md`: two trusted sources, what is certain, and what is not known yet. `node tools/news.mjs pulse` shows what stands on the site and how such a piece looks.
 - **For your own article**, write the line `breaking: yes` at its top. Take the line out, and the label is gone.
-- **To look less often**, change the scheduled task in Claude.
 
 ## Weather
 
