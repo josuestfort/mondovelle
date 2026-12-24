@@ -28,7 +28,7 @@ What `views.php` does: it counts how often each article is opened, for the numbe
 | Setting | What it does |
 |---|---|
 | `name`, `tagline`, `description` | The site's name everywhere, and the text Google shows |
-| `publisher` | Your name, email and country, for the About, Contact and Privacy pages. Google looks for these. |
+| `publisher` | Your name, email and country, for the About, Contact and Privacy pages, and for the hidden facts that Google reads. This puts your name on no article: an article carries it only with its own line `author`. |
 | `city`, `timezone` | The default city, and when midnight falls for the daily puzzles |
 | `adsense` | See below |
 | `others` | From the day in `from` on, your own work fills the site: the front page shows it first, and at most `max` stories of other publishers stay, in one short list and in their sections. `description` is the text that Google then shows. Remove the line to go back to the full news. |
