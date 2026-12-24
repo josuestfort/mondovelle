@@ -10,7 +10,8 @@ Everything in `RULES.md` (and in `content/haiti/RULES.md` for Haiti) also holds 
 
 All of these must be true:
 
-- It happened, or became known, in the last two hours. What is older belonged to an earlier look at the news, or waits for the next morning.
+- It happened, or became known, since the last look at the news. At the first look of the day that means since the evening before. What is older was shown to Josué by an earlier look, or did not pass, and he should not get the same event twice. There is one exception: an event of the last three hours that only now has its second trusted source.
+- It is not on the site yet.
 - It is large. For the world: a head of state or government dies, resigns or is removed; a war begins or ends; an attack or an accident with many dead; an earthquake, a storm or an eruption that destroys; an epidemic is declared; a decision of a court, a parliament, a government or a central bank that nobody had on the calendar and that changes the lives of millions; someone whom the whole world knows has died; a discovery or a first that will stand in the history books.
 - For Haiti the bar is lower, because many readers have family there: a change at the head of the state or the police, a decision about the election, an attack or a rescue that the whole country speaks of, the airport or the border closes or opens, a disaster, a decision abroad about Haitians (protected status, deportation flights, visas).
 - Two trusted newsrooms or public bodies (the list in `lib/haiti.mjs`) report it, each from its own knowledge. Two that quote the same third one count as one.
@@ -21,6 +22,7 @@ If you hesitate, it is not breaking news. Most hours have none, and many days ha
 
 ## 2. Read
 
+- A plain web search mostly brings old pages. Ask for a thorough, fresh search, name the day in the query, and look at the date and the time of every result.
 - Open both reports and note the time of each one. If a public body speaks (the survey that measures earthquakes, the health agency, the court, the government), open its page too.
 - Use only what both reports say, or what an authority says under its own name.
 - The number of dead and injured, only from an authority that is named, with the time, and with "at least" where the authority says so. If the figures differ, leave them out and write that they differ.
