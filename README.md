@@ -1,6 +1,8 @@
 # Mondovelle
 
-A glossy daily news site with photos, converters, calculators and puzzles. It rebuilds itself every half hour and needs no database.
+Mondovelle is an independent news website at **[mondovelle.com](https://mondovelle.com/)**, online since December 2026. It brings together world news, news from Haiti, clear explainers, free tools such as converters and calculators, and five daily puzzles.
+
+This repository holds the program that builds its pages, several times a day and after every change. It needs no database.
 
 ## How it stays up to date
 
@@ -93,7 +95,11 @@ To add a picture to the library, put it in `src/photos` as `name-480.webp` and `
 2. Expect the tool pages to bring the first visitors: conversions, countdowns, moon and sun times. New sites rarely rank for breaking news.
 3. Write. Google ranks original work. One good article or explainer a week will do more than any setting here.
 
-One address for every page: at the web host, switch on the way from `http://` to `https://` (in cPanel: Domains, "Force HTTPS Redirect"). Until then a line at the top of every page does it, which Google follows too, but later and less surely.
+**Who you are, in the same words everywhere.** The page About, the foot of every page and the hidden facts for search engines say the same thing about the site (`lib/html.mjs`, from `site.config.json`). Where such facts are missing, the AI answers above the search results guess, and may describe another address in place of the site.
+
+**One address for every page.** Addresses that also belong to the site are listed under `otherAddresses` in `site.config.json`. Once such an address is connected to the site's folder at the web host, a line at the top of every page sends its visitors to the right one. A permanent redirect at the web host does the same earlier and more surely.
+
+The same line leads from `http://` to `https://`. The web host can do this too (in cPanel: Domains, "Force HTTPS Redirect").
 
 The dates in `sitemap.xml` are true: `lib/dates.mjs` moves the date of a page only when its words or links change, and keeps its notes in `data/cache/dates.json`. In Search Console, "Excluded by noindex" is right for stories of other publishers, short event notes, the photo credits, saved stories, and the newest month of a list, which only repeats `/haiti/` or `/news/`.
 

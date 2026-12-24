@@ -3,6 +3,8 @@
   "tagline": "The world, freshly told",
   "description": "World news today with photos, news from Haiti, free converters, a world clock, moon and sun times, and five daily puzzles.",
   "domain": "https://mondovelle.com",
+  "otherAddresses": ["mondovelle.online"],
+  "founded": "2026-12-22",
   "updater": "/update.php",
   "views": "/views.php",
   "timezone": "America/New_York",
