@@ -1,6 +1,6 @@
 # Breaking news: the rules for a first report
 
-Most news can wait for the piece of the next morning. This page is for the few events that cannot: something large that has just happened. Josué asked for it on December 24, 2026: "could you also have access to the news as soon as the information is available. Sort of breaking news".
+Most news can wait for the piece of the next morning. This page is for the few events that cannot: something large that has just happened. Josué asked for it on December 24, 2026: "could you also have access to the news as soon as the information is available. Sort of breaking news". A scheduled task looks at the news every three hours, from 7:34 AM to 10:34 PM, New York time ("Do every 3h", the same day).
 
 A piece of breaking news is short, goes online only after Josué St Fort has read it and said yes, and says plainly what nobody knows yet. First reports are often wrong. When a rule and speed are in conflict, the rule wins: ten minutes later and right is better than first and wrong.
 
@@ -10,7 +10,7 @@ Everything in `RULES.md` (and in `content/haiti/RULES.md` for Haiti) also holds 
 
 All of these must be true:
 
-- It happened, or became known, since the last look at the news. At the first look of the day that means since the evening before. What is older was shown to Josué by an earlier look, or did not pass, and he should not get the same event twice. There is one exception: an event of the last three hours that only now has its second trusted source.
+- It happened, or became known, since the last look at the news. At the first look of the day that means since the evening before. What is older was shown to Josué by an earlier look, or did not pass, and he should not get the same event twice. There is one exception: an event of the last six hours that only now has its second trusted source.
 - It is not on the site yet.
 - It is large. For the world: a head of state or government dies, resigns or is removed; a war begins or ends; an attack or an accident with many dead; an earthquake, a storm or an eruption that destroys; an epidemic is declared; a decision of a court, a parliament, a government or a central bank that nobody had on the calendar and that changes the lives of millions; someone whom the whole world knows has died; a discovery or a first that will stand in the history books.
 - For Haiti the bar is lower, because many readers have family there: a change at the head of the state or the police, a decision about the election, an attack or a rescue that the whole country speaks of, the airport or the border closes or opens, a disaster, a decision abroad about Haitians (protected status, deportation flights, visas).
