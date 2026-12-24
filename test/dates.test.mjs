@@ -24,4 +24,10 @@ test('http:// goes on by https://, first thing on every page, only at our own ad
   assert.equal(go('http://mondovelle.com/haiti/?x=1#a'), 'https://mondovelle.com/haiti/?x=1#a'); assert.equal(go('https://mondovelle.com/haiti/'), null); assert.equal(go('http://127.0.0.1:8080/haiti/'), null);
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []); for (const f of walk(path.join(dir, '1'))) assert.equal(fs.readFileSync(f, 'utf8').split("location.protocol==='http:'").length, 2, f);
 });
+test('the page of all tools gets a new date with a new tool, and no page names an old number of cities', async () => {
+  const D = path.join(dir, 'copy'); fs.cpSync(root, D, { recursive: true, filter: f => !/[\\/](\.git|dist|preview|package|node_modules)$/.test(f) }); const p = path.join(D, 'lib/html.mjs'), s = fs.readFileSync(p, 'utf8'), a = 'Countdown, laps and focus sessions'; assert.equal(s.split(a).length, 2); fs.writeFileSync(p, s.replace(a, 'Countdown, laps, focus sessions and an egg clock'));
+  const notes = path.join(dir, 'notes.json'), run = (cwd, t) => { execFileSync('node', ['build.mjs', '--fixtures', '--now', new Date(t).toISOString(), '--out', path.join(dir, 'x'), '--dates', notes], { cwd, env: { ...process.env, SITE_DOMAIN: 'https://mondovelle.com' } }); return p => fs.readFileSync(path.join(dir, 'x', p), 'utf8'); };
+  const o = map(run(root, T0)), n = map(run(D, T0 + 36e5)); assert.deepEqual(Object.keys(o).filter(p => o[p] !== n[p]), ['/tools/']);
+  const { CITIES } = await import('../src/js/lib/cities.js'); for (const p of ['time', 'sun', 'tools']) for (const m of one(`${p}/index.html`).matchAll(/(over )?(\d+) cities/g)) assert.ok(m[1] ? +m[2] < CITIES.length : +m[2] === CITIES.length, `${p}: ${m[0]}`);
+});
 test.after(() => fs.rmSync(dir, { recursive: true, force: true }));
