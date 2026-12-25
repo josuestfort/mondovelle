@@ -43,6 +43,7 @@ if (preview) out('data/pages.json', '[\n' + S.bundle.map(p => JSON.stringify(p))
 out('assets/world.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440"><path d="${read('src/img/world.txt')}"/></svg>`);
 out('data/ask.json', JSON.stringify({ rates: ed.rates, pages: S.pages.filter(p => !p.noindex && !p.front).map(p => [p.title.split(' | ')[0], p.path, ...(p.also ? [p.also] : [])]), stories: [...ed.stories.map(s => [s.title, s.path, s.srcName]), ...ed.briefs.map(b => [b.text.length > 110 ? b.text.slice(0, 110).replace(/\s+\S*$/, '…') : b.text, b.path, b.label])] }));
 out('data/ids.json', JSON.stringify([...new Set([...ed.stories, ...ed.own, ...ed.briefs, ...(S.explainers || [])].map(s => s.id).filter(Boolean))])); // what deploy/views.php may count
+if (!preview && cfg.comments) out('data/talk.json', JSON.stringify(Object.fromEntries([...ed.own, ...(S.explainers || [])].map(s => [s.id, [s.title, S.u(s.path)]])))); // what readers may comment on, for deploy/comments.php
 for (const [k, w] of Object.entries(ed.weather)) out(`data/weather-${k}.json`, JSON.stringify(w));
 out('data/edition.json', JSON.stringify({ id: ed.now, lead: ed.lead.title }));
 if (preview && fs.existsSync(path.join(root, 'test/fixtures/wx.json'))) out('data/wx.json', read('test/fixtures/wx.json'));
@@ -50,7 +51,7 @@ if (!preview) {
   const urls = S.pages.filter(p => !p.noindex), iso = t => new Date(t).toISOString().slice(0, 19) + 'Z', kept = val('dates') || (fixtures ? '' : path.join(root, 'data/cache/dates.json')); let was = {}; if (kept) try { was = JSON.parse(fs.readFileSync(kept, 'utf8')); } catch {}
   const when = dates(urls.filter(p => !p.mod), was, ed.now); if (kept) { fs.mkdirSync(path.dirname(kept), { recursive: true }); fs.writeFileSync(kept, JSON.stringify(when)); }
   out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(p => `<url><loc>${esc(S.abs(p.path))}</loc><lastmod>${iso(p.mod ?? when[p.path][1])}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-  out('robots.txt', `User-agent: *\nAllow: /\n${[cfg.updater, cfg.views].filter(Boolean).map(p => `Disallow: ${p}\n`).join('')}\nSitemap: ${S.abs('/sitemap.xml')}\n${ed.own.some(a => ed.now - a.t < 48 * 36e5) ? `Sitemap: ${S.abs('/sitemap-news.xml')}\n` : ''}`);
+  out('robots.txt', `User-agent: *\nAllow: /\n${[cfg.updater, cfg.views, cfg.comments].filter(Boolean).map(p => `Disallow: ${p}\n`).join('')}\nSitemap: ${S.abs('/sitemap.xml')}\n${ed.own.some(a => ed.now - a.t < 48 * 36e5) ? `Sitemap: ${S.abs('/sitemap-news.xml')}\n` : ''}`);
   { // the key that lets deploy/tell.mjs tell search engines about new pages: made once, kept with the cache, readable at the top of the site
     const at = path.join(root, 'data/cache/indexnow.txt'); let key = fs.existsSync(at) ? fs.readFileSync(at, 'utf8').trim() : ''; if (!/^[a-f0-9]{32}$/.test(key)) { key = fixtures ? '0'.repeat(32) : [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join(''); if (!fixtures) { fs.mkdirSync(path.dirname(at), { recursive: true }); fs.writeFileSync(at, key); } } out(key + '.txt', key); }
   if (adsId(cfg)) out('ads.txt', `google.com, ${adsId(cfg)}, DIRECT, f08c47fec0942fa0\n`);

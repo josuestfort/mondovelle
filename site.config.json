@@ -7,6 +7,7 @@
   "founded": "2026-12-22",
   "updater": "/update.php",
   "views": "/views.php",
+  "comments": "/comments.php",
   "timezone": "America/New_York",
   "city": "new-york",
   "publisher": { "name": "Josué St Fort", "email": "", "country": "" },
