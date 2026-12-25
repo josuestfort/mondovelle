@@ -2,9 +2,12 @@
 /**
  * Mondovelle comments, for Bluehost and any other host with PHP.
  *
- * Put this file beside update.php, in the folder that mondovelle.com opens. Within one hour, open
- * https://mondovelle.com/comments.php and choose a password. From then on readers can write under the articles, and that
- * page shows you what they wrote. Nobody else sees a comment before you publish it.
+ * Put this file beside update.php, in the folder that mondovelle.com opens. From then on readers can write under the
+ * articles. If you want to remove comments yourself, open https://mondovelle.com/comments.php within one hour after the
+ * upload and choose a password.
+ *
+ * Whether comments appear at once or wait for you, how many one reader may send, and which words are refused: the site
+ * says so ("commentRules" in site.config.json). A change there needs no new upload.
  *
  * Everything stays in the folder .htcomments, in files that web servers never show. Of each comment that is the name,
  * the text and the time. A scrambled form of the sender's address is kept for a few hours, against floods of messages.
@@ -32,13 +35,14 @@ desk();
 /** The numbers beside the bubbles, the comments under one article, and a new comment. */
 function answer() {
     global $owner, $dir;
-    if (empty($owner['pass'])) return ['open' => false]; // nobody could publish anything yet
+    if (!free() && empty($owner['pass']) || !ready()) return ['open' => false]; // nobody could publish anything yet
+    sweep();
     if (time() - (int) @filemtime("$dir/.ht-limit.json") > 43200) @unlink("$dir/.ht-limit.json"); // the scrambled addresses
     $known = known();
     if (field('say') !== '') return write($known);
     $all = get('count'); $c = [];
     foreach (array_slice(explode(',', field('ids')), 0, 400) as $id) if (isset($known[$id]) && !empty($all[$id])) $c[$id] = (int) $all[$id];
-    $out = ['open' => true, 'c' => (object) $c]; $of = field('of');
+    $out = ['open' => true, 'free' => free(), 'c' => (object) $c]; $of = field('of');
     if (isset($known[$of])) {
         $out['l'] = array_slice(get("on-$of"), 0, 300);
         $out['k'] = time() . '.' . seal(time() . '|' . $of);
@@ -48,9 +52,9 @@ function answer() {
     return $out;
 }
 
-/** Takes a new comment. It then waits for the owner. The answer "no" carries a word that the page turns into a sentence. */
+/** Takes a new comment. It appears at once or waits for the owner. The answer "no" carries a word that the page turns into a sentence. */
 function write($known) {
-    global $owner;
+    global $owner; $free = free(); $most = rule('most'); $most = is_array($most) && count($most) === 3 ? array_map('intval', array_values($most)) : [5, 20, 100];
     $of = field('say'); if (!isset($known[$of]) || !here()) return ['no' => 'page'];
     if (field('subject') !== '') return ['no' => 'robot']; // people do not see this field, programs fill it in
     list($t, $sign) = explode('.', field('k') . '.'); $age = time() - (int) $t;
@@ -61,18 +65,22 @@ function write($known) {
     if (size($name) < 2 || size($name) > 40 || !preg_match('~\pL~u', $name)) return ['no' => 'name'];
     if (size($text) < 2 || !preg_match('~[\pL\pN\p{So}]~u', $text)) return ['no' => 'empty'];
     if (size($text) > 2000) return ['no' => 'long'];
-    if (preg_match('~https?:|www\.|<a\s|\[/?url|[^\s@]+@[^\s@]+\.\pL|\b[a-z0-9-]{2,}\.(?:com|net|org|info|biz|xyz|io|ru|cn|su|tk|ml|gl|ly|ht)\b|\b[a-z0-9-]{2,}\.[a-z]{2,8}/\w~iu', "$name\n$text")) return ['no' => 'links'];
+    if (preg_match('~https?:|www\.|<a\s|\[/?url|[^\s@]+@[^\s@]+\.\pL|\b[a-z0-9-]{2,}\.(?:com|net|org|info|biz|xyz|io|ru|cn|su|tk|ml|gl|ly|ht)\b|\b[a-z0-9-]{2,}\.[a-z]{2,8}/\w|(?:\+|\b00)\d[\d ().-]{7,}\d|\(?\b\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b|\b\d{10,}\b~iu', "$name\n$text")) return ['no' => 'links'];
+    if (taken($name, $text) || crude("$name\n$text")) return ['no' => 'words'];
 
     if (!lock()) return ['no' => 'disk'];
-    $wait = get('wait'); if (count($wait) >= 500) return ['no' => 'full'];
-    foreach (array_merge($wait, get("on-$of")) as $x) if ($x['x'] === $text && (!isset($x['of']) || $x['of'] === $of)) return ['no' => 'twice'];
-    if (often('say:' . who(), 5, 600) || often('day:' . who(), 20, 43200)) return ['no' => 'often'];
-    $new = ['i' => bin2hex(random_bytes(10)), 'of' => $of, 'n' => $name, 'x' => $text, 't' => time()]; $wait[] = $new;
-    if (!put('wait', $wait)) return ['no' => 'disk'];
+    $wait = get('wait'); $on = get("on-$of"); if ($free ? count($on) >= 3000 : count($wait) >= 500) return ['no' => 'full'];
+    foreach (array_merge($wait, $on) as $x) if ($x['x'] === $text && (!isset($x['of']) || $x['of'] === $of)) return ['no' => 'twice'];
+    if ($free && size($text) > 30 && often('same:' . substr(seal('same|' . flat($text)), 0, 20), 1, 43200)) return ['no' => 'twice']; // one advertisement under many articles
+    if (often('say:' . who(), $most[0], 600) || often('day:' . who(), $most[1], 43200)) return ['no' => 'often'];
+    if ($free && often('all', $most[2], 3600)) return ['no' => 'full'];
+    $new = ['i' => bin2hex(random_bytes(10)), 'n' => $name, 'x' => $text, 't' => time()];
+    if ($free) { array_unshift($on, $new); if (!keep($of, $on)) return ['no' => 'disk']; } else { $wait[] = $new + ['of' => $of]; if (!put('wait', $wait)) return ['no' => 'disk']; }
     $owner = get('owner'); $tell = !empty($owner['mail']) && empty($owner['told']); if ($tell) { $owner['told'] = time(); put('owner', $owner); }
     unlock();
-    if ($tell) letter('A comment is waiting on Mondovelle', "A reader has written a comment. It appears on the site only if you publish it.\n\nOpen your comments:\n{address}\n\nYou get one message, however many comments come in, until you have opened that page again.");
-    return ['ok' => $new['i'], 'n' => $name, 'x' => $text, 't' => $new['t']];
+    $end = "\n\nOpen your comments:\n{address}\n\nYou get one message, however many comments come in, until you have opened that page again.";
+    if ($tell) $free ? letter('A new comment on Mondovelle', 'A reader has written a comment, and it is on the site.' . $end) : letter('A comment is waiting on Mondovelle', 'A reader has written a comment. It appears on the site only if you publish it.' . $end);
+    return ['ok' => $new['i'], 'n' => $name, 'x' => $text, 't' => $new['t'], 'on' => $free];
 }
 
 /** Plain text: no hidden characters, no towers of accents, no long runs of empty lines. */
@@ -84,12 +92,48 @@ function plain($s, $lines) {
     $s = $lines ? preg_replace(['~[^\S\n]+~u', '~ ?\n ?~', '~\n{3,}~'], [' ', "\n", "\n\n"], $s) : preg_replace('~\s+~u', ' ', $s);
     return trim((string) $s);
 }
+/** Small letters without accents. */
+function flat($s) {
+    $s = (string) preg_replace('~\pM+~u', '', function_exists('mb_strtolower') ? mb_strtolower($s, 'UTF-8') : strtolower($s));
+    return (string) preg_replace(['~[àáâãäå]~u', '~ç~u', '~[èéêë]~u', '~[ìíîï]~u', '~ñ~u', '~[òóôõö]~u', '~[ùúûü]~u', '~[ýÿ]~u'], ['a', 'c', 'e', 'i', 'n', 'o', 'u', 'y'], $s);
+}
 function size($s) { return (int) preg_match_all('~.~su', $s); }
+
+/** What the site says: the articles that take comments and, under "-", the rules. */
+function site() { static $j = null; if ($j === null) { $j = json_decode((string) @file_get_contents(__DIR__ . '/data/talk.json'), true); if (!is_array($j)) $j = []; } return $j; }
+function rule($name) { $j = site(); return isset($j['-'][$name]) ? $j['-'][$name] : null; }
+/** Do comments appear at once? If the site does not say so, they wait for the owner. */
+function free() { return rule('free') === true; }
+
+/** Crude insults, as whole words. The list comes with the rules, written so that nobody has to read it by accident. */
+function crude($s) {
+    $list = rule('words'); if (!is_string($list) || $list === '') return false; $bad = array_flip(explode(',', (string) base64_decode($list)));
+    foreach (preg_split('~[^\pL\pN]+~u', flat($s)) as $w) if ($w !== '' && isset($bad[$w])) return true;
+    return false;
+}
+
+/** The fingerprint of a comment: its letters and numbers. With it, the site can name a comment that has to go without repeating a word of it. */
+function mark($name, $text) { return substr(hash('sha256', (string) preg_replace('~[^\pL\pN]+~u', '', $name . $text)), 0, 16); }
+function marks() { $l = rule('hide'); return is_array($l) ? array_values(array_filter($l, 'is_string')) : []; }
+function taken($name, $text) { $l = marks(); return $l && in_array(mark($name, $text), $l, true); }
+/** Takes away the comments that the site names, once for each new name on that list. */
+function sweep() {
+    global $dir; $l = marks(); if (!$l || !($new = array_diff($l, get('swept'))) || !lock()) return;
+    $stays = function ($x) use ($new) { return !in_array(mark($x['n'], $x['x']), $new, true); };
+    foreach ((array) glob("$dir/.ht-on-*.json") as $f) { $of = substr(basename((string) $f, '.json'), 7); if (!valid($of)) continue; $a = get("on-$of"); $b = array_values(array_filter($a, $stays)); if (count($b) < count($a)) keep($of, $b); }
+    $a = get('wait'); $b = array_values(array_filter($a, $stays)); if (count($b) < count($a)) put('wait', $b);
+    put('swept', $l); unlock();
+}
+
+/** The secret that signs the tickets. It is made when the first reader comes, or with the first password. */
+function ready() {
+    global $owner; if (!empty($owner['key'])) return true; if (!lock()) return false; $owner = get('owner'); $ok = true;
+    if (empty($owner['key'])) { $owner['key'] = bin2hex(random_bytes(32)); $ok = put('owner', $owner); } unlock(); return $ok;
+}
 
 /** The articles that readers can comment on. The builder lists them with title and address, so nobody can invent one. */
 function known() {
-    $j = json_decode((string) @file_get_contents(__DIR__ . '/data/talk.json'), true); $out = [];
-    if (is_array($j)) foreach ($j as $id => $x) if (valid($id) && is_array($x) && isset($x[0], $x[1]) && is_string($x[0]) && is_string($x[1])) $out[$id] = $x;
+    $out = []; foreach (site() as $id => $x) if (valid($id) && is_array($x) && isset($x[0], $x[1]) && is_string($x[0]) && is_string($x[1])) $out[$id] = $x;
     return $out;
 }
 function valid($id) { return (bool) preg_match('~^[a-z0-9]{1,24}$~D', (string) $id); }
@@ -169,7 +213,7 @@ function desk() {
         header('Location: comments.php?' . ($local ? '' : 's&') . 'm=' . $say, true, 303); exit;
     }
     $m = isset($_GET['m']) && is_string($_GET['m']) ? $_GET['m'] : '';
-    if (!$set) return page('Choose a password', $m, $new ? form_first() : '<p>Only you may choose the password, so this page takes the first one only within an hour after the file arrived. That hour is over.</p><p>Upload <b>comments.php</b> once more in the File Manager, let it replace the old file, and open this page again.</p>');
+    if (!$set) return page(free() ? 'Comments are open' : 'Choose a password', $m, (free() ? '<p>Readers can write, and nobody has to approve anything. With a password you can remove comments on this page.</p>' : '') . ($new ? form_first() : '<p>Only you may choose the password, so this page takes the first one only within an hour after the file arrived. That hour is over.</p><p>Upload <b>comments.php</b> once more in the File Manager, let it replace the old file, and open this page again.</p>'));
     if ($me === '') return page('Comments on Mondovelle', $m, '<p>This page belongs to the publisher.</p><form method="post"><input type="hidden" name="do" value="in"><label for="p">Password</label><input id="p" name="pass" type="password" autocomplete="current-password" required autofocus><div class="b"><button>Open</button></div></form>');
     if (!empty($owner['told']) && lock()) { $owner = get('owner'); $owner['told'] = 0; put('owner', $owner); unlock(); } // the next comment may bring a message again
     listing($m, $me);
@@ -190,7 +234,7 @@ function first() {
     global $owner; $pass = field('pass'); $mail = trim(field('mail'));
     if (size($pass) < 10 || strlen($pass) > 200) return 'short'; if ($mail !== '' && !filter_var($mail, FILTER_VALIDATE_EMAIL)) return 'mailno';
     if (!lock()) return 'folder'; $owner = get('owner'); if (!empty($owner['pass'])) return 'set';
-    $owner = ['pass' => password_hash(digest($pass), PASSWORD_DEFAULT), 'key' => bin2hex(random_bytes(32)), 'mail' => $mail, 'told' => 0, 'in' => []]; open_for();
+    $owner = ['pass' => password_hash(digest($pass), PASSWORD_DEFAULT), 'key' => isset($owner['key']) ? $owner['key'] : bin2hex(random_bytes(32)), 'mail' => $mail, 'told' => 0, 'in' => []]; open_for();
     if (!put('owner', $owner)) return 'folder'; unlock(); if ($mail !== '') hello(); return $mail !== '' ? 'first2' : 'first';
 }
 /** PHP's own way of keeping passwords reads only the first 72 letters; this makes every letter count. */
@@ -202,7 +246,8 @@ function enter() {
     if (!password_verify(digest(field('pass')), $owner['pass'])) { usleep(300000); return 'wrong'; }
     if (!lock()) return 'disk'; $owner = get('owner'); open_for(); return put('owner', $owner) ? 'in' : 'disk';
 }
-function hello() { letter('Messages about comments are on', "From now on you get a message like this one when a comment is waiting on Mondovelle.\n\nOpen your comments:\n{address}"); }
+function when() { return free() ? 'when there is a new comment' : 'when a comment is waiting'; }
+function hello() { letter('Messages about comments are on', 'From now on you get a message like this one ' . when() . " on Mondovelle.\n\nOpen your comments:\n{address}"); }
 
 /** One press of a button on the page. */
 function act($do, $me) {
@@ -230,9 +275,9 @@ function keep($of, $l) { if (!put("on-$of", $l)) return false; $n = get('count')
 
 function form_first() {
     global $WAIT; $end = date('g:i A', (int) @filectime(__FILE__) + $WAIT);
-    return '<p>With this password you open this page and decide which comments appear on Mondovelle. Choose one that you use nowhere else, and let your browser remember it.</p><p>This page waits for you until ' . $end . ', New York time.</p>'
+    return '<p>' . (free() ? '' : 'With this password you open this page and decide which comments appear on Mondovelle. ') . 'Choose one that you use nowhere else, and let your browser remember it.</p><p>You can do that until ' . $end . ', New York time.</p>'
         . '<form method="post"><input type="hidden" name="do" value="set"><label for="p">New password, at least 10 characters</label><input id="p" name="pass" type="password" autocomplete="new-password" minlength="10" maxlength="200" required>'
-        . '<label for="e">Your email address, if you want a message when a comment is waiting. You can leave this empty.</label><input id="e" name="mail" type="email" autocomplete="email" maxlength="200"><div class="b"><button>Save and open the comments</button></div></form>';
+        . '<label for="e">Your email address, if you want a message ' . when() . '. You can leave this empty.</label><input id="e" name="mail" type="email" autocomplete="email" maxlength="200"><div class="b"><button>' . (free() ? 'Save' : 'Save and open the comments') . '</button></div></form>';
 }
 
 function listing($m, $me) {
@@ -243,17 +288,17 @@ function listing($m, $me) {
         return '<article class="c"><b>' . h($x['n']) . '</b> <small>' . date('F j, g:i A', $x['t']) . '</small><small class="u">' . $on . '</small><p>' . h($x['x']) . '</p><div class="b">' . $buttons . '</div></article>';
     };
     $id = function ($x) { return '<input type="hidden" name="id" value="' . h($x['i']) . '">'; };
-    $out = $n ? '' : '<p>New comments appear here first. Readers see them after you press Publish.</p>';
+    $free = free(); $out = $n ? '' : ($free ? '<p>New comments appear on the site at once. Here you can remove them.</p>' : '<p>New comments appear here first. Readers see them after you press Publish.</p>');
     foreach (array_slice(array_reverse($wait), 0, 100) as $x) $out .= $one($x, $x['of'], $go('yes', 'Publish', $id($x)) . $go('no', 'Delete', $id($x), 'Delete this comment for good?', 'q'));
     if ($n > 100) $out .= '<p>' . ($n - 100) . ' more wait behind these.</p>';
     if ($n > 4) $out .= '<div class="b">' . $go('none', "Delete all $n that are waiting", '<input type="hidden" name="at" value="' . time() . '">', "Delete all $n waiting comments for good?", 'q') . '</div>';
     $on = []; foreach ((array) glob("$dir/.ht-on-*.json") as $f) { $of = substr(basename((string) $f, '.json'), 7); if (valid($of)) foreach (get("on-$of") as $x) $on[] = $x + ['of' => $of]; }
     usort($on, function ($a, $b) { return $b['t'] - $a['t']; }); $k = count($on);
-    $out .= '<h2>On the site' . ($k ? ": $k" : '') . '</h2>'; if (!$k) $out .= '<p>Nothing has been published yet.</p>';
+    if ($n || !$free) { $out .= '<h2>On the site' . ($k ? ": $k" : '') . '</h2>'; if (!$k) $out .= '<p>Nothing has been published yet.</p>'; }
     foreach (array_slice($on, 0, 100) as $x) $out .= $one($x, $x['of'], $go('off', 'Remove', $id($x) . '<input type="hidden" name="of" value="' . h($x['of']) . '">', 'Remove this comment from the site for good?', 'q'));
     $mail = isset($owner['mail']) ? $owner['mail'] : '';
-    $out .= '<h2>Message by email</h2><form method="post"><input type="hidden" name="do" value="mail">' . $t . '<label for="e">' . ($mail !== '' ? 'You get a message at this address when a comment is waiting. Empty the field to stop it.' : 'Enter your address if you want a message when a comment is waiting.') . '</label><input id="e" name="mail" type="email" autocomplete="email" maxlength="200" value="' . h($mail) . '"><div class="b"><button>Save</button></div></form>';
-    page($n === 0 ? 'No comment is waiting' : ($n === 1 ? '1 comment is waiting' : "$n comments are waiting"), $m, $out . '<div class="b end">' . $go('out', 'Sign out', '', '', 'q') . '</div>');
+    $out .= '<h2>Message by email</h2><form method="post"><input type="hidden" name="do" value="mail">' . $t . '<label for="e">' . ($mail !== '' ? 'You get a message at this address ' . when() . '. Empty the field to stop it.' : 'Enter your address if you want a message ' . when() . '.') . '</label><input id="e" name="mail" type="email" autocomplete="email" maxlength="200" value="' . h($mail) . '"><div class="b"><button>Save</button></div></form>';
+    page($n === 0 ? ($free ? ($k === 0 ? 'No comments yet' : ($k === 1 ? '1 comment on the site' : "$k comments on the site")) : 'No comment is waiting') : ($n === 1 ? '1 comment is waiting' : "$n comments are waiting"), $m, $out . '<div class="b end">' . $go('out', 'Sign out', '', '', 'q') . '</div>');
 }
 
 /** Asks before something is deleted, and keeps a second press from sending the same thing again. */

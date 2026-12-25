@@ -43,7 +43,7 @@ if (preview) out('data/pages.json', '[\n' + S.bundle.map(p => JSON.stringify(p))
 out('assets/world.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440"><path d="${read('src/img/world.txt')}"/></svg>`);
 out('data/ask.json', JSON.stringify({ rates: ed.rates, pages: S.pages.filter(p => !p.noindex && !p.front).map(p => [p.title.split(' | ')[0], p.path, ...(p.also ? [p.also] : [])]), stories: [...ed.stories.map(s => [s.title, s.path, s.srcName]), ...ed.briefs.map(b => [b.text.length > 110 ? b.text.slice(0, 110).replace(/\s+\S*$/, '…') : b.text, b.path, b.label])] }));
 out('data/ids.json', JSON.stringify([...new Set([...ed.stories, ...ed.own, ...ed.briefs, ...(S.explainers || [])].map(s => s.id).filter(Boolean))])); // what deploy/views.php may count
-if (!preview && cfg.comments) out('data/talk.json', JSON.stringify(Object.fromEntries([...ed.own, ...(S.explainers || [])].map(s => [s.id, [s.title, S.u(s.path)]])))); // what readers may comment on, for deploy/comments.php
+if (!preview && cfg.comments) { const r = cfg.commentRules || {}; out('data/talk.json', JSON.stringify({ '-': { free: r.approve === false, most: r.most, hide: r.hide, words: r.refuse }, ...Object.fromEntries([...ed.own, ...(S.explainers || [])].map(s => [s.id, [s.title, S.u(s.path)]])) })); } // the rules, and what readers may comment on, for deploy/comments.php
 for (const [k, w] of Object.entries(ed.weather)) out(`data/weather-${k}.json`, JSON.stringify(w));
 out('data/edition.json', JSON.stringify({ id: ed.now, lead: ed.lead.title }));
 if (preview && fs.existsSync(path.join(root, 'test/fixtures/wx.json'))) out('data/wx.json', read('test/fixtures/wx.json'));

@@ -8,6 +8,12 @@
   "updater": "/update.php",
   "views": "/views.php",
   "comments": "/comments.php",
+  "commentRules": {
+    "approve": false,
+    "most": [5, 20, 100],
+    "hide": [],
+    "refuse": "YXNzaG9sZSxhc3Nob2xlcyxiaXRjaCxiaXRjaGVzLGJvdWdub3VsZSxib3Vnbm91bGVzLGJvdXplbixjb25uYXJkLGNvbm5hcmRzLGNvbm5hc3NlLGNvbm5hc3NlcyxjdW50LGN1bnRzLGRpY2toZWFkLGRpY2toZWFkcyxlbmN1bGUsZW5jdWxlcixlbmN1bGVzLGZhZ2dvdCxmYWdnb3RzLGZkcCxmdWNrLGZ1Y2tlZCxmdWNrZXIsZnVja2VycyxmdWNraW5nLGZ1Y2tzLGhpanVlcHV0YSxraWtlLGtpa2VzLGtvbGFuZ2V0LGtvbGFuZ3lldCxrb3VsYW5nZXQsa291bGFuZ3lldCxsYW5nZXQsbWFyaWNvbixtYXJpY29uZXMsbW90aGVyZnVja2VyLG1vdGhlcmZ1Y2tlcnMsbmlnZ2EsbmlnZ2FzLG5pZ2dlcixuaWdnZXJzLG5pcXVlLG5pcXVlcixudG0scHV0YSxwdXRhcyxwdXRlLHB1dGVzLHNhbG9wZSxzYWxvcGVzLHdob3JlLHdob3Jlcyx5b3VwaW4seW91cGlucw=="
+  },
   "timezone": "America/New_York",
   "city": "new-york",
   "publisher": { "name": "Josué St Fort", "email": "", "country": "" },
