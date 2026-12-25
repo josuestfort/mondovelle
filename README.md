@@ -10,9 +10,9 @@ GitHub gathers the news, builds the site several times a day, and after every ch
 
 ## Put it online
 
-1. **Upload three files.** In Bluehost, open the File Manager and go to the folder of mondovelle.com. Upload `deploy/update.php`, `deploy/views.php` and `deploy/comments.php` there. Nothing else from this project belongs in that folder.
+1. **Upload three files.** In Bluehost, open the File Manager and go to the folder of mondovelle.com. Upload `deploy/update.php`, `deploy/views.php` and `deploy/talk.php` there. Nothing else from this project belongs in that folder.
 2. **Open the first one once.** Visit `https://mondovelle.com/update.php` and wait until it says "Mondovelle is online".
-3. **If you want to remove comments yourself,** visit `https://mondovelle.com/comments.php` within an hour after the upload and choose a password. See "Comments" below.
+3. **If you want to remove comments yourself,** visit `https://mondovelle.com/talk.php` within an hour after the upload and choose a password. See "Comments" below.
 
 From then on GitHub builds the site up to four times an hour and calls that address. GitHub often runs late or skips a turn. If a call gets lost, the browser of the next reader makes it. If a news source is down, its last good copy is used.
 
@@ -22,7 +22,7 @@ What `views.php` does: it counts how often each article is opened, for the numbe
 
 **If something looks wrong:** open `update.php` again. It says in plain words what is missing. The log of the latest build is `report.txt` in the "Live site" release.
 
-**Another domain or repository:** change `domain` in `site.config.json` and the addresses at the top of `deploy/update.php` and `deploy/comments.php`. **Another host:** any host with PHP 7.4 or newer works the same way. For a host without PHP, run `node build.mjs` and upload the contents of the `dist` folder; set `updater`, `views` and `comments` to `""` first.
+**Another domain or repository:** change `domain` in `site.config.json` and the addresses at the top of `deploy/update.php` and `deploy/talk.php`. **Another host:** any host with PHP 7.4 or newer works the same way. For a host without PHP, run `node build.mjs` and upload the contents of the `dist` folder; set `updater`, `views` and `comments` to `""` first.
 
 ## Fill in `site.config.json`
 
@@ -58,9 +58,9 @@ Readers can write under your own articles, the news pieces, the posts about Hait
 
 What the file on the host turns away by itself: programs and other websites, web and email addresses, telephone numbers, those insults, the same comment twice, and floods of messages. A comment has up to 2,000 characters. It is shown as plain text, whatever someone types. Google's rules for ads also hold for comments, so look at them now and then.
 
-**Your page is `https://mondovelle.com/comments.php`.** With a password you see all comments there and can remove them with one press. If you enter your email address, you get a message when there is a new comment: one message, however many come in, until you have opened the page again. You can choose the password only within an hour after the upload of the file, because only you know that the file is new. Without a password, comments work all the same.
+**Your page is `https://mondovelle.com/talk.php`.** With a password you see all comments there and can remove them with one press. If you enter your email address, you get a message when there is a new comment: one message, however many come in, until you have opened the page again. You can choose the password only within an hour after the upload of the file, because only you know that the file is new. Without a password, comments work all the same.
 
-**If you forget the password:** open the File Manager, press Settings and tick "Show Hidden Files". Delete the file `.ht-owner.json` in the folder `.htcomments`, upload `comments.php` again and open your page within the hour. The comments stay.
+**If you forget the password:** open the File Manager, press Settings and tick "Show Hidden Files". Delete the file `.ht-owner.json` in the folder `.htcomments`, upload `talk.php` again and open your page within the hour. The comments stay.
 
 Everything stays on the web host, in the folder `.htcomments`: the name, the text and the time of each comment, and for less than a day a scrambled form of the sender's address. Nothing of it comes into this repository. The rules for readers are on the Terms page, and the Privacy page says what is kept.
 

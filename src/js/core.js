@@ -96,7 +96,7 @@ async function views(root) {
 
 /* ---- how many comments an article has ---- */
 const TALK = R.dataset.talk, said = {};
-/** Fills in the numbers beside the bubbles; m/talk.js asks for the comments under an article in the same request. Without comments.php on the host, or before its password is chosen, nothing appears. */
+/** Fills in the numbers beside the bubbles; m/talk.js asks for the comments under an article in the same request. Without talk.php on the host, or before its password is chosen, nothing appears. */
 export async function talk(root, more = {}) {
   const ids = [...new Set($$('.cm', root).map(e => e.dataset.c))]; if (PREVIEW || !TALK || !ids.length) return null;
   try {

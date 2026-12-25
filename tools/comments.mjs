@@ -4,7 +4,7 @@
 //   node tools/comments.mjs words            shows the refused words
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
 const file = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'site.config.json');
-/** Letters and numbers only, so that line breaks and quotation marks do not matter. The same rule is in deploy/comments.php. */
+/** Letters and numbers only, so that line breaks and quotation marks do not matter. The same rule is in deploy/talk.php. */
 export const mark = (name, text) => crypto.createHash('sha256').update((name + text).replace(/[^\p{L}\p{N}]+/gu, '')).digest('hex').slice(0, 16);
 export const flat = s => s.toLowerCase().normalize('NFD').replace(/\p{M}+/gu, '');
 

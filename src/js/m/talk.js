@@ -1,4 +1,4 @@
-// Comments under our own articles. They live on the web host (deploy/comments.php) and appear here as plain text, never as code.
+// Comments under our own articles. They live on the web host (deploy/talk.php) and appear here as plain text, never as code.
 import { $, $$, el, store, talk, tell, link } from '../core.js';
 const EN = {
   tag: 'en', head: n => n ? `${n.toLocaleString('en-US')} comment${n === 1 ? '' : 's'}` : 'Comments', none: 'Nobody has written yet. What do you think?',

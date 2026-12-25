@@ -3,7 +3,7 @@
  * Mondovelle comments, for Bluehost and any other host with PHP.
  *
  * Put this file beside update.php, in the folder that mondovelle.com opens. From then on readers can write under the
- * articles. If you want to remove comments yourself, open https://mondovelle.com/comments.php within one hour after the
+ * articles. If you want to remove comments yourself, open https://mondovelle.com/talk.php within one hour after the
  * upload and choose a password.
  *
  * Whether comments appear at once or wait for you, how many one reader may send, and which words are refused: the site
@@ -23,6 +23,9 @@ date_default_timezone_set('America/New_York');
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
 header('X-Content-Type-Options: nosniff');
+
+// the first version of this file had another name: it goes by itself, and nothing else with that name does
+$old = __DIR__ . '/comments.php'; if (is_file($old) && strpos((string) @file_get_contents($old, false, null, 0, 200), ' * Mondovelle comments, for Bluehost') !== false) @unlink($old);
 
 $held = null; $owner = get('owner');
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && field('do') === '') say(answer());
@@ -187,7 +190,7 @@ function h($s) { return htmlspecialchars((string) $s, ENT_QUOTES | ENT_SUBSTITUT
 function letter($title, $text) {
     global $owner, $SITE; if (empty($owner['mail']) || !function_exists('mail')) return false;
     $at = preg_replace('~^www\.~', '', (string) parse_url($SITE, PHP_URL_HOST));
-    return @mail($owner['mail'], $title, str_replace('{address}', "$SITE/comments.php", $text) . "\n", "From: Mondovelle <comments@$at>\r\nContent-Type: text/plain; charset=utf-8\r\nAuto-Submitted: auto-generated");
+    return @mail($owner['mail'], $title, str_replace('{address}', "$SITE/talk.php", $text) . "\n", "From: Mondovelle <comments@$at>\r\nContent-Type: text/plain; charset=utf-8\r\nAuto-Submitted: auto-generated");
 }
 
 
@@ -199,7 +202,7 @@ function desk() {
     $local = in_array(host(), ['localhost', '127.0.0.1'], true); $post = $_SERVER['REQUEST_METHOD'] === 'POST';
     // one address, and never without encryption. The mark ?s ends the way here even if the host hides from PHP that the line is encrypted.
     $safe = !isset($_GET['s']) ? on('HTTPS', 'on') || on('HTTPS', '1') || on('SERVER_PORT', '443') || on('REQUEST_SCHEME', 'https') || on('HTTP_X_FORWARDED_PROTO', 'https') : true;
-    if (!$local && (!$safe || strcasecmp(host(), (string) parse_url($SITE, PHP_URL_HOST)))) { header("Location: $SITE/comments.php?s", true, 302); exit; }
+    if (!$local && (!$safe || strcasecmp(host(), (string) parse_url($SITE, PHP_URL_HOST)))) { header("Location: $SITE/talk.php?s", true, 302); exit; }
     header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-" . base64_encode(hash('sha256', script(), true)) . "'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
     header('X-Frame-Options: DENY');
 
@@ -210,10 +213,10 @@ function desk() {
         elseif ($do === 'set') $say = $set ? 'set' : ($new ? first() : 'late');
         elseif ($do === 'in') $say = $set ? enter() : 'page';
         elseif ($me !== '' && hash_equals(seal("form|$me"), field('t'))) $say = act($do, $me);
-        header('Location: comments.php?' . ($local ? '' : 's&') . 'm=' . $say, true, 303); exit;
+        header('Location: talk.php?' . ($local ? '' : 's&') . 'm=' . $say, true, 303); exit;
     }
     $m = isset($_GET['m']) && is_string($_GET['m']) ? $_GET['m'] : '';
-    if (!$set) return page(free() ? 'Comments are open' : 'Choose a password', $m, (free() ? '<p>Readers can write, and nobody has to approve anything. With a password you can remove comments on this page.</p>' : '') . ($new ? form_first() : '<p>Only you may choose the password, so this page takes the first one only within an hour after the file arrived. That hour is over.</p><p>Upload <b>comments.php</b> once more in the File Manager, let it replace the old file, and open this page again.</p>'));
+    if (!$set) return page(free() ? 'Comments are open' : 'Choose a password', $m, (free() ? '<p>Readers can write, and nobody has to approve anything. With a password you can remove comments on this page.</p>' : '') . ($new ? form_first() : '<p>Only you may choose the password, so this page takes the first one only within an hour after the file arrived. That hour is over.</p><p>Upload <b>talk.php</b> once more in the File Manager, let it replace the old file, and open this page again.</p>'));
     if ($me === '') return page('Comments on Mondovelle', $m, '<p>This page belongs to the publisher.</p><form method="post"><input type="hidden" name="do" value="in"><label for="p">Password</label><input id="p" name="pass" type="password" autocomplete="current-password" required autofocus><div class="b"><button>Open</button></div></form>');
     if (!empty($owner['told']) && lock()) { $owner = get('owner'); $owner['told'] = 0; put('owner', $owner); unlock(); } // the next comment may bring a message again
     listing($m, $me);
@@ -226,7 +229,7 @@ function signed() {
     if (empty($owner['pass']) || !preg_match('~^[a-f0-9]{64}$~D', $t)) return '';
     $k = hash('sha256', $t); return isset($owner['in'][$k]) && $owner['in'][$k] > time() ? $t : '';
 }
-function cookie($v, $secs) { header("Set-Cookie: mv_in=$v; Path=/comments.php; Max-Age=$secs; HttpOnly; SameSite=Lax" . (in_array(host(), ['localhost', '127.0.0.1'], true) ? '' : '; Secure')); }
+function cookie($v, $secs) { header("Set-Cookie: mv_in=$v; Path=/talk.php; Max-Age=$secs; HttpOnly; SameSite=Lax" . (in_array(host(), ['localhost', '127.0.0.1'], true) ? '' : '; Secure')); }
 function open_for() { global $owner; $t = bin2hex(random_bytes(32)); $l = array_filter(isset($owner['in']) ? $owner['in'] : [], function ($x) { return $x > time(); }); arsort($l); $owner['in'] = array_slice($l, 0, 9, true) + [hash('sha256', $t) => time() + 15552000]; cookie($t, 15552000); }
 
 /** The first password. */
@@ -305,7 +308,7 @@ function listing($m, $me) {
 function script() { return "document.addEventListener('submit',function(e){var q=e.target.getAttribute('data-ask');if(q&&!confirm(q))e.preventDefault();else setTimeout(function(){e.target.querySelector('button').disabled=true},0)});addEventListener('pageshow',function(e){if(e.persisted)location.reload()})"; }
 
 function page($title, $m, $body) {
-    global $SITE; $to = in_array(host(), ['localhost', '127.0.0.1'], true) ? 'comments.php' : "$SITE/comments.php?s"; // a password never leaves the browser without encryption
+    global $SITE; $to = in_array(host(), ['localhost', '127.0.0.1'], true) ? 'talk.php' : "$SITE/talk.php?s"; // a password never leaves the browser without encryption
     $good = ['first' => 'Your password is set, and comments are open.', 'first2' => 'Your password is set, and comments are open. A test message is on its way to your address. If it does not arrive, look in the spam folder.', 'in' => '', 'yes' => 'Published. Readers see it now.', 'no' => 'Deleted.', 'none' => 'Deleted.', 'off' => 'Removed from the site.', 'mail' => 'Saved. A test message is on its way. If it does not arrive, look in the spam folder.', 'mailoff' => 'Saved. You get no more messages.', 'out' => 'You are signed out on this device.'];
     $bad = ['short' => 'Please choose a password with at least 10 characters.', 'mailno' => 'That does not look like an email address.', 'wrong' => 'That password is not right.', 'slow' => 'Too many attempts. Please try again in an hour.', 'late' => 'The hour for the first password is over.', 'set' => 'A password has already been chosen.', 'gone' => 'That comment was dealt with already.', 'page' => 'That did not work. Please try once more.', 'disk' => 'The server could not save this. Please try again.', 'folder' => 'PHP may not write to this folder. In the File Manager, set the permissions of the folder to 755.'];
     $note = isset($good[$m]) && $good[$m] !== '' ? '<p class="m" role="status">' . $good[$m] . '</p>' : (isset($bad[$m]) ? '<p class="m no" role="alert">' . $bad[$m] . '</p>' : '');

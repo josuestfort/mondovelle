@@ -7,7 +7,7 @@
   "founded": "2026-12-22",
   "updater": "/update.php",
   "views": "/views.php",
-  "comments": "/comments.php",
+  "comments": "/talk.php",
   "commentRules": {
     "approve": false,
     "most": [5, 20, 100],
