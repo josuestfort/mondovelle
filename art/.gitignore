@@ -1,0 +1,6 @@
+out/
+font/YujiBoku-Regular.ttf
+solve
+*.txt
+ok.json
+__pycache__/

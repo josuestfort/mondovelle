@@ -22,7 +22,7 @@ if (fixtures && preview) { const miss = (await import('./test/fixtures/preview.m
 fs.rmSync(dist, { recursive: true, force: true });
 const out = (f, data) => { const p = path.join(dist, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, data); };
 const copy = (from, to) => { if (fs.existsSync(path.join(root, from))) for (const e of fs.readdirSync(path.join(root, from), { withFileTypes: true })) e.isDirectory() ? copy(`${from}/${e.name}`, `${to}/${e.name}`) : (fs.mkdirSync(path.join(dist, to), { recursive: true }), fs.copyFileSync(path.join(root, from, e.name), path.join(dist, to, e.name))); };
-cfg._feeds = feeds; const S = site({ cfg, ed, preview, out }), css = read('src/css/site.css') + read('src/css/app.css'), js = walk(path.join(root, 'src/js')).map(f => [f, read('src/js/' + f)]); S.q = preview ? '' : '?v=' + version([css, ...js.flat()]);
+cfg._feeds = feeds; const S = site({ cfg, ed, preview, out }), css = read('src/css/site.css') + read('src/css/app.css'), play = read('src/css/play.css'), js = walk(path.join(root, 'src/js')).map(f => [f, read('src/js/' + f)]); S.q = preview ? '' : '?v=' + version([css, play, ...js.flat()]);
 // your note for the day: content/note.md, shown only on its own date and the day after
 if (fs.existsSync(path.join(root, 'content/note.md'))) { const n = fm(read('content/note.md')); if (n.body.trim() && n.meta.date && Math.abs(Date.parse(n.meta.date) - ed.T) < 2 * 864e5) { S.note = { html: md(n.body) }; const i = n.meta.link ? ed.ranked.findIndex(s => s.link === n.meta.link || n.meta.link.replace(/\/+$/, '').endsWith('-' + s.id)) : -1; if (i >= 0) { const l = ed.ranked.splice(i, 1, ed.lead)[0]; ed.lead = l; S.picked = true; } } }
 
@@ -38,8 +38,8 @@ if (S.hot.length) { const all = [ed.lead, ...ed.ranked].filter(s => !S.hot.inclu
 X.load(S, root); St.takes(S, root); F.front(S); F.sections(S); St.pages(S); St.mine(S); haiti(S); news(S); X.pages(S); T.pages(S); G.pages(S); Pl.pages(S); St.credits(S);
 const fresh = [...ed.own, ...(S.explainers || [])].sort((a, b) => b.t - a.t);
 
-out('assets/site.css', css); for (const [f, t] of js) out('js/' + f, stamp(t, S.q));
-copy('src/fonts', 'assets'); copy('src/3d', 'assets/3d'); copy('src/gt', 'assets/gt'); copy('src/img/static', 'assets');
+out('assets/site.css', css); out('assets/play.css', play); for (const [f, t] of js) out('js/' + f, stamp(t, S.q));
+copy('src/fonts', 'assets'); copy('src/3d', 'assets/3d'); copy('src/gt', 'assets/gt'); copy('src/play', 'assets/play'); copy('src/img/static', 'assets');
 for (const p of S.used.values()) for (const f of [...Object.values(p.v), p.share?.f].filter(Boolean)) { const from = path.join(root, p.dir === 'data' || f === p.share?.f ? 'data' : 'src', f), to = path.join(dist, f); if (!fs.existsSync(from)) { console.log('! missing photo ' + f); continue; } fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(from, to); }
 if (preview) out('data/pages.json', '[\n' + S.bundle.map(p => JSON.stringify(p)).join(',\n') + '\n]');
 out('assets/world.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440"><path d="${read('src/img/world.txt')}"/></svg>`);

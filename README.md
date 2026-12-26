@@ -1,6 +1,6 @@
 # Mondovelle
 
-Mondovelle is an independent news website at **[mondovelle.com](https://mondovelle.com/)**, online since December 2026. It brings together world news, news from Haiti, clear explainers, free tools such as converters and calculators, and five daily puzzles.
+Mondovelle is an independent news website at **[mondovelle.com](https://mondovelle.com/)**, online since December 2026. It brings together world news, news from Haiti, clear explainers, free tools such as converters and calculators, daily puzzles, and classic games such as chess, solitaire and mahjong.
 
 This repository holds the program that builds its pages, several times a day and after every change. It needs no database.
 
@@ -148,6 +148,17 @@ In `site.config.json`, `"top"` names an article and its days: `{ "path": "/artic
 
 The page is `/games/mondo-gt/`. It loads `src/gt/mondo-gt.js` only when somebody presses Play. That file is built from the folder `game`, which has its own README. The car model is by Eric Chadwick (CC BY 4.0); his credit has to stay in the menu, on the page and in the credits.
 
+## Board and card games
+
+Chess, checkers, Ludo, Crazy Eights, mahjong solitaire and solitaire. Each has a page of its own under `/games/`; the list with names and colors is `BOARD` in `lib/html.mjs`, and the rules and tips that people read are in `lib/pages/board-texts.mjs`.
+
+- **Rules** are in `src/js/lib`: `chess.js`, `checkers.js`, `ludo.js`, `eights.js`, `mahjong.js`, `solitaire.js`. They know nothing about the page, so `test/board.test.mjs` can check them.
+- **What the page shows** is in `src/js/m`, with the shared parts in `table.js` (frame, buttons, windows, sounds), `board.js` and `duel.js` (chess and checkers), and `cards.js`. The design is `src/css/play.css`, which only these pages load.
+- **The computer player** for chess and checkers works in a worker of its own (`brain.js`). `LEVELS` in `chess.js` and `checkers.js` sets how strong each level is.
+- **Pictures** are in `src/play`. They come from the scripts in `art`, which need Python with Blender (`pip install bpy`).
+- **Solitaire** deals only the 2,771 deals between 1 and 4,096 for which `art/solve.c` found a way to win. Every mahjong board is laid so that it can be cleared.
+- Uno is a brand of Mattel. Its name and its cards must not appear on the site; Crazy Eights is the older game with the same idea.
+
 ## Write
 
 - **An article.** See `content/articles/README.md`. Your articles have their own page, a place on the front page, and a sitemap for Google News.
@@ -163,4 +174,4 @@ The page is `/games/mondo-gt/`. It loads `src/gt/mondo-gt.js` only when somebody
 
 `build.mjs` builds the site. `lib` gathers news and makes pages. `src` holds the design, artwork, tools and games. `deploy` packs the site and hands it to the web host. `data` keeps the last good copy of each source. Run `npm test` to check everything.
 
-Fonts: Wix Madefor, SIL Open Font License 1.1 (see `src/fonts/OFL.txt`). Map: Natural Earth, public domain. The marbles and 3D icons were made for this site.
+Fonts: Wix Madefor, SIL Open Font License 1.1 (see `src/fonts/OFL.txt`). Map: Natural Earth, public domain. The marbles, the 3D icons and the pieces, cards and tiles of the games were made for this site. The Chinese characters on the mahjong tiles were drawn after the font Yuji Boku, SIL Open Font License 1.1.

@@ -11,7 +11,7 @@ export const today = () => { const d = new Date(); return A.ymd(d.getFullYear(),
 export const home = () => cityById(store.get('city', '')) || guessCity(Intl.DateTimeFormat().resolvedOptions().timeZone);
 export const setHome = id => { store.set('city', id); dispatchEvent(new Event('mv:city')); };
 export const clock = (t, tz) => new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(t);
-export const announce = (msg, act, fn) => { const t = $('#toast'); ($('#reader[open]') || D.body).append(t); t.textContent = msg; if (act) t.append(el('button', { type: 'button', onclick: fn }, act)); requestAnimationFrame(() => t.classList.add('on')); clearTimeout(announce.t); if (!act) announce.t = setTimeout(() => t.classList.remove('on'), 2600); };
+export const announce = (msg, act, fn) => { const t = $('#toast'); ($$('dialog[open]').pop() || D.body).append(t); t.textContent = msg; if (act) t.append(el('button', { type: 'button', onclick: fn }, act)); requestAnimationFrame(() => t.classList.add('on')); clearTimeout(announce.t); if (!act) announce.t = setTimeout(() => t.classList.remove('on'), 2600); };
 export async function copy(text, msg = 'Copied') { try { await navigator.clipboard.writeText(text); announce(msg); return true; } catch { announce('Copy is blocked here. Select the text instead.'); return false; } }
 /** Share a result: the phone's share sheet where there is one, the clipboard otherwise. */
 export async function share(text, path, msg = 'Result copied, ready to paste') { const url = PREVIEW ? '' : location.origin + BASE + path; if (navigator.share && !PREVIEW) try { await navigator.share({ text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } copy(text + (url ? '\n' + url : ''), msg); }
