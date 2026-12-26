@@ -1,7 +1,7 @@
 // Your own articles: reading them, their photos, their pages, and the counter on the web host.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import http from 'node:http'; import { execFileSync, spawn, spawnSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 import { article, own, when } from '../lib/own.mjs'; import { photos } from '../lib/photos.mjs'; import { md } from '../lib/markdown.mjs'; import { SECTIONS, hash } from '../lib/edition.mjs';
-import { googleTag } from '../lib/html.mjs';
+import { googleTag, once } from '../lib/html.mjs';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), cfg = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8')), now = Date.parse('2026-12-22T19:00:00Z'), tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'mv-'));
 const put = (d, f, t) => { const p = path.join(d, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, t); }, one = (file, raw, more = {}) => article(file, raw, { cfg: { ...cfg, publisher: { name: '' } }, now, sections: SECTIONS, hash, ...more });
 let sharp; try { sharp = (await import('sharp')).default; } catch { /* optional */ }
@@ -9,6 +9,7 @@ let sharp; try { sharp = (await import('sharp')).default; } catch { /* optional 
 test('dates are read on the clock of New York, in summer and in winter', () => {
   const iso = t => new Date(when(t, 'America/New_York')).toISOString(); assert.equal(iso('2026-12-22 15:30'), '2026-12-22T20:30:00.000Z'); assert.equal(iso('2026-12-22 3:30 PM'), '2026-12-22T20:30:00.000Z'); assert.equal(iso('2026-07-04 12:05 am'), '2026-07-04T04:05:00.000Z'); assert.equal(iso('2026-7-4'), '2026-07-04T12:00:00.000Z'); assert.ok(Number.isNaN(when('soon', 'America/New_York')));
 });
+test('a name that arrives twice is shown once', () => { assert.equal(once('Unknown authorUnknown author'), 'Unknown author'); for (const n of ['Francis Godolphin Osbourne Stuart', 'Duran Duran', 'Jean Jean', 'Lëa-Kim Châteauneuf', '']) assert.equal(once(n), n); });
 test('an article with everything', () => {
   const a = one('troops-in-haiti.md', '---\ntitle: Troops in Haiti: what we know\ndesc: Two months later.\ndate: 2026-12-22 09:00\nupdated: 2026-12-22 11:00\nsection: Politics\nauthor: Ann Example\nphoto: a (1).jpg\ncaption: A street | Bo Li\n---\nFirst [link](https://example.org/a_(b)).\n\n![Inside | Cy Doe](b (29 October 2026).png)\n\n## Next\n\nMore.');
   assert.deepEqual([a.path, a.title, a.text, a.section, a.by, new Date(a.t).toISOString(), new Date(a.upd).toISOString()], ['/articles/troops-in-haiti/', 'Troops in Haiti: what we know', 'Two months later.', 'politics', 'Ann Example', '2026-12-22T14:00:00.000Z', '2026-12-22T16:00:00.000Z']);
