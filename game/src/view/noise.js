@@ -1,0 +1,10 @@
+// One small picture full of noise. The shaders read all their irregularity from it: grain of the road, patches in the grass, ripples on the water.
+import * as T from 'three'; import { rng } from '../sim/math.js';
+/** r, g: soft and fine noise. b, a: slope of the fine noise (for bumps). Repeats without a seam. */
+export function noiseTexture(size = 256) {
+  const wave = (cells, seed) => { const R = rng(seed), g = Float32Array.from({ length: cells * cells }, () => R()), o = new Float32Array(size * size); for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { const u = x / size * cells, v = y / size * cells, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, s = a * a * (3 - 2 * a), t = b * b * (3 - 2 * b), q = (p, r) => g[(r % cells) * cells + p % cells]; o[y * size + x] = (q(i, j) * (1 - s) + q(i + 1, j) * s) * (1 - t) + (q(i, j + 1) * (1 - s) + q(i + 1, j + 1) * s) * t; } return o; };
+  const sum = list => { const o = new Float32Array(size * size); for (const [c, a, s] of list) { const w = wave(c, s); for (let i = 0; i < o.length; i++) o[i] += a * w[i]; } let lo = 9, hi = -9; for (const x of o) { lo = Math.min(lo, x); hi = Math.max(hi, x); } for (let i = 0; i < o.length; i++) o[i] = (o[i] - lo) / (hi - lo); return o; };
+  const soft = sum([[4, .5, 1], [8, .27, 2], [16, .14, 3], [32, .07, 4], [64, .04, 5]]), fine = sum([[16, .2, 6], [32, .26, 7], [64, .28, 8], [128, .2, 9]]), d = new Uint8Array(size * size * 4), at = (x, y) => fine[((y + size) % size) * size + (x + size) % size];
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { const i = y * size + x; d[i * 4] = soft[i] * 255; d[i * 4 + 1] = fine[i] * 255; d[i * 4 + 2] = 128 + 127 * Math.max(-1, Math.min(1, (at(x + 1, y) - at(x - 1, y)) * 2.2)); d[i * 4 + 3] = 128 + 127 * Math.max(-1, Math.min(1, (at(x, y + 1) - at(x, y - 1)) * 2.2)); }
+  const t = new T.DataTexture(d, size, size); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t;
+}

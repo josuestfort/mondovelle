@@ -140,6 +140,14 @@ Google does not allow ads on pages of copied or automatic content that nobody ha
 
 Ads on game pages sit well below the board, because Google asks for at least 150 pixels between the two.
 
+## Put an article at the top on certain days
+
+In `site.config.json`, `"top"` names an article and its days: `{ "path": "/articles/…/", "from": "2026-12-31", "to": "2027-01-01" }`. From midnight of the first day to the end of the last one it is the big cover of the front page. Only breaking news goes before it.
+
+## Mondo GT, the racing game
+
+The page is `/games/mondo-gt/`. It loads `src/gt/mondo-gt.js` only when somebody presses Play. That file is built from the folder `game`, which has its own README. The car model is by Eric Chadwick (CC BY 4.0); his credit has to stay in the menu, on the page and in the credits.
+
 ## Write
 
 - **An article.** See `content/articles/README.md`. Your articles have their own page, a place on the front page, and a sitemap for Google News.

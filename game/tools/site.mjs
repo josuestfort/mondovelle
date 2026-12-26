@@ -1,0 +1,3 @@
+// Builds the game for the website: cd game; npm install; node tools/site.mjs → ../src/gt/mondo-gt.js
+import { build } from 'esbuild'; import fs from 'node:fs'; import zlib from 'node:zlib';
+const out = '../src/gt/mondo-gt.js'; await build({ entryPoints: ['src/site.js'], bundle: true, minify: true, outfile: out, loader: { '.webp': 'dataurl' }, format: 'esm', target: ['es2020', 'safari15'], logLevel: 'warning', define: { __DEV__: 'false' }, legalComments: 'inline', charset: 'utf8' }); const b = fs.readFileSync(out); console.log((b.length / 1024).toFixed(0), 'KB, over the line', (zlib.gzipSync(b, { level: 9 }).length / 1024).toFixed(0), 'KB');

@@ -1,0 +1,1 @@
+import { start } from './app/app.js'; window.ready = new Promise(ok => { window.app = start(document.body, { ready: ok, credit: 'Car: “Car Concept” by Eric Chadwick, Darmstadt Graphics Group, CC BY 4.0, changed' }); });

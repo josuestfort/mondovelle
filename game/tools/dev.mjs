@@ -1,0 +1,4 @@
+// A small server for trying things out: node tools/dev.mjs src/dev-car.js
+import { build } from 'esbuild'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const entry = process.argv[2]; fs.mkdirSync('/tmp/out', { recursive: true }); await build({ entryPoints: [entry], bundle: true, outfile: '/tmp/out/dev.js', loader: { '.webp': 'dataurl', '.woff2': 'dataurl' }, format: 'iife', sourcemap: false, logLevel: 'error', define: { __DEV__: 'true' } });
+if (process.argv[3] !== 'once') http.createServer((q, r) => { const u = q.url.split('?')[0], f = u === '/' ? 'dev.html' : u === '/dev.js' ? '/tmp/out/dev.js' : u.startsWith('/fonts/') ? '../src' + u : null; if (!f || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2' }[path.extname(f)] }); fs.createReadStream(f).pipe(r); }).listen(8123, '127.0.0.1');

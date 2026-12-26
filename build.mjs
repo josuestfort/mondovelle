@@ -31,13 +31,15 @@ if (ed.few) S.picked = true; // your own work is in its place already (see "othe
 if (!ed.few) { const autos = ed.ranked.filter(s => s.desk === 'haiti').sort((a, b) => b.t - a.t); ed.ranked = ed.ranked.filter(s => s.desk !== 'haiti'); if (autos[0] && ed.now - autos[0].t < 24 * 36e5) ed.ranked.unshift(autos[0]); }
 // your newest article is the big cover for three days
 if (!S.picked) { const mine = s => s.own && !s.auto && ed.now - s.t < 72 * 36e5, i = mine(ed.lead) ? -1 : ed.ranked.findIndex(mine); if (i >= 0) { const [s] = ed.ranked.splice(i, 1); ed.ranked.splice(ed.ranked[0]?.desk === 'haiti' ? 1 : 0, 0, ed.lead); ed.lead = s; } S.picked = mine(ed.lead); }
+// an article that you want at the top on certain days ("top" in site.config.json)
+for (const p of cfg.top || []) { const s = ed.iso >= p.from && ed.iso <= p.to && ed.own.find(s => s.path === p.path); if (!s) continue; if (s !== ed.lead) { ed.ranked = ed.ranked.filter(x => x !== s); ed.ranked.splice(ed.ranked[0]?.desk === 'haiti' ? 1 : 0, 0, ed.lead); ed.lead = s; } S.picked = true; }
 // breaking news comes before everything else for some hours
 if (S.hot.length) { const all = [ed.lead, ...ed.ranked].filter(s => !S.hot.includes(s)); [ed.lead, ...ed.ranked] = [...S.hot, ...all]; S.picked = true; }
 X.load(S, root); St.takes(S, root); F.front(S); F.sections(S); St.pages(S); St.mine(S); haiti(S); news(S); X.pages(S); T.pages(S); G.pages(S); Pl.pages(S); St.credits(S);
 const fresh = [...ed.own, ...(S.explainers || [])].sort((a, b) => b.t - a.t);
 
 out('assets/site.css', css); for (const [f, t] of js) out('js/' + f, stamp(t, S.q));
-copy('src/fonts', 'assets'); copy('src/3d', 'assets/3d'); copy('src/img/static', 'assets');
+copy('src/fonts', 'assets'); copy('src/3d', 'assets/3d'); copy('src/gt', 'assets/gt'); copy('src/img/static', 'assets');
 for (const p of S.used.values()) for (const f of [...Object.values(p.v), p.share?.f].filter(Boolean)) { const from = path.join(root, p.dir === 'data' || f === p.share?.f ? 'data' : 'src', f), to = path.join(dist, f); if (!fs.existsSync(from)) { console.log('! missing photo ' + f); continue; } fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(from, to); }
 if (preview) out('data/pages.json', '[\n' + S.bundle.map(p => JSON.stringify(p)).join(',\n') + '\n]');
 out('assets/world.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440"><path d="${read('src/img/world.txt')}"/></svg>`);
