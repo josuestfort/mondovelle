@@ -4,7 +4,8 @@ desc: Tax credits will be limited mainly to people with a green card. “Cuban a
 section: Health
 photo: capitol
 date: 2026-12-26 07:05
-approved: 2026-12-26 07:05
+updated: 2026-12-26 07:54
+approved: 2026-12-26 07:54
 ---
 On January 1, many immigrants who live legally in the United States will lose federal help with the cost of health insurance. The tax credits that lower the monthly premium will then be open to only [three groups of noncitizens](https://www.kff.org/racial-equity-and-health-policy/implementation-of-immigrant-eligibility-restrictions-for-aca-marketplace-subsidies-under-the-2025-reconciliation-law-issues-to-consider/):
 
@@ -14,9 +15,17 @@ On January 1, many immigrants who live legally in the United States will lose fe
 
 For American citizens nothing changes in this respect. The limit is part of the tax and budget law of 2025, known as the One Big Beautiful Bill Act.
 
-## Who loses the aid
+## Who loses the aid, and who keeps it
 
-KFF, an organization that studies health policy, names people with work visas, and refugees and people granted asylum who have no green card yet. People with Temporary Protected Status (TPS) also generally lose it, [NPR reported on Wednesday](https://www.npr.org/2026/12/23/nx-s1-6088927/obamaca-aca-marketplace-2027-enrollment-healthcare-costs-uninsured). “Cuban and Haitian entrant” is a legal term with a definition of its own, and not another word for TPS.
+KFF, an organization that studies health policy, names people with work visas, and refugees and people granted asylum who have no green card yet. People with Temporary Protected Status (TPS) also generally lose it, [NPR reported on Wednesday](https://www.npr.org/2026/12/23/nx-s1-6088927/obamaca-aca-marketplace-2027-enrollment-healthcare-costs-uninsured).
+
+“Cuban and Haitian entrant” is not another word for TPS. The law of 2025 [uses the term](https://www.congress.gov/119/bills/hr1/generated/BILLS-119hr1eas.html) as [a law of 1980 defines it](https://www.ssa.gov/OP_Home/comp2/F096-422.html). It means people who were granted a special status as Cuban or Haitian entrants, or a later status of that kind. It also means other nationals of the two countries who
+
+- were let into the country on parole and have no other immigration status
+- are in removal proceedings
+- have an application for asylum that is still pending
+
+One of these three is enough, as long as there is no final order of removal. For the tax credit, the person must also be expected to keep the status for the whole period of insurance.
 
 Those who lose the credit may still buy insurance at the full price, but KFF expects that many cannot afford it. The Congressional Budget Office, which estimates the effects of laws, expects about one million more people without insurance by 2035, most of them already in 2027.
 
