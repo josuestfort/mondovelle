@@ -21,6 +21,16 @@ export function move(g, k, die) {
 }
 /** The next seat that still has pawns on the way. */
 export function next(g) { g.six = 0; for (let i = 1; i <= 4; i++) { const s = (g.turn + i) % 4; if (g.kinds[s] && !g.done.includes(s)) { g.turn = s; return s; } } return g.turn; }
+/** Plays a list of throws ("r", with the host's number of chance) and choices ("k2"), the way both pages do when two people play from different places; seat 0 of the list sits at the
+ * bottom left, seat 1 at the top right. Gives back the number on the die if a choice is still open, 0 if the next throw is due, and -1 if the list breaks the rules. */
+export const pips = r => r % 6 + 1, open = (g, die) => { const O = options(g, die), p = g.pos[g.turn]; return O.some(k => p[k] !== p[O[0]]); };
+export function replay(g, list) {
+  let n = 0; for (const { seat, text, r } of list) {
+    if (seat * 2 !== g.turn || g.done.length) return -1; let k; if (n) { k = +text.slice(1); if (text[0] !== 'k' || !options(g, n).includes(k)) return -1; } else {
+      if (text !== 'r') return -1; n = pips(r); if (n === 6) g.six++; if (g.six > 2) { next(g); n = 0; continue; } const O = options(g, n); if (!O.length) { if (n !== 6) next(g); n = 0; continue; } if (open(g, n)) continue; k = O[0]; }
+    const e = move(g, k, n); n = 0; if (!e.again) next(g);
+  } return n;
+}
 /** How many rival pawns could reach this place with their next throw. */
 export function danger(g, seat, pos) { const c = cell(seat, pos); if (c < 0 || SAFE.has(c)) return 0; let n = 0; g.pos.forEach((q, s) => { if (q && s !== seat) for (const x of q) { if (x < 0 || x > 50) continue; const d = (c - cell(s, x) + 52) % 52; if (d > 0 && d < 7 && x + d <= 50) n++; } }); return n; }
 /** The computer's choice among the pawns that can move. */

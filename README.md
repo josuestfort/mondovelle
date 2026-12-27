@@ -10,7 +10,7 @@ GitHub gathers the news, builds the site several times a day, and after every ch
 
 ## Put it online
 
-1. **Upload three files.** In Bluehost, open the File Manager and go to the folder of mondovelle.com. Upload `deploy/update.php`, `deploy/views.php` and `deploy/talk.php` there. Nothing else from this project belongs in that folder.
+1. **Upload four files.** In Bluehost, open the File Manager and go to the folder of mondovelle.com. Upload `deploy/update.php`, `deploy/views.php`, `deploy/talk.php` and `deploy/play.php` there. Nothing else from this project belongs in that folder.
 2. **Open the first one once.** Visit `https://mondovelle.com/update.php` and wait until it says "Mondovelle is online".
 3. **If you want to remove comments yourself,** visit `https://mondovelle.com/talk.php` within an hour after the upload and choose a password. See "Comments" below.
 
@@ -20,9 +20,11 @@ What `update.php` does in the folder: it writes the site's pages, pictures, styl
 
 What `views.php` does: it counts how often each article is opened, for the number beside the eye. It counts a reader once per article in half an hour, leaves out search engines and other programs, and keeps nothing about the reader. The counts are in the folder `.htviews`. Without this file the site works as before and shows no eyes. To see whether it works, visit `https://mondovelle.com/views.php`.
 
+What `play.php` does: it lets two people in different places play against each other. See "Online games" below. Without this file the site works as before and shows no button for it.
+
 **If something looks wrong:** open `update.php` again. It says in plain words what is missing. The log of the latest build is `report.txt` in the "Live site" release.
 
-**Another domain or repository:** change `domain` in `site.config.json` and the addresses at the top of `deploy/update.php` and `deploy/talk.php`. **Another host:** any host with PHP 7.4 or newer works the same way. For a host without PHP, run `node build.mjs` and upload the contents of the `dist` folder; set `updater`, `views` and `comments` to `""` first.
+**Another domain or repository:** change `domain` in `site.config.json` and the addresses at the top of `deploy/update.php` and `deploy/talk.php`. **Another host:** any host with PHP 7.4 or newer works the same way. For a host without PHP, run `node build.mjs` and upload the contents of the `dist` folder; set `updater`, `views`, `comments` and `online` to `""` first.
 
 ## Fill in `site.config.json`
 
@@ -158,6 +160,18 @@ Chess, checkers, Ludo, Crazy Eights, mahjong solitaire and solitaire. Each has a
 - **Pictures** are in `src/play`. They come from the scripts in `art`, which need Python with Blender (`pip install bpy`).
 - **Solitaire** deals only the 2,771 deals between 1 and 4,096 for which `art/solve.c` found a way to win. Every mahjong board is laid so that it can be cleared.
 - Uno is a brand of Mattel. Its name and its cards must not appear on the site; Crazy Eights is the older game with the same idea.
+
+## Online games
+
+Chess, checkers, Ludo and Crazy Eights can be played by two people in different places. One presses "Play with a friend online" below the table and sends the link; the game starts when the other one opens it. "Play whoever comes" brings two strangers together. The two can only send each other ready-made phrases, so there is nothing to watch over.
+
+**It needs `deploy/play.php` on the web host.** The builder looks for it, at most four times an hour, and adds the button to the pages once `https://mondovelle.com/play.php` answers `{"on":true}`. From then on the button stays (the builder remembers it in `data/cache/online.txt`).
+
+**How it works:** the web host keeps one list of moves for each game and knows no rules. Both pages ask for what is new, every 1.3 seconds while the other one is to move, and check that move themselves. Each entry in the list carries a random number from the host; dice and cards come from it, so nobody can choose them. A page that is loaded again reads the whole list and is back at the table. The code is in `src/js/lib/far.js`.
+
+**Settings** (`onlineRules` in `site.config.json`, no new upload needed): `off` closes online games, `games` says which ones, `most` limits new games (from one address in ten minutes, in half a day, and all games together), and `pace` is how often the pages ask, in thousandths of a second (while the other one is to move, and otherwise). If the host ever becomes slow, raise `pace`.
+
+**What is kept:** the moves, in the folder `.htgames`, without names. An unused invitation goes after a day, a game seven days after its last move.
 
 ## Write
 
