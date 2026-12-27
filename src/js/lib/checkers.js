@@ -1,5 +1,6 @@
-// Checkers on 64 squares: the rules and a computer player, without any page. Two sets of rules: "us" (American checkers: men take forward only, kings
-// go one step) and "fly" (as in Brazil, Russia, France and much of the Caribbean: men also take backward, kings fly, and you must take as many as you can).
+// Checkers on 64 squares: the rules and a computer player, without any page. A man that reaches the last row is crowned at once, whatever the rules.
+// "fly", the standard: men go and take forward, kings go and take any distance. "back": the same, but men also take backward, and one that is crowned
+// in the middle of a jump goes on as a king, as in Russia. "us", American checkers: kings go one step.
 // The 32 dark squares are numbered from the top, row by row. 1 is a man, 2 a king; red is positive and moves up, white is negative and moves down.
 export const row = s => s >> 2, col = s => (s & 3) * 2 + (s >> 2 & 1 ? 0 : 1), at = (r, c) => r < 0 || c < 0 || r > 7 || c > 7 || !(r + c & 1) ? -1 : r * 4 + (c >> 1);
 const DIR = [[-1, -1], [-1, 1], [1, -1], [1, 1]], RAY = Array.from({ length: 32 }, (_, s) => DIR.map(([y, x]) => { const o = []; for (let r = row(s) + y, c = col(s) + x, n; (n = at(r, c)) >= 0; r += y, c += x) o.push(n); return o; }));
@@ -8,33 +9,34 @@ const Z = Array.from({ length: 5 }, () => Array.from({ length: 32 }, () => [rnd(
 
 export class Checkers {
   /** Red moves first. */
-  constructor(rules = 'us', o = null) { this.fly = rules === 'fly'; this.rules = rules; this.b = o ? Int8Array.from(o.b) : Int8Array.from({ length: 32 }, (_, i) => i < 12 ? -1 : i > 19 ? 1 : 0); this.side = o ? o.side : 1; this.calm = 0; this.past = []; this.k = [0, 0]; for (let s = 0; s < 32; s++) if (this.b[s]) this.x(s, this.b[s]); if (this.side < 0) { this.k[0] ^= ZS[0]; this.k[1] ^= ZS[1]; } }
+  constructor(rules = 'fly', o = null) { this.far = rules !== 'us'; this.back = rules === 'back'; this.rules = rules; this.b = o ? Int8Array.from(o.b) : Int8Array.from({ length: 32 }, (_, i) => i < 12 ? -1 : i > 19 ? 1 : 0); this.side = o ? o.side : 1; this.calm = 0; this.past = []; this.k = [0, 0]; for (let s = 0; s < 32; s++) if (this.b[s]) this.x(s, this.b[s]); if (this.side < 0) { this.k[0] ^= ZS[0]; this.k[1] ^= ZS[1]; } }
   x(s, p) { const z = Z[p + 2][s]; this.k[0] ^= z[0]; this.k[1] ^= z[1]; }
-  /** Every legal move as { p: the squares the piece touches, t: the squares it clears }. Taking is compulsory. */
+  /** Every legal move as { p: the squares the piece touches, t: the squares it clears, k: crowned on the way }. Taking is compulsory, but which way is a free choice. */
   moves() {
-    const b = this.b, me = this.side, takes = []; let most = 0;
+    const b = this.b, me = this.side, takes = [];
     for (let s = 0; s < 32; s++) if (b[s] * me > 0) { const p = b[s]; b[s] = 0; this.jump(s, p, [s], [], takes); b[s] = p; }
-    if (takes.length) { if (!this.fly) return takes; for (const m of takes) if (m.t.length > most) most = m.t.length; return takes.filter(m => m.t.length === most); }
-    const out = []; for (let s = 0; s < 32; s++) { const p = b[s] * me; if (p <= 0) continue; for (let d = 0; d < 4; d++) { if (p === 1 && (d < 2) !== me > 0) continue; for (const n of RAY[s][d]) { if (b[n]) break; out.push({ p: [s, n], t: [] }); if (p === 1 || !this.fly) break; } } } return out;
+    if (takes.length) return takes;
+    const out = []; for (let s = 0; s < 32; s++) { const p = b[s] * me; if (p <= 0) continue; for (let d = 0; d < 4; d++) { if (p === 1 && (d < 2) !== me > 0) continue; for (const n of RAY[s][d]) { if (b[n]) break; out.push({ p: [s, n], t: [] }); if (p === 1 || !this.far) break; } } } return out;
   }
-  jump(s, p, path, t, out) {
-    const b = this.b, me = this.side, king = p === 2 || p === -2; let on = false;
+  jump(s, p, path, t, out, crowned = false) {
+    const b = this.b, me = this.side, king = p === 2 || p === -2, last = me > 0 ? 0 : 7; let on = false; const end = (q, x) => out.push(crowned || x ? { p: q[0], t: q[1], k: true } : { p: q[0], t: q[1] });
     for (let d = 0; d < 4; d++) {
-      if (!king && !this.fly && (d < 2) !== me > 0) continue; const ray = RAY[s][d]; let i = 0; if (king && this.fly) while (i < ray.length && !b[ray[i]]) i++;
-      const v = ray[i], n = ray[i + 1]; if (n === undefined || b[v] * me >= 0 || b[n] || t.includes(v)) continue; on = true;
-      const top = !king && !this.fly && row(n) === (me > 0 ? 0 : 7); if (top) { out.push({ p: [...path, n], t: [...t, v] }); continue; } // American rules: a man that reaches the last row is crowned and stops
-      if (king && this.fly) for (let j = i + 1; j < ray.length && !b[ray[j]]; j++) this.jump(ray[j], p, [...path, ray[j]], [...t, v], out); else this.jump(n, p, [...path, n], [...t, v], out);
+      if (!king && !this.back && (d < 2) !== me > 0) continue; const ray = RAY[s][d]; let i = 0; if (king && this.far) while (i < ray.length && !b[ray[i]]) i++;
+      const v = ray[i], n = ray[i + 1]; if (n === undefined || b[v] * me >= 0 || b[n] || t.includes(v)) continue; on = true; const T = [...t, v];
+      if (!king) { if (row(n) !== last) this.jump(n, p, [...path, n], T, out); else if (this.back) this.jump(n, p * 2, [...path, n], T, out, true); else end([[...path, n], T], true); continue; } // on the last row a man is crowned; there the turn ends, or it goes on as a king
+      if (!this.far) { this.jump(n, p, [...path, n], T, out, crowned); continue; }
+      const ways = []; for (let j = i + 1; j < ray.length && !b[ray[j]]; j++) { const o = []; this.jump(ray[j], p, [...path, ray[j]], T, o, crowned); ways.push(o); } const more = ways.filter(o => o.some(m => m.t.length > T.length)); for (const o of more.length ? more : ways) out.push(...o); // it may land on any empty square behind, but where it can take again, it must
     }
-    if (!on && t.length) out.push({ p: path, t });
+    if (!on && t.length) end([path, t]);
   }
   play(m) {
     const b = this.b, f = m.p[0], n = m.p[m.p.length - 1], p = b[f]; this.past.push({ m, p, t: m.t.map(s => b[s]), calm: this.calm, k: [this.k[0], this.k[1]] }); this.x(f, p); b[f] = 0; for (const s of m.t) { this.x(s, b[s]); b[s] = 0; }
-    const q = (p === 1 && row(n) === 0) || (p === -1 && row(n) === 7) ? p * 2 : p; b[n] = q; this.x(n, q); this.calm = m.t.length || p === 1 || p === -1 ? 0 : this.calm + 1; this.side = -this.side; this.k[0] ^= ZS[0]; this.k[1] ^= ZS[1]; return q !== p;
+    const q = (p === 1 || p === -1) && (m.k || row(n) === (p > 0 ? 0 : 7)) ? p * 2 : p; b[n] = q; this.x(n, q); this.calm = m.t.length || p === 1 || p === -1 ? 0 : this.calm + 1; this.side = -this.side; this.k[0] ^= ZS[0]; this.k[1] ^= ZS[1]; return q !== p;
   }
   undo() { const o = this.past.pop(); if (!o) return null; const { m, p } = o; this.b[m.p[m.p.length - 1]] = 0; this.b[m.p[0]] = p; m.t.forEach((s, i) => { this.b[s] = o.t[i]; }); this.calm = o.calm; this.k = o.k; this.side = -this.side; return m; }
   times() { let n = 1; for (let i = this.past.length - 2, c = this.calm; i >= 0 && c > 1; i -= 2, c -= 2) if (this.past[i].k[0] === this.k[0] && this.past[i].k[1] === this.k[1]) n++; return n; }
   /** 'none': the side to move has no move and loses; 'three' or 'calm': a draw. */
-  over() { return !this.moves().length ? 'none' : this.times() >= 3 ? 'three' : this.calm >= (this.fly ? 50 : 80) ? 'calm' : ''; }
+  over() { return !this.moves().length ? 'none' : this.times() >= 3 ? 'three' : this.calm >= (this.far ? 50 : 80) ? 'calm' : ''; }
   count(c) { let n = 0; for (const p of this.b) if (p * c > 0) n++; return n; }
 }
 export function perft(g, d) { const L = g.moves(); if (d < 2) return L.length; let n = 0; for (const m of L) { g.play(m); n += perft(g, d - 1); g.undo(); } return n; }
@@ -42,7 +44,7 @@ export function perft(g, d) { const L = g.moves(); if (d < 2) return L.length; l
 /* ---- the computer player ---- */
 const WIN = 20000, seen = new Map(); let nodes = 0, stop = 0, late = false; const clock = () => (globalThis.performance || Date).now();
 function worth(g) {
-  const b = g.b, KG = g.fly ? 290 : 148; let v = 0, r = 0, w = 0, rk = 0, wk = 0;
+  const b = g.b, KG = g.far ? 290 : 148; let v = 0, r = 0, w = 0, rk = 0, wk = 0;
   for (let s = 0; s < 32; s++) { const p = b[s]; if (!p) continue; const y = s >> 2, c = col(s), mid = c > 1 && c < 6 ? 1 : 0; if (p === 1) { r++; v += 100 + (7 - y) * 3 + mid * 3 + (y === 7 && (c === 2 || c === 6 || c === 0) ? 7 : 0); } else if (p === -1) { w++; v -= 100 + y * 3 + mid * 3 + (y === 0 && (c === 1 || c === 5 || c === 7) ? 7 : 0); } else if (p === 2) { r++; rk++; v += KG + mid * 5 + (y > 1 && y < 6 ? 5 : 0); } else { w++; wk++; v -= KG + mid * 5 + (y > 1 && y < 6 ? 5 : 0); } }
   const n = r + w; if (r !== w && n < 14) v += (r - w) * Math.round(36 / Math.min(r, w || 1)); // whoever is ahead should trade
   if (rk + wk && r !== w) { const up = r > w ? 1 : -1; let d = 0; for (let s = 0; s < 32; s++) if (b[s] === 2 * up) for (let t = 0; t < 32; t++) if (b[t] * up < 0) d += Math.max(Math.abs(row(s) - row(t)), Math.abs(col(s) - col(t))); v -= up * d; } // and go after what is left

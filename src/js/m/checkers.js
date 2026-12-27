@@ -12,4 +12,4 @@ function create(s) {
     lost(c) { const foe = c ? 1 : -1, n = 12 - g.count(foe), d = g.count(-foe) - g.count(foe); return { list: Array(n).fill(c ? 'rm' : 'wm'), more: Math.max(0, d) }; }
   };
 }
-export default box => duel(box, { id: 'checkers', name: 'Checkers', colors: [['w', 'Red'], ['b', 'White']], start: { rules: 'us' }, create, choose: L => L[0], groups: [{ key: 'rules', label: 'Which rules?', value: 'us', options: [['us', 'American', 'kings go one step'], ['fly', 'Flying kings', 'as in Brazil and France']] }] });
+export default box => duel(box, { id: 'checkers', name: 'Checkers', colors: [['w', 'Red'], ['b', 'White']], start: { rules: 'fly' }, v: 2, create, choose: L => L[0], groups: [{ key: 'rules', label: 'Which rules?', value: 'fly', options: [['fly', 'Standard', 'kings go any distance'], ['back', 'Backward jumps', 'for all pieces'], ['us', 'American', 'kings go one square']] }] });
