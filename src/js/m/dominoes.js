@@ -17,6 +17,8 @@ export default function (box) {
     e.className = `dm${lie ? ' lie' : ''}${up ? '' : ' dn'}${cls ? ' ' + cls : ''}`; [...f.children].forEach((h, i) => h.style.setProperty('--v', v ? D.TILES[t][v[i]] : 7)); const a = ((was - now + 540) % 360) - 180; if (go && a && f.animate) f.animate([{ transform: `rotate(${a}deg)` }, { transform: 'none' }], { duration: 330, delay: late, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'backwards' });
   }
   const live = (t, on, label) => { const e = bits[t]; if (on) { e.tabIndex = 0; e.setAttribute('role', 'button'); e.setAttribute('aria-label', label); } else { e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeAttribute('aria-label'); } };
+  /** All tiles face down in the middle: nothing to tap there, and nothing to read out. */
+  const heap = () => D.TILES.forEach((_, t) => { put(t, M.W / 2 + (t % 7 - 3) * 19, M.H * .42 + ((t / 7 | 0) - 1.5) * 30, M.B * .5, { up: false, quick: true, z: 200 + t }); live(t, false); });
   /** The own hand: as large as possible, in one, two or three rows. */
   function shelf(n) { const space = M.W - 20, gap = M.wide ? 9 : 6; let best = { u: 0 }; for (let R = 1; R < 4; R++) { const per = Math.ceil(n / R), room = R === 1 ? M.B * 2 : Math.max(M.B * 2, M.H * .34), u = Math.min(M.B, space / per - gap, (room - gap * (R - 1)) / R / 2); if (u > best.u + 1) best = { u, R, per, gap, h: R * u * 2 + gap * (R - 1) }; } return best; }
   function lay(quick = false, late = {}) {
@@ -58,7 +60,7 @@ export default function (box) {
   function begin(o) { const team = +o.n === 5, n = team ? 4 : +o.n; s = { mode: o.mode, n, team, level: +o.level, goal: +o.goal, points: Array(team ? 2 : n).fill(0), round: 0, first: -1 }; round(); }
   function round() { g = D.deal(s.mode, s.n, { team: s.team, first: s.first }); s.first = g.turn; s.told = s.told2 = false; s.next = null; opening(); }
   function opening() {
-    run++; answer = picked = drag = null; tag = {}; M.last = -1; names(); buttons(); spots.forEach(e => { e.hidden = true; }); D.TILES.forEach((_, t) => put(t, M.W / 2 + (t % 7 - 3) * 19, M.H * .42 + ((t / 7 | 0) - 1.5) * 30, M.B * .5, { up: false, quick: true, z: 200 + t })); void felt.offsetWidth; const late = {}; let k = 0; for (let i = 0; i < g.hands[0].length; i++) for (const h of g.hands) late[h[i]] = 42 * k++; lay(false, late); sound('dice'); save(); const my = run;
+    run++; answer = picked = drag = null; tag = {}; M.last = -1; names(); buttons(); spots.forEach(e => { e.hidden = true; }); heap(); void felt.offsetWidth; const late = {}; let k = 0; for (let i = 0; i < g.hands[0].length; i++) for (const h of g.hands) late[h[i]] = 42 * k++; lay(false, late); sound('dice'); save(); const my = run;
     T.say(g.must >= 0 ? `${g.turn ? who(g.turn) + ' holds' : 'You hold'} ${D.double(g.must) ? 'the highest double' : 'the heaviest tile'} and ${g.turn ? 'begins' : 'begin'}.` : `${name(g.turn, 'begin', 'begins')} this round.`); wait(42 * k + 620).then(() => { if (my === run) go(); });
   }
   const names = () => seats.forEach((e, i) => { e.firstChild.textContent = s.far && i === 1 ? net.who(false, true) : BOT[i]; });
@@ -68,7 +70,7 @@ export default function (box) {
     const r = net.room, { card, rounds, round } = r, [, mode, goal] = /^([a-z]+)(\d+)$/.exec(card.o) || [, 'draw', '100']; let points = [0, 0], first = -1, x, open; for (const [j, q] of rounds.entries()) { x = D.duet(mode, q.seed, first, card.me); open = x.turn; for (const e of q.plays) if ((e.seat === card.me ? 0 : 1) !== x.turn || !D.step(x, e.text)) { net.broken(); return; } if (j < round) { const f = D.score(x); points = points.map((p, i) => p + x.got[i] + (f.who === i ? f.points : 0)); if (won(points, +goal) >= 0) { points = [0, 0]; first = -1; } else { const w = f.who >= 0 ? f.who : 1 - open; first = card.me ? 1 - w : w; } } }
     r.used = r.plays.length; run++; answer = picked = drag = null; tag = {}; M.last = x.line.length ? M.last : -1; s = { mode, n: 2, team: false, level: s.level ?? 1, goal: +goal, points, round, first: open, far: card, told2: s?.far?.id === card.id && s.round === round && s.told2 }; g = x; if (net.on && !r.plays.length) { opening(); return; } names(); buttons(); save(); if (net.on) { lay(true); go(); } else stopped();
   }
-  function stopped() { run++; answer = picked = drag = null; lay(true); if (!net.room?.plays.length) D.TILES.forEach((_, t) => put(t, M.W / 2 + (t % 7 - 3) * 19, M.H * .42 + ((t / 7 | 0) - 1.5) * 30, M.B * .5, { up: false, quick: true, z: 200 + t })); T.say(net.state()); }
+  function stopped() { run++; answer = picked = drag = null; lay(true); if (!net.room?.plays.length) heap(); T.say(net.state()); }
   /** A step of the game. If the other one sits far away, that page is told as well, and both take the same tiles from the stock. */
   const step = t => { if (g.turn === 0) net.room.send(t); return D.step(g, t); }, draw = () => s.far ? step('d') : D.draw(g), pass = () => { if (s.far) step('p'); else D.pass(g); }, play = (t, e) => s.far ? step(`t${t}.${e}`) : D.play(g, t, e);
 
