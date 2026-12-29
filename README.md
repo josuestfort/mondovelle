@@ -111,6 +111,10 @@ Because the articles belong to their publishers, story pages tell Google not to 
 
 A story stays readable for three weeks.
 
+## The page on Facebook
+
+Every new piece of ours also appears on the Facebook page "Mondovelle", with the description that was approved and the address. Buffer publishes there, and a scheduled task fills it twice a day. `node tools/facebook.mjs FILE` decides what is new and when it goes out. The rules are in `content/FACEBOOK.md`.
+
 ## Photos
 
 The program looks up each story's subject on Wikipedia and Wikimedia Commons and uses a photo when its license is free. It leaves out portraits, flags, maps and logos. When nothing fits, it takes a picture from the small library in `src/photos`, or shows the section's marble. Every photo is credited where it appears and on the Photo credits page.
