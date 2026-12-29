@@ -17,14 +17,14 @@ async function mailbox() {
   const { on, key } = await (await fetch(AT, { cache: 'no-store' })).json(); if (!on) throw new Error('off'); const w = await worker(), how = { userVisibleOnly: true, applicationServerKey: bytes(key) };
   try { return await w.pushManager.subscribe(how); } catch (e) { const old = await w.pushManager.getSubscription(); if (!old) throw Object.assign(e, { box: true }); await old.unsubscribe(); return w.pushManager.subscribe(how); } // one that was made for another key
 }
-let busy = false, trouble = '';
+let busy = '', trouble = ''; // ask: the browser is waiting for the reader's answer; work: the rest
 async function turnOn(kind = 'all') {
-  if (busy) return; trouble = ''; busy = true; const asked = Notification.requestPermission(); paint(); // the browser asks only right after a tap, so nothing may come before its question
+  if (busy) return; trouble = ''; busy = 'ask'; const asked = Notification.requestPermission(); paint(); // the browser asks only right after a tap, so nothing may come before its question
   try {
     if (await asked !== 'granted') { if (Notification.permission === 'denied') hide(false); return; }
-    const box = await mailbox(), r = await tell('on', box, { c: kind }); if (!r.ok) { await box.unsubscribe().catch(() => {}); throw Object.assign(new Error(r.no), { box: r.no === 'box' }); }
+    busy = 'work'; paint(); const box = await mailbox(), r = await tell('on', box, { c: kind }); if (!r.ok) { await box.unsubscribe().catch(() => {}); throw Object.assign(new Error(r.no), { box: r.no === 'box' }); }
     store.set('bell', { on: true, c: r.c || kind, e: box.endpoint, at: Date.now() }); hide(false); if (win?.open) win.close(); announce(r.first ? 'Notifications are on. The first one is on its way.' : 'Notifications are on.');
-  } catch (e) { trouble = e.box ? 'This browser did not let us set it up. Please try another one, such as Chrome, Edge or Firefox.' : 'That did not work just now. Please try again in a few minutes.'; if (!win?.open) announce(trouble); } finally { busy = false; paint(); }
+  } catch (e) { trouble = e.box ? 'This browser did not let us set it up. Please try another one, such as Chrome, Edge or Firefox.' : 'That did not work just now. Please try again in a few minutes.'; if (!win?.open) announce(trouble); } finally { busy = ''; paint(); }
 }
 async function turnOff() { try { const box = await (await worker()).pushManager.getSubscription(); if (box) { await tell('off', box).catch(() => {}); await box.unsubscribe(); } } catch { /* it is off here in any case */ } store.set('bell', { on: false }); win?.close(); paint(); announce('Notifications are off.'); }
 async function choose(kind) { const b = store.get('bell'); store.set('bell', { ...b, c: kind }); try { const box = await (await worker()).pushManager.getSubscription(), r = await tell('set', box, { c: kind }); if (!r.ok) throw 0; announce('Saved'); } catch { store.set('bell', b); paint(); announce('That did not work just now. Please try again.'); } }
@@ -39,10 +39,11 @@ async function check() {
 const p = (...k) => el('p', {}, ...k), fine = (...k) => el('p', { class: 'bl-fine' }, ...k), use = n => { const s = D.createElementNS('http://www.w3.org/2000/svg', 'svg'), u = D.createElementNS('http://www.w3.org/2000/svg', 'use'); s.setAttribute('class', 'ic'); s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#i-' + n); s.append(u); return s; };
 const gel = (text, f, off = false) => el('button', { type: 'button', class: 'gel', onclick: f, disabled: off }, el('span', {}, text)), bell = px => el('img', { src: file('assets/3d/i-bell.webp'), width: String(px), height: String(px), alt: '' });
 const subjects = (now, f) => el('fieldset', { class: 'bl-kinds' }, el('legend', { class: 'vh' }, 'What would you like to hear about?'), ...KINDS.map(([k, name, what]) => el('label', {}, el('input', { type: 'radio', name: 'kind', value: k, checked: k === now, onchange: () => f(k) }), el('span', {}, el('b', {}, name), what))));
-let win = null, kind = 'all';
+let win = null, kind = 'all'; // while it is busy the window, the card and the button below an article say what is going on: the browser's own question can be small and easy to miss
+const ALLOW = ['Now tap Allow', 'Your browser is asking whether it may show notifications from Mondovelle.'], SETUP = ['One moment…', 'Your notifications are being set up.'], says = () => busy === 'ask' ? ALLOW : SETUP;
 function draw() {
   const s = state(), privacy = el('a', { href: link('/privacy/') + '#notifications' }, 'Privacy'), [title, ...rest] = {
-    off: () => ['New pieces, straight to you', p('A short notification as soon as something new is out, also when the site is closed. A few a day at most.'), subjects(kind, k => { kind = k; }), gel(busy ? 'One moment…' : 'Turn on notifications', () => turnOn(kind), busy), trouble ? el('p', { class: 'err', role: 'alert' }, trouble) : null, fine('No email address and no account. You can turn it off here at any time. ', privacy)],
+    off: () => [busy ? says()[0] : 'New pieces, straight to you', p(busy ? says()[1] : 'A short notification as soon as something new is out, also when the site is closed. A few a day at most.'), subjects(kind, k => { kind = k; }), gel(!busy ? 'Turn on notifications' : busy === 'ask' ? 'Waiting for your answer…' : says()[0], () => turnOn(kind), !!busy), trouble ? el('p', { class: 'err', role: 'alert' }, trouble) : null, fine('No email address and no account. You can turn it off here at any time. ', privacy)],
     on: () => ['Notifications are on', p('You hear from us when something new is out. What would you like to hear about?'), subjects(store.get('bell').c, choose), el('button', { type: 'button', class: 'bl-plain', onclick: turnOff }, 'Turn notifications off'), fine(privacy)],
     blocked: () => ['Your browser blocks notifications', apple ? p(`Open the Settings of your ${device}, tap Notifications, then Mondovelle, and allow them. Then come back to the bell.`) : p('It was told not to show any from this site. To change that, tap the small icon beside the address of this page, open the permissions and allow notifications. Then come back to the bell.'), fine('In a private window they stay blocked.')],
     phone: () => [`Three steps on an ${device}`, p(`Apple shows notifications only from websites that are on the Home Screen of the ${device}.`), el('ol', { class: 'bl-steps' }, el('li', {}, el('span', {}, 'Tap ', el('b', {}, 'Share'), ' ', use('share'), '. If you do not see it, tap the three dots first.')), el('li', {}, el('span', {}, 'Choose ', el('b', {}, 'Add to Home Screen'), ', then ', el('b', {}, 'Add'), '.')), el('li', {}, el('span', {}, 'Open Mondovelle from the Home Screen and tap the ', el('b', {}, 'bell'), ' there.'))), fine('This needs iOS 16.4 or newer.')],
@@ -54,7 +55,9 @@ function draw() {
 export function open() { if (!win) { win = el('dialog', { class: 'bl-win', 'aria-labelledby': 'ndh' }); win.addEventListener('click', e => { if (e.target === win) win.close(); }); win.addEventListener('close', () => { const t = $('#toast'); if (win.contains(t)) D.body.append(t); }); D.body.append(win); } trouble = ''; hide(false); draw(); if (!win.open) win.showModal(); }
 /** A tap on the bell opens the window; the button below an article asks at once. */
 export function tap(b) { if (b.dataset.bell === 'next' && state() === 'off') turnOn(); else open(); }
-function paint() { const s = state(); R.dataset.ring = s; $('#bell')?.setAttribute('aria-pressed', String(s === 'on')); if (win?.open) draw(); }
+function paint() { const s = state(); R.dataset.ring = s; $('#bell')?.setAttribute('aria-pressed', String(s === 'on')); if (win?.open) draw();
+  for (const x of [card?.querySelector('b'), card?.querySelector('p'), ...$$('[data-bell=next] span')].filter(Boolean)) { x.dataset.was ||= x.textContent; x.textContent = !busy ? x.dataset.was : x.tagName === 'P' ? says()[1] : x.tagName === 'SPAN' && busy === 'ask' ? 'Your browser is asking: tap Allow' : says()[0]; }
+  const go = card?.querySelector('.gel'); if (go) go.disabled = !!busy; }
 
 /* ---- the invitation: once per visit, until the reader has said yes or no ---- */
 let card = null;
