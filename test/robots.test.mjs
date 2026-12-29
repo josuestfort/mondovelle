@@ -30,6 +30,6 @@ test('the button for favorites on Google, once Google lists the site, and our pa
     assert.ok(!f('index.html').includes('preferences/favorites')); assert.match(f('about/index.html'), /"sameAs":\["https:\/\/www\.facebook\.com\/example"\]/);
     // the site's page on Facebook: a row on the page About, and a line at the foot of every page
     assert.match(f('about/index.html'), /<th scope="row">On Facebook<\/th><td><a href="https:\/\/www\.facebook\.com\/example" target="_blank" rel="me noopener">Mondovelle<\/a><\/td>/);
-    for (const p of ['index.html', 'games/chess/index.html', 'articles/why-did-rome-fall/index.html']) assert.match(f(p).split('<footer')[1], /<a href="https:\/\/www\.facebook\.com\/example" target="_blank" rel="me noopener">Follow us on Facebook<\/a>/, p);
+    for (const p of ['index.html', 'games/chess/index.html', 'articles/why-did-rome-fall/index.html']) assert.match(f(p).split('<footer class="foot"')[1], /<a href="https:\/\/www\.facebook\.com\/example" target="_blank" rel="me noopener">Follow us on Facebook<\/a>/, p);
   } finally { fs.rmSync(dir, { recursive: true }); }
 });
