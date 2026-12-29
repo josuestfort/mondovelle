@@ -9,7 +9,7 @@
   "views": "/views.php",
   "comments": "/talk.php",
   "online": "/play.php",
-  "onlineRules": { "off": false, "games": ["chess", "checkers", "ludo", "eights"], "most": [60, 600, 3000], "pace": [1300, 4000] },
+  "onlineRules": { "off": false, "games": ["chess", "checkers", "ludo", "eights", "dominoes"], "most": [60, 600, 3000], "pace": [1300, 4000] },
   "commentRules": {
     "approve": false,
     "most": [5, 20, 100],

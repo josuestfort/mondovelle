@@ -9,6 +9,7 @@ You need Python 3 with `pip install bpy pillow numpy opencv-python fonttools pla
 | `kit.py` | Materials, light, camera and shapes that all others use |
 | `icons.py`, `cycle.py`, `marble.py` | The icons of the tools and puzzles, and the glass marbles |
 | `pieces.py` | Chess pieces, checkers, Ludo pawns, the die, the pictures on the cards, the blank mahjong tile, and the icons of the six games. `-q` renders a quick draft |
+| `dominoes.py` | The domino tiles, their back and the icon of the game; `python3 dominoes.py pack` puts them into `src/play` and `src/3d` |
 | `faces.py` | The 42 faces of the mahjong tiles as one drawing, `out/faces.svg`; save it as `out/faces.png`, 1050 by 1200 pixels |
 | `suits.py` | The small suits on the cards, `src/play/suits.svg` |
 | `pack.py` | Packs everything into `src/play` and `src/3d` |

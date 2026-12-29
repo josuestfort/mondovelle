@@ -1,6 +1,6 @@
 # Mondovelle
 
-Mondovelle is an independent news website at **[mondovelle.com](https://mondovelle.com/)**, online since December 2026. It brings together world news, news from Haiti, clear explainers, free tools such as converters and calculators, daily puzzles, and classic games such as chess, solitaire and mahjong.
+Mondovelle is an independent news website at **[mondovelle.com](https://mondovelle.com/)**, online since December 2026. It brings together world news, news from Haiti, clear explainers, free tools such as converters and calculators, daily puzzles, and classic games such as dominoes, chess and solitaire.
 
 This repository holds the program that builds its pages, several times a day and after every change. It needs no database.
 
@@ -152,9 +152,9 @@ The page is `/games/mondo-gt/`. It loads `src/gt/mondo-gt.js` only when somebody
 
 ## Board and card games
 
-Chess, checkers, Ludo, Crazy Eights, mahjong solitaire and solitaire. Each has a page of its own under `/games/`; the list with names and colors is `BOARD` in `lib/html.mjs`, and the rules and tips that people read are in `lib/pages/board-texts.mjs`.
+Dominoes, chess, checkers, Ludo, Crazy Eights, mahjong solitaire and solitaire. Each has a page of its own under `/games/`; the list with names and colors is `BOARD` in `lib/html.mjs`, and the rules and tips that people read are in `lib/pages/board-texts.mjs`.
 
-- **Rules** are in `src/js/lib`: `chess.js`, `checkers.js`, `ludo.js`, `eights.js`, `mahjong.js`, `solitaire.js`. They know nothing about the page, so `test/board.test.mjs` can check them.
+- **Rules** are in `src/js/lib`: `chess.js`, `checkers.js`, `ludo.js`, `eights.js`, `mahjong.js`, `solitaire.js`, `dominoes.js`. They know nothing about the page, so `test/board.test.mjs` and `test/dominoes.test.mjs` can check them.
 - **What the page shows** is in `src/js/m`, with the shared parts in `table.js` (frame, buttons, windows, sounds), `board.js` and `duel.js` (chess and checkers), and `cards.js`. The design is `src/css/play.css`, which only these pages load.
 - **The computer player** for chess and checkers works in a worker of its own (`brain.js`). `LEVELS` in `chess.js` and `checkers.js` sets how strong each level is.
 - **Pictures** are in `src/play`. They come from the scripts in `art`, which need Python with Blender (`pip install bpy`).
@@ -163,7 +163,7 @@ Chess, checkers, Ludo, Crazy Eights, mahjong solitaire and solitaire. Each has a
 
 ## Online games
 
-Chess, checkers, Ludo and Crazy Eights can be played by two people in different places. One presses "Play with a friend online" below the table and sends the link; the game starts when the other one opens it. "Play whoever comes" brings two strangers together. The two can only send each other ready-made phrases, so there is nothing to watch over.
+Dominoes, chess, checkers, Ludo and Crazy Eights can be played by two people in different places. One presses "Play with a friend online" below the table and sends the link; the game starts when the other one opens it. "Play whoever comes" brings two strangers together. The two can only send each other ready-made phrases, so there is nothing to watch over.
 
 **It needs `deploy/play.php` on the web host.** The builder looks for it, at most four times an hour, and adds the button to the pages once `https://mondovelle.com/play.php` answers `{"on":true}`. From then on the button stays (the builder remembers it in `data/cache/online.txt`).
 
