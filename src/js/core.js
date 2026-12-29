@@ -151,6 +151,12 @@ if (!PREVIEW) {
   setTimeout(look, 3000); setInterval(look, 3e5); D.addEventListener('visibilitychange', look);
 }
 if (!PREVIEW && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(file('sw.js')).catch(() => {});
+/* ---- the bell: a notification when a new piece is out (lib/bell.js). Only where deploy/push.php is on the web host ---- */
+if (!PREVIEW && R.dataset.push) {
+  let bell = null; const get = async () => bell ||= await import('./lib/bell.js');
+  D.addEventListener('click', e => { const b = e.target.closest('button[data-bell]'); if (!b) return; if (bell) bell.tap(b); else get().then(m => m.open()).catch(() => announce('Please try again in a moment.')); }); // once it is here it answers without a pause, because a browser asks its question only right after a tap
+  setTimeout(() => get().then(m => m.start()).catch(() => {}), 1200);
+}
 D.addEventListener('keydown', e => { if (e.key === '/' && !rd.open && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) { e.preventDefault(); $('#ask').focus(); $('#ask').select(); } });
 const here = () => { const a = $('.nav a[aria-current]'), w = $('.nav>.wrap'); if (a) w.scrollLeft = a.offsetLeft - w.offsetLeft - (w.clientWidth - a.offsetWidth) / 2; };
 

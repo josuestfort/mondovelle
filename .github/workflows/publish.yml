@@ -56,6 +56,9 @@ jobs:
         run: |
           deploy/handover.sh 2>&1 | tee -a build.log
           deploy/ping.sh 2>&1 | tee -a build.log
+      - name: Tell the readers who turned on notifications
+        continue-on-error: true
+        run: node deploy/notify.mjs 2>&1 | tee -a build.log
       - name: Tell the search engines about new pages
         continue-on-error: true
         run: node deploy/tell.mjs 2>&1 | tee -a build.log

@@ -10,7 +10,7 @@ GitHub gathers the news, builds the site several times a day, and after every ch
 
 ## Put it online
 
-1. **Upload four files.** In Bluehost, open the File Manager and go to the folder of mondovelle.com. Upload `deploy/update.php`, `deploy/views.php`, `deploy/talk.php` and `deploy/play.php` there. Nothing else from this project belongs in that folder.
+1. **Upload five files.** In Bluehost, open the File Manager and go to the folder of mondovelle.com. Upload `deploy/update.php`, `deploy/views.php`, `deploy/talk.php`, `deploy/play.php` and `deploy/push.php` there. Nothing else from this project belongs in that folder.
 2. **Open the first one once.** Visit `https://mondovelle.com/update.php` and wait until it says "Mondovelle is online".
 3. **If you want to remove comments yourself,** visit `https://mondovelle.com/talk.php` within an hour after the upload and choose a password. See "Comments" below.
 
@@ -21,6 +21,8 @@ What `update.php` does in the folder: it writes the site's pages, pictures, styl
 What `views.php` does: it counts how often each article is opened, for the number beside the eye. It counts a reader once per article in half an hour, leaves out search engines and other programs, and keeps nothing about the reader. The counts are in the folder `.htviews`. Without this file the site works as before and shows no eyes. To see whether it works, visit `https://mondovelle.com/views.php`.
 
 What `play.php` does: it lets two people in different places play against each other. See "Online games" below. Without this file the site works as before and shows no button for it.
+
+What `push.php` does: it sends a notification to the readers who asked for one when a new piece is out. See "Notifications" below. Without this file the site shows no bell.
 
 **If something looks wrong:** open `update.php` again. It says in plain words what is missing. The log of the latest build is `report.txt` in the "Live site" release.
 
@@ -172,6 +174,20 @@ Dominoes, chess, checkers, Ludo and Crazy Eights can be played by two people in 
 **Settings** (`onlineRules` in `site.config.json`, no new upload needed): `off` closes online games, `games` says which ones, `most` limits new games (from one address in ten minutes, in half a day, and all games together), and `pace` is how often the pages ask, in thousandths of a second (while the other one is to move, and otherwise). If the host ever becomes slow, raise `pace`.
 
 **What is kept:** the moves, in the folder `.htgames`, without names. An unused invitation goes after a day, a game seven days after its last move.
+
+## Notifications
+
+A visitor taps "Notify me" once, and the browser asks for permission. From then on that phone or computer shows a short notification when a new piece is out, also when the site is closed. The bell at the top of every page changes the subjects (everything, only Haiti, only breaking news) or turns it off.
+
+**It needs `deploy/push.php` on the web host.** The builder looks for it, at most four times an hour, and adds the bell once `https://mondovelle.com/push.php` answers `{"on":true}` (it remembers that in `data/cache/push.txt`). If the host lacks something, the report of the build says what.
+
+**What is announced:** your own articles, explainers, the post about Haiti, the news of the day and breaking news; never stories from other publishers. After every build `deploy/notify.mjs` asks the web host to tell the readers. The host remembers what it has told already, so nothing goes out twice. Several pieces at once are one notification: the most important title, and how many more there are.
+
+**Not too often:** `pushRules` in `site.config.json`. `day` is the most notifications a day, `gap` the minutes between two, `quiet` the hours without any, on the clock of New York. What has to wait goes out in the morning. Breaking news keeps to none of these. `off: true` switches everything off, `most` is the longest list the host keeps, and `often` how many new readers one connection may bring in ten minutes and in half a day. A change needs no new upload.
+
+**iPhone and iPad:** Apple shows notifications only from websites on the Home Screen. The bell explains the three steps there. Inside other apps, such as Facebook, there are none at all; there the bell says how to open the page in the browser.
+
+**Where the list is:** in the folder `.htpush` on the web host: for each reader the mailbox at the maker of the browser, two keys, the subjects and the day. No names and no email addresses. The secret key of the site is in the same folder. **Do not delete it:** without that key nobody on the list can be reached any more, and every reader would have to turn the bell on again. How many readers there are stands in the report of every build (`report.txt` in the release `live`).
 
 ## Write
 

@@ -10,6 +10,8 @@
   "comments": "/talk.php",
   "online": "/play.php",
   "onlineRules": { "off": false, "games": ["chess", "checkers", "ludo", "eights", "dominoes"], "most": [60, 600, 3000], "pace": [1300, 4000] },
+  "push": "/push.php",
+  "pushRules": { "off": false, "day": 4, "gap": 60, "quiet": [22, 7], "most": 50000, "often": [120, 1500] },
   "commentRules": {
     "approve": false,
     "most": [5, 20, 100],
