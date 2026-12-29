@@ -47,9 +47,10 @@ The pieces are signed "Mondovelle". His own name stands above a piece only when 
 
 ## 5. Photo
 
-- Take an id from the library list in the brief if the picture fits, or a photo from Wikimedia Commons: open its page, check that the license is free, copy the exact file name, and write a caption that says what it shows, with the place and the year.
+- Every piece needs a photo, on the site and on Facebook, where a post is a photo with the words below it (Josué's wish of December 29, 2026). Take an id from the library list in the brief if the picture fits, or a photo from Wikimedia Commons: open its page, check that the license is free, copy the exact file name, and write a caption that says what it shows, with the place and the year.
+- Look for what the piece is about, not for the event itself: the building of the parliament or the court, the town, the coast, the animal, the machine, the plant. A broad picture of at least 1,200 pixels works best.
 - Never a photo from a newsroom, an agency, Google Images or a social network.
-- Never put a photo of a place or a group beside an accusation that has nothing to do with it. If nothing fits, leave the line out.
+- Never put a photo of a place or a group beside an accusation that has nothing to do with it. Only if nothing fits, write `photo: none`.
 
 ## 6. Check, show, wait, publish
 

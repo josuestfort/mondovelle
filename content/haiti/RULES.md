@@ -50,7 +50,7 @@ The posts are signed "Mondovelle". His own name stands above a post only when he
 
 ## 5. Photo
 
-- Choose an id from the list that `brief` prints, if the picture fits the subject. The caption, with its year, is added by the site. If none fits, leave the line out.
+- Every post needs a photo, on the site and on Facebook, where a post is a photo with the words below it (Josué's wish of December 29, 2026). Choose the id from the list that `brief` prints whose picture fits the subject best: the place, the institution, the work that people do. The caption, with its year, is added by the site. Only if none fits, write `photo: none`.
 - Never put a photo of a place or a group beside an accusation that has nothing to do with it.
 
 ## 6. Check, show, wait, publish
