@@ -35,6 +35,7 @@ If you hesitate, it is not breaking news. Most hours have none, and many days ha
 - The first sentence says what happened, where and when, and who says so. Give clock times with the place: "at 9:40 AM in Port-au-Prince".
 - Then what else is certain, and one or two sentences that help to understand it: what the institution does, how large the place is, when something like it last happened. No guess about what it will lead to.
 - Then the heading `## What is not known yet` and one to three sentences.
+- The line `hashtags` at the top, for the Facebook page: two to four, after part 3 of `RULES.md`, such as `hashtags: Japan, Earthquake`. Never one that names a culprit or takes a side.
 - The line `breaking: yes` at the top. No word "breaking" in the title: the site adds the red label itself.
 - A photo only if the library has one of the place or the institution. Never one that a reader could take for the event itself. Without a photo the piece stands just as well.
 

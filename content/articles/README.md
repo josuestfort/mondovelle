@@ -23,6 +23,7 @@ To change an article, open its file, press the pencil, and commit again.
 | `updated` | The time of a correction or an addition, written the same way. |
 | `draft` | `yes` keeps the article off the site. Anyone can still read the file here, because this repository is public. |
 | `lang` | The language of the text if it is not English, such as `fr` or `ht`. |
+| `hashtags` | Two to four words for the Facebook page, one word each, such as `Haiti, SoupJoumou`. Without them, the post there gets the section as its hashtag. |
 
 ## Text
 

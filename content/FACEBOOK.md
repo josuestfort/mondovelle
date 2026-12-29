@@ -4,9 +4,15 @@ On December 29, 2026 Josué asked that every new piece of Mondovelle appears on 
 
 ## What goes there
 
-- Only pieces that are online on mondovelle.com. Josué has read and approved each of them before. Nothing else, no text of its own, no comment, no answer to a comment.
+- Only pieces that are online on mondovelle.com: news, articles and explainers. Josué has read and approved each of them before. Nothing else, no text of its own, no comment, no answer to a comment.
 - Only the page **Mondovelle**. Buffer also knows other pages of Josué. They have nothing to do with this and are never touched.
-- The words are the description of the piece, exactly as he approved it, and the address. Title and photo come from the page itself, as a card below the text. Not one word is added or changed.
+- The words are the description of the piece, exactly as he approved it, the address, and two to four hashtags. Title and photo come from the page itself, as a card below the text. Not one other word is added or changed.
+
+## Hashtags
+
+Josué asked for them on December 29, 2026: "can you add hashtags so it may be discovered on its own". They stand in the line `hashtags` at the top of every new piece, and whoever writes the piece chooses them (part 3 of the rules in `content/news` and `content/haiti`). A piece without that line gets its subject, such as #Haiti #Culture.
+
+Never more than four, and only words that fit the piece. Facebook itself [advises](https://creators.facebook.com/blog/cracking-down-on-spammy-content) five at the most, and shows posts with a flood of hashtags, or with unfitting ones, to fewer people.
 
 ## When
 
