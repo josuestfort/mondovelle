@@ -17,10 +17,10 @@ On December 29, 2026 Josué asked that every new piece of Mondovelle appears on 
 - leaves 60 to 110 minutes between two posts, between 7:30 AM and 8 PM. The hours after that belong to the post about Haiti, which is usually approved in the evening,
 - plans no more than the ten posts that a free Buffer account keeps waiting.
 
-If it says `NOTHING TO POST`, there is nothing to do. Without Buffer's list nothing is planned, because then nobody knows what is on the page already.
+If it says `NOTHING TO POST`, there is nothing to do. Without Buffer's list, or with an empty one, nothing is planned, because then nobody knows what is on the page already.
 
 ## If something is wrong
 
-- A post fails in Buffer: the next run plans it again by itself, as long as the piece is not older than 36 hours.
+- Facebook refuses a post: the next run plans it once more, as long as the piece is not older than 36 hours. After the second time it is left out. The program shows what was refused in the last day, with the reason. Often the page has to be connected again in Buffer.
 - A piece is corrected or removed on the site while its post is still waiting: delete the waiting post in Buffer. After a correction the next run plans it again with the new words.
 - Josué wants a pause: he turns off the scheduled task, or pauses the page in Buffer.
