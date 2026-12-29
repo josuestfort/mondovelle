@@ -113,7 +113,7 @@ A story stays readable for three weeks.
 
 ## The page on Facebook
 
-Every new piece of ours also appears on the Facebook page "Mondovelle", as a photo with the approved title and description, two to four hashtags and, as far as Facebook's link limit allows it, the address of the full story at the end. Buffer publishes there, and a scheduled task fills it twice a day. `node tools/facebook.mjs FILE` decides what is new and when it goes out. The rules are in `content/FACEBOOK.md`.
+Every new piece of ours also appears on the Facebook page "Mondovelle", as a photo with the approved title and description, two to four hashtags and the address of the full story at the end. Buffer publishes there, and a scheduled task fills it twice a day. `node tools/facebook.mjs FILE` decides what is new and when it goes out. The rules are in `content/FACEBOOK.md`.
 
 ## Photos
 

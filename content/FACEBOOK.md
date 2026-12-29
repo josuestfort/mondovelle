@@ -14,17 +14,17 @@ On December 29, 2026 Josué asked that every new piece of Mondovelle appears on 
 1. The title and the description of the piece, exactly as he approved them.
 2. What the photo shows and who took it, with its license. The photos are free to use because the photographer is named, so this line is never left out.
 3. Two to four hashtags.
-4. The link to the full story, or the sentence that says where it is.
+4. The link to the full story.
 
 Not one other word is added or changed. A piece without a photo gets the card of its link instead, so every piece should have one (part 5 of the rules in `content/news` and `content/haiti`).
 
 ## Links
 
-Facebook allows a page without a paid plan only **eight posts with a link in a month**, and counts from the first of the month. Its help page ["About links in organic Facebook Page posts, reels and comments"](https://www.facebook.com/help/1929252614431792), read on December 29, 2026, also says that the limit may not hold for all pages. News publishers are said to be free of it. Nobody can see from outside whether our page is.
+Every post ends with the link to the full story. Josué wrote on December 29, 2026: "My page has no limit".
 
-- As long as this is not known, the eight links go to breaking news, Haiti, articles and explainers, spread over the month. Every other post ends with "Full story on Mondovelle. The link is at the top of our page." The page has that link in its introduction, and posts without a link are not limited.
-- When the eight are used and none of them is waiting any more, one more post tries it with a link. If Facebook takes it, the program says `NO LINK LIMIT`. Then `facebook.links` in `site.config.json` becomes 0, and every post gets its link.
-- The limit is Facebook's rule. We keep to it: no hidden or shortened addresses, no links in comments (they count as well).
+This matters because Facebook allows many pages without a paid plan only eight posts with a link in a month, counted from the first of the month. Its help page ["About links in organic Facebook Page posts, reels and comments"](https://www.facebook.com/help/1929252614431792), read on the same day, also says that the limit may not hold for all pages.
+
+If Facebook ever refuses posts because of their links, the program shows the refusal with its reason. Then `facebook.links` in `site.config.json` becomes 8. From that moment the links go to breaking news, Haiti, articles and explainers, spread over the month, and every other post ends with "Full story on Mondovelle. The link is at the top of our page." We keep to Facebook's rule: no hidden or shortened addresses, no links in comments.
 
 ## Hashtags
 
