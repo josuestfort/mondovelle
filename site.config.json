@@ -4,6 +4,8 @@
   "description": "World news today with photos, news from Haiti, free converters, a world clock, moon and sun times, daily puzzles, chess, solitaire and other games.",
   "domain": "https://mondovelle.com",
   "otherAddresses": ["mondovelle.online"],
+  "profiles": [],
+  "favorites": false,
   "founded": "2026-12-22",
   "updater": "/update.php",
   "views": "/views.php",
@@ -22,7 +24,7 @@
   "city": "new-york",
   "publisher": { "name": "Josué St Fort", "email": "", "country": "" },
   "adsense": { "publisherId": "", "slots": { "tool": "", "game": "", "article": "", "front": "" }, "frontPage": "with-note" },
-  "others": { "from": "2027-01-02", "max": 10, "description": "News from Haiti and the world with links to the sources, clear explainers, the dollar to gourde rate, free converters, daily puzzles, chess and other games." },
+  "others": { "from": "2026-12-29", "max": 10, "description": "News from Haiti and the world with links to the sources, clear explainers, the dollar to gourde rate, free converters, daily puzzles, chess and other games." },
   "top": [{ "path": "/articles/why-haitians-eat-soup-joumou-on-january-1/", "from": "2026-12-31", "to": "2027-01-01" }],
   "googleSiteVerification": "",
   "analyticsId": "GTM-PBVDHB55"

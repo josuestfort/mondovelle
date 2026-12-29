@@ -129,7 +129,15 @@ To add a picture to the library, put it in `src/photos` as `name-480.webp` and `
 
 The same line leads from `http://` to `https://`. The web host can do this too (in cPanel: Domains, "Force HTTPS Redirect").
 
-The dates in `sitemap.xml` are true: `lib/dates.mjs` moves the date of a page only when its words or links change, and keeps its notes in `data/cache/dates.json`. In Search Console, "Excluded by noindex" is right for stories of other publishers, short event notes, the photo credits, saved stories, and the newest month of a list, which only repeats `/haiti/` or `/news/`.
+The dates in `sitemap.xml` are true: `lib/dates.mjs` moves the date of a page only when its words or links change, and keeps its notes in `data/cache/dates.json`. `robots.txt` closes nothing. The few files that are no pages, such as `views.php`, tell search engines themselves not to list them.
+
+In Search Console, "Excluded by noindex" is right for stories of other publishers, short event notes, the photo credits, saved stories, and the newest month of a list, which only repeats `/haiti/` or `/news/`.
+
+**Are they let in?** Once a day `deploy/robots.mjs` opens a few pages under the names of Google, Bing, ChatGPT, Perplexity and others, because web hosts sometimes turn such visitors away and tell nobody. The line "Robots:" in the report says how it went.
+
+**Favorites on Google.** Readers can choose the websites that they want to see first. Google then shows them more often among its top stories and in its AI answers, with a badge. With `favorites` set to `true` in `site.config.json`, a button for this stands below every article. Before that, sign in to Google, open `https://www.google.com/preferences/favorites?q=mondovelle.com` and see whether Google already lists the site.
+
+**Other pages about the site,** such as its page on Facebook, belong into the list `profiles` in `site.config.json`. They help Google to understand that the name is a name and no typing error.
 
 No one can promise a first-page position. What is already in place: a fast page, one clear title and description per page, structured data, a sitemap, clean links between pages, and a phone layout.
 

@@ -90,7 +90,7 @@ const eyes = () => { for (const e of $$('.vw')) { const n = opened[e.dataset.v];
 /** Counts this visit, once per article in half an hour, and fills in the numbers beside the eyes. Without views.php on the host the eyes stay hidden. */
 async function views(root) {
   const ids = [...new Set($$('.vw', root).map(e => e.dataset.v))]; if (PREVIEW || !VIEWS || !ids.length) return; if (D.hidden) await new Promise(r => D.addEventListener('visibilitychange', r, { once: true }));
-  const a = $('[data-open]', root)?.dataset.open, hits = Object.fromEntries(Object.entries(store.get('hits', {})).filter(([, t]) => Date.now() - t < 18e5)), hit = a && !hits[a] ? a : '';
+  const a = $('[data-open]', root)?.dataset.open, hits = Object.fromEntries(Object.entries(store.get('hits', {})).filter(([, t]) => Date.now() - t < 18e5)), hit = a && !hits[a] && !/Google-Inspection|GoogleOther|Mediapartners/.test(navigator.userAgent) ? a : ''; // Google's testers read too, but they are no readers
   try { const r = await fetch(VIEWS, { method: 'POST', body: new URLSearchParams({ hit, ids: ids.join() }) }); Object.assign(opened, (await r.json()).v); if (hit) store.set('hits', { ...hits, [a]: Date.now() }); eyes(); } catch { /* not installed, or offline */ }
 }
 

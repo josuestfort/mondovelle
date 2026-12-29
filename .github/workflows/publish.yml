@@ -62,6 +62,9 @@ jobs:
       - name: Tell the search engines about new pages
         continue-on-error: true
         run: node deploy/tell.mjs 2>&1 | tee -a build.log
+      - name: See whether search engines and AI assistants can open the site
+        continue-on-error: true
+        run: node deploy/robots.mjs 2>&1 | tee -a build.log
       - name: Keep the photos
         if: hashFiles('data/photos/index.json') != ''
         uses: actions/cache/save@v5

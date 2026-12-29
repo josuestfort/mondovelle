@@ -62,5 +62,5 @@ test('a full build from the samples', () => {
   for (const m of front.matchAll(/(?:src|href)="\/((?:assets|photos|js)\/[^"]+)"/g)) assert.ok(fs.existsSync(path.join(dir, m[1].split('?')[0])), m[1]); for (const j of ['data/ask.json', 'data/edition.json', 'manifest.webmanifest']) JSON.parse(f(j));
   // the web host accepts only names like these (see allowed() in deploy/update.php)
   for (const n of fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter(e => e.isFile()).map(e => path.relative(dir, path.join(e.parentPath, e.name)))) assert.match(n, /^[A-Za-z0-9_-][A-Za-z0-9._-]*(\/[A-Za-z0-9_-][A-Za-z0-9._-]*)*\.(html|css|js|json|webp|jpe?g|png|svg|woff2|txt|xml|webmanifest)$/);
-  assert.match(front, /data-at="\d+" data-update="\/update\.php"/); assert.match(f('robots.txt'), /Disallow: \/update\.php/); fs.rmSync(dir, { recursive: true });
+  assert.match(front, /data-at="\d+" data-update="\/update\.php"/); fs.rmSync(dir, { recursive: true });
 });
