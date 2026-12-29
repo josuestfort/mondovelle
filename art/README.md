@@ -15,5 +15,6 @@ You need Python 3 with `pip install bpy pillow numpy opencv-python fonttools pla
 | `suits.py` | The small suits on the cards, `src/play/suits.svg` |
 | `pack.py` | Packs everything into `src/play` and `src/3d` |
 | `share.py` | The pictures for Facebook and WhatsApp |
+| `cover.py` | The picture for sharing the front page, and cover and profile picture of the page on Facebook |
 
 Solitaire: `node decks.mjs 1 4097 > d.txt`, then `gcc -O3 -o solve solve.c && ./solve 60000 < d.txt > s.txt`, then `node check.mjs s.txt`. The last step plays every solution again with the rules of the site and writes the numbers of the deals to `ok.json`. In `src/js/m/solitaire.js` they are stored with one bit for each deal.
