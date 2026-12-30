@@ -2,10 +2,12 @@
 title: Northern Cyprus has a new government that wants to reunite the island
 desc: For the first time since 2019, the president and the government there both want a federation. How that differs from two states, and why there is still no date for formal talks.
 section: Politics
-photo: none
+photo: Cyprus - Nicosia airport plane.JPG
+caption: A Cyprus Airways jet left at the airport of Nicosia, which closed in 1974 and lies in the UN buffer zone
 hashtags: Cyprus, NorthernCyprus, Nicosia
 date: 2026-12-30 07:49
-approved: 2026-12-30 07:49
+updated: 2026-12-30 09:21
+approved: 2026-12-30 09:21
 ---
 Since Tuesday, December 29, the north of Cyprus has had a government that wants to reunite the island. Sıla Usar İncirli [became prime minister](https://turkishminute.com/2026/12/29/pro-reunification-government-assumes-power-in-northern-cyprus/) at a ceremony in Nicosia. She is a neurologist, has been a member of parliament and leads the center-left party CTP. In this month’s election the CTP narrowly missed a majority. It therefore governs with [the small party TDP and its three members](https://www.euronews.com/2026/12/26/pro-reunification-parties-agree-to-form-new-government-in-northern-cyprus).
 

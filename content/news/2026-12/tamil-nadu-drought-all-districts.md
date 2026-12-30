@@ -2,10 +2,12 @@
 title: Tamil Nadu declares a drought in all 38 districts after its rainy season falls short
 desc: The state in the south of India relies on rain that falls from October to December. This time 29 percent of it is missing, and in Chennai tap water comes only every other day.
 section: Environment
-photo: none
+photo: Mettur. Pannavadi Nandhi statue & Jalagandeswarar temple............ deep inside the Mettur dam(2).jpg
+caption: The bull Nandi and a temple tower in the Mettur reservoir, in an older photo. They stand under water and appear only when the level is low
 hashtags: India, TamilNadu, Drought, Chennai
 date: 2026-12-30 07:49
-approved: 2026-12-30 07:49
+updated: 2026-12-30 09:21
+approved: 2026-12-30 09:21
 ---
 The Indian state of Tamil Nadu has declared a drought in every one of its 38 districts. The government announced this on Tuesday, December 29, [Business Standard reports](https://www.business-standard.com/amp/india-news/all-38-tamil-nadu-districts-declared-drought-hit-what-s-behind-the-crisis-126123000188_1.html). Six days earlier, only 24 districts had been on the list. Since the start of the rainy season in October, about 310 millimeters have fallen. That is 29 percent less than normal, which would have been almost 440 millimeters.
 

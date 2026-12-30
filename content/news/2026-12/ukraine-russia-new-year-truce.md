@@ -2,10 +2,12 @@
 title: Russia and Ukraine are to pause the war for 48 hours over New Year
 desc: It is the second of three short truces over the holidays. When it begins in Kyiv and in New York, how the first one went, and what stands in the way of a longer one.
 section: World
-photo: none
+photo: Christmas tree in Kyiv, 2019.jpg
+caption: Crowds around the Christmas tree in Kyiv in 2019, seen from above, two years before the full-scale invasion
 hashtags: Ukraine, Russia, Ceasefire
 date: 2026-12-30 07:49
-approved: 2026-12-30 07:49
+updated: 2026-12-30 09:21
+approved: 2026-12-30 09:21
 ---
 In the war between Russia and Ukraine, the weapons are to rest for 48 hours over New Year. The truce is due to begin this Wednesday, December 30, [at 11:01 PM in Kyiv](https://www.kyivpost.com/post/94109). In New York it will then be 4:01 PM. The night before brought no calm. Russia attacked with ballistic missiles and drones, and the authorities in and around Kyiv [reported casualties and damaged buildings](https://www.rferl.org/a/russia-attacks-ukraine-ahead-of-ceasefire-and-pow-exchange/33930537.html).
 

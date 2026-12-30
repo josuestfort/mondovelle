@@ -2,10 +2,12 @@
 title: A boy of eleven becomes Mongolia’s highest Buddhist leader, to China’s displeasure
 desc: The office of the Bogd is almost 400 years old, and one of its holders once ruled the country. Why the ceremony in Ulaanbaatar concerns the Dalai Lama and Beijing.
 section: Culture
-photo: none
+photo: Zespół klasztoru Gandan (20).jpg
+caption: The golden statue in the Gandantegchinlen Monastery in Ulaanbaatar. It is 26.5 meters high
 hashtags: Mongolia, Buddhism, DalaiLama, Ulaanbaatar
 date: 2026-12-30 07:49
-approved: 2026-12-30 07:49
+updated: 2026-12-30 09:21
+approved: 2026-12-30 09:21
 ---
 Mongolia has a new spiritual leader, and he is eleven years old. In the capital, Ulaanbaatar, the boy took his seat [on the Lion Throne](https://www.yahoo.com/news/world/articles/mongolia-enthrones-boy-buddhist-leader-102532824.html) of the Gandantegchinlen Monastery on Tuesday, December 29. He is now the tenth Jebtsundamba Khutuktu, called the Bogd for short, and stands at the head of Tibetan Buddhism in Mongolia. The whole country could watch the ceremony live. [No member of the government came](https://www.pbs.org/newshour/world/mongolia-enthrones-an-11-year-old-boy-as-the-countrys-spiritual-leader-drawing-chinas-criticism).
 
