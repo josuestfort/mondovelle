@@ -10,6 +10,8 @@ The pieces are signed "Mondovelle". His own name stands above a piece only when 
 
 - One subject for each section, and it must be news: reported in the last 36 hours, or in the last seven days for science, the environment, health and culture.
 - Choose what readers in the United States, in Haiti and elsewhere will want to understand today. Large decisions, discoveries, prices, health, sport and culture serve them better than a list of accidents.
+- Josué's wish of December 30, 2026: "I want you to also follow news on Africa (AES), Hormuz, Russia and all the other continents". The AES is the Alliance of Sahel States: Mali, Burkina Faso and Niger. So every day look at what is new about the AES, the Strait of Hormuz and Russia, with a search of its own for each, before you choose the subjects. If one of them has something new and important, one of the seven pieces is about it.
+- No continent may be forgotten: Africa, Asia, Europe, North America, South America and Oceania. The brief shows when each of them last had a piece. The one that has waited longest comes first when two subjects are equally good, and none waits longer than a week.
 - Across the seven pieces, take different countries and different subjects. No more than two pieces a day about war or violence.
 - News from Haiti belongs to the other desk (`content/haiti`), which has its own post every day.
 - `node tools/news.mjs brief` shows what was written lately. Do not repeat a subject. When a story moves on, write only if there is something new, and link to the earlier piece (`/articles/its-name/`).

@@ -23,6 +23,7 @@ If you hesitate, it is not breaking news. Most hours have none, and many days ha
 ## 2. Read
 
 - A plain web search mostly brings old pages. Ask for a thorough, fresh search, name the day in the query, and look at the date and the time of every result.
+- Josué also wants to follow Africa, above all the AES (Mali, Burkina Faso and Niger), the Strait of Hormuz, Russia and all other continents (December 30, 2026). So the search for the world names them, such as: breaking news Thursday December 31 2026 latest world Sahel Hormuz Russia Asia Latin America.
 - Open both reports and note the time of each one. If a public body speaks (the survey that measures earthquakes, the health agency, the court, the government), open its page too.
 - Use only what both reports say, or what an authority says under its own name.
 - The number of dead and injured, only from an authority that is named, with the time, and with "at least" where the authority says so. If the figures differ, leave them out and write that they differ.
