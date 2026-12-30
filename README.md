@@ -135,7 +135,7 @@ The same line leads from `http://` to `https://`. The web host can do this too (
 
 The dates in `sitemap.xml` are true: `lib/dates.mjs` moves the date of a page only when its words or links change, and keeps its notes in `data/cache/dates.json`. `robots.txt` closes nothing. The few files that are no pages, such as `views.php`, tell search engines themselves not to list them.
 
-In Search Console, "Excluded by noindex" is right for stories of other publishers, short event notes, the photo credits, saved stories, and the newest month of a list, which only repeats `/haiti/` or `/news/`.
+In Search Console, "Excluded by noindex" is right for stories of other publishers, short event notes, the photo credits, saved stories, and the newest month of a list as long as it only repeats `/haiti/` or `/news/`. Every open page should have at least three other open pages that lead to it (a test checks this); Google finds and rates a page better when others lead to it.
 
 **Are they let in?** Once a day `deploy/robots.mjs` opens a few pages under the names of Google, Bing, ChatGPT, Perplexity and others, because web hosts sometimes turn such visitors away and tell nobody. The line "Robots:" in the report says how it went.
 

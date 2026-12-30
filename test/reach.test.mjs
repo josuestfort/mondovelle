@@ -3,6 +3,14 @@ import test, { after, before } from 'node:test'; import assert from 'node:assert
 import { ask } from '../src/js/lib/ask.js'; import { news } from '../deploy/tell.mjs';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'); let dir; const f = p => fs.readFileSync(path.join(dir, p), 'utf8');
 before(() => { dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mv-')); execFileSync('node', ['build.mjs', '--fixtures', '--now', '2026-12-22T15:00:00Z', '--out', dir], { cwd: root }); }); after(() => fs.rmSync(dir, { recursive: true }));
+test('every open page is reached from at least three others, also a piece of news that is a week old', () => {
+  const D = fs.mkdtempSync(path.join(os.tmpdir(), 'mv-')); try {
+    execFileSync('node', ['build.mjs', '--fixtures', '--now', '2026-12-30T15:30:00Z', '--out', D], { cwd: root }); const g = p => fs.readFileSync(path.join(D, p), 'utf8'), open = [...g('sitemap.xml').matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)].map(m => m[1]), from = Object.fromEntries(open.map(p => [p, new Set()]));
+    for (const p of open) for (const m of g(p.slice(1) + 'index.html').matchAll(/<a\b[^>]*?\bhref="(\/[^"#?]*)/g)) if (m[1] !== p) from[m[1]]?.add(p);
+    assert.ok(open.length > 150); assert.deepEqual(open.filter(p => from[p].size < 3 && !/^\/(news|haiti)\/\d{4}-\d\d\/$/.test(p)).map(p => `${p} ${from[p].size}`), []);
+    assert.ok(open.includes('/news/2026-12/'), 'the month has more pieces than /news/ shows, so its list is open'); assert.ok(!open.includes('/haiti/2026-12/'), 'this list only repeats /haiti/');
+  } finally { fs.rmSync(D, { recursive: true }); }
+});
 test('dollars, gourdes and Haitian dollars', () => {
   const p = f('currency/usd-to-htg/index.html'); assert.match(p, /<title>US dollar to Haitian gourde today: 1 USD = 130\.92 HTG/); assert.match(p, /<td>\$100<\/td><td>13,092 HTG<\/td>/); assert.match(p, /<td>1,000 HTG<\/td><td>\$7\.64<\/td>/); assert.match(p, /500 gourdes, or about \$3\.82 today/); assert.match(p, /Le 22 décembre 2026, 1 dollar américain vaut 130,92 gourdes/); assert.match(p, /<path d="M56\.0 [\d. L]+" class="ln"/); assert.ok(!/noindex|NaN|undefined/.test(p));
   assert.equal(JSON.parse(f('data/ask.json')).rates.rates.HTG, 130.92); assert.match(f('index.html'), /130\.92 gourdes/); assert.ok(f('sitemap.xml').includes('/currency/usd-to-htg/')); assert.match(f('currency/index.html'), /href="[^"]*\/currency\/usd-to-htg\/"/);
