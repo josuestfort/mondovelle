@@ -12,9 +12,12 @@ On December 29, 2026 Josué asked that every new piece of Mondovelle appears on 
 "Use a photo as illustration separated from the article and then put the link to the full story at the end" (Josué, December 29, 2026). So a post is a photo, not the card of a link, and below it stand, in this order:
 
 1. The title and the description of the piece, exactly as he approved them.
-2. What the photo shows and who took it, with its license. The photos are free to use because the photographer is named, so this line is never left out.
-3. Two to four hashtags.
-4. The link to the full story.
+2. The first part of the piece itself: the opening and the first section, with its heading.
+3. What the photo shows and who took it, with its license. The photos are free to use because the photographer is named, so this line is never left out.
+4. Two to four hashtags.
+5. The link to the full story.
+
+The second point is Josué's wish of December 30, 2026: "When posting on Facebook add more text in the post to help people understand more". The program takes whole paragraphs from the top of the piece, up to 1,500 characters, about 250 words. If the opening and the first section are shorter than 600 characters, it goes on with the next one. Breaking news is short and stands there completely, with what nobody knows yet. The rest of the piece stays on the site. The numbers are in `PART` in `lib/facebook.mjs`.
 
 Not one other word is added or changed. A piece without a photo gets the card of its link instead, so every piece should have one (part 5 of the rules in `content/news` and `content/haiti`).
 
