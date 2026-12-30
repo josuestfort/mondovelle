@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// For whoever writes the news of the day, one piece for every section (content/news/RULES.md).
-//   node tools/news.mjs brief             the time, the sections that have no piece yet, what was written lately, free photos,
+// For whoever writes the news of the day, one piece for every section and five more from around the world (content/news/RULES.md).
+//   node tools/news.mjs brief             the time, the sections that have no piece yet, the regions that have waited longest, what was written lately, free photos,
 //                                         and the events and headlines of the latest edition as a start
 //   node tools/news.mjs check FILE...     everything that is wrong with the pieces
 //   node tools/news.mjs publish FILE... --approved

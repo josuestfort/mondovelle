@@ -39,6 +39,12 @@ test('nothing at night, nothing on top of another post, never more than Buffer k
   const b = at('2026-12-30 09:00'), x = go([piece('a', '2026-12-30 07:00'), piece('b', '2026-12-30 07:00')], '2026-12-30 08:42', { posts: [post('scheduled', '2026-12-30 09:00')] }).map(p => Date.parse(p.dueAt)); assert.ok(x.every(t => Math.abs(t - b) >= RULES.near * min));
   const many = Array.from({ length: 14 }, (_, i) => piece('m' + i, '2026-12-30 07:00')), wait = k => ({ posts: Array.from({ length: k }, () => post('scheduled', '2027-01-05 12:00')) }); assert.equal(go(many, '2026-12-30 08:42').length, 10); assert.equal(go(many, '2026-12-30 08:42', wait(8)).length, 2); assert.equal(go(many, '2026-12-30 08:42', wait(10)).length, 0);
 });
+test('twelve pieces a day and the post about Haiti all find a place, also after a day with eight more', () => {
+  const two = n => String(n).padStart(2, '0'), all = Array.from({ length: 8 }, (_, i) => piece('extra' + i, '2026-12-31 15:00')), posts = [], runs = []; for (let d = 1; d <= 6; d++) { for (let i = 0; i < 12; i++) all.push(piece(`p${d}x${i}`, `2027-01-${two(d)} 07:50`)); all.push(piece('haiti' + d, `2027-01-${two(d)} 17:45`, { topic: 'haiti' })); }
+  for (let d = 0; d <= 7; d++) for (const h of ['08:42', '20:42']) runs.push(`${d ? '2027-01-' + two(d) : '2026-12-31'} ${h}`);
+  for (const now of runs) { for (const p of posts) if (p.t <= at(now)) p.status = 'sent'; for (const x of go(fresh(all.filter(p => p.t <= at(now)), posts, at(now), tz), now, { posts })) posts.push({ ...post('scheduled', '2027-01-01 08:00'), text: x.text, t: Date.parse(x.dueAt) }); }
+  assert.deepEqual(all.filter(p => !posts.some(x => x.text.includes(p.title))).map(p => p.title), [], 'none grows too old in the queue'); const t = posts.map(p => p.t).sort((a, b) => a - b); for (let i = 1; i < t.length; i++) assert.ok(t[i] - t[i - 1] >= RULES.near * min, 'and none stands on top of another');
+});
 test('breaking news goes at once, also at night, and summer time counts', () => {
   const l = go([piece('flash', '2026-12-30 22:20', { breaking: true }), piece('calm', '2026-12-30 22:20')], '2026-12-30 22:34'); assert.deepEqual(names(l), ['flash', 'calm']); assert.equal(l[0].dueAt, '2026-12-30T22:40:00-05:00'); assert.equal(l[1].dueAt, '2026-12-31T07:30:00-05:00'); assert.equal(go([piece('july', '2027-07-01 07:00')], '2027-07-01 08:42')[0].dueAt, '2027-07-01T08:48:00-04:00');
 });
