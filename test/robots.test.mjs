@@ -16,8 +16,8 @@ test('robots.txt closes nothing, and the files that are no pages say so themselv
 test('the check: who is turned away, and what is said about it', async () => {
   let no = () => false, txt = 'User-agent: *\nAllow: /\n'; const seen = new Set(), h = http.createServer((q, a) => { const who = q.headers['user-agent']; seen.add(who); if (no(who)) { a.writeHead(403).end('Forbidden'); return; } a.writeHead(200, { 'content-type': 'text/html' }).end(q.url === '/robots.txt' ? txt : '<title>A page | Mondovelle</title>'); });
   await new Promise(r => h.listen(0, '127.0.0.1', r)); const at = `http://127.0.0.1:${h.address().port}`, go = () => check(at, ['/', '/about/'], 'Mondovelle', { wait: 0 }); try {
-    let r = await go(); assert.equal(r.trouble, false); assert.match(r.say, /^Robots: all 14 can open the site: Google, Google AdSense, Bing, /); for (const ua of Object.values(ROBOTS)) assert.ok(seen.has(ua));
-    no = who => /PerplexityBot|GPTBot/.test(who); r = await go(); assert.ok(r.trouble); assert.equal(r.say, 'Robots: 2 of 14 cannot open the site: OpenAI (answer 403 at /robots.txt), Perplexity (answer 403 at /robots.txt).');
+    let r = await go(); assert.equal(r.trouble, false); assert.match(r.say, /^Robots: all 17 can open the site: Google, Google AdSense, AdSense display bot, /); for (const ua of Object.values(ROBOTS)) assert.ok(seen.has(ua));
+    no = who => /PerplexityBot|GPTBot/.test(who); r = await go(); assert.ok(r.trouble); assert.equal(r.say, 'Robots: 2 of 17 cannot open the site: OpenAI (answer 403 at /robots.txt), Perplexity (answer 403 at /robots.txt).');
     no = () => true; r = await go(); assert.ok(r.trouble); assert.match(r.say, /ordinary readers do not get \/robots\.txt either \(answer 403\)/);
     no = () => false; txt = 'User-agent: *\nDisallow: /\n'; r = await go(); assert.ok(r.trouble); assert.match(r.say, /robots\.txt closes everything/);
   } finally { h.close(); }

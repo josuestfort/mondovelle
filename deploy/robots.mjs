@@ -5,7 +5,7 @@ const like = s => `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible
 /** The names under which they come, as their makers publish them. */
 export const ROBOTS = {
   Google: 'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
-  'Google AdSense': 'Mediapartners-Google', Bing: like('bingbot/2.0; +http://www.bing.com/bingbot.htm'), DuckDuckGo: 'DuckDuckBot/1.1; (+http://duckduckgo.com/duckduckbot.html)',
+  'Google AdSense': 'Mediapartners-Google', 'AdSense display bot': like('Google-Display-Ads-Bot'), 'Google Search Console': like('Google-InspectionTool/1.0;'), 'other Google products': like('GoogleOther'), Bing: like('bingbot/2.0; +http://www.bing.com/bingbot.htm'), DuckDuckGo: 'DuckDuckBot/1.1; (+http://duckduckgo.com/duckduckbot.html)',
   Apple: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.1.1 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)',
   'ChatGPT search': like('OAI-SearchBot/1.0; +https://openai.com/searchbot'), ChatGPT: like('ChatGPT-User/1.0; +https://openai.com/bot'), OpenAI: like('GPTBot/1.2; +https://openai.com/gptbot'),
   Perplexity: like('PerplexityBot/1.0; +https://perplexity.ai/perplexitybot'), 'Claude search': like('Claude-SearchBot/1.0; +Claude-SearchBot@anthropic.com'), Claude: like('ClaudeBot/1.0; +claudebot@anthropic.com'),
@@ -30,7 +30,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     const cfg = JSON.parse(read('site.config.json')), domain = cfg.domain.replace(/\/$/, ''), last = fs.existsSync(memo) ? JSON.parse(fs.readFileSync(memo, 'utf8')) : { at: 0 }, tell = (r, at) => console.log(`${r.trouble ? '::warning::' : ''}${r.say} Checked ${new Date(at).toISOString().slice(0, 16).replace('T', ' ')} UTC.`);
     if (Date.now() - last.at < (last.trouble ? 6 : 24) * 36e5) { tell(last, last.at); process.exit(0); }
-    const mine = [...read('dist/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].slice(domain.length)), pages = ['/', '/about/', mine.find(p => /^\/articles\/[^/]+\/$/.test(p)), mine.find(p => /^\/explainers\/[^/]+\/$/.test(p))].filter(Boolean);
+    const mine = [...read('dist/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].slice(domain.length)), pages = ['/', '/about/', '/privacy/', mine.find(p => /^\/articles\/[^/]+\/$/.test(p)), mine.find(p => /^\/explainers\/[^/]+\/$/.test(p))].filter(Boolean);
     const r = { ...await check(domain, pages, cfg.name), at: Date.now() }; fs.mkdirSync(path.dirname(memo), { recursive: true }); fs.writeFileSync(memo, JSON.stringify(r)); tell(r, r.at);
   } catch (e) { console.log(`::warning::Robots: not checked: ${e.message}`); }
 }
