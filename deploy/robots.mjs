@@ -29,8 +29,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const root = path.resolve(path.dirname(process.argv[1]), '..'), read = f => fs.readFileSync(path.join(root, f), 'utf8'), memo = path.join(root, 'data/cache/robots.json');
   try {
     const cfg = JSON.parse(read('site.config.json')), domain = cfg.domain.replace(/\/$/, ''), last = fs.existsSync(memo) ? JSON.parse(fs.readFileSync(memo, 'utf8')) : { at: 0 }, tell = (r, at) => console.log(`${r.trouble ? '::warning::' : ''}${r.say} Checked ${new Date(at).toISOString().slice(0, 16).replace('T', ' ')} UTC.`);
-    if (Date.now() - last.at < (last.trouble ? 6 : 24) * 36e5) { tell(last, last.at); process.exit(0); }
+    const many = Object.keys(ROBOTS).length; if (last.many === many && Date.now() - last.at < (last.trouble ? 6 : 24) * 36e5) { tell(last, last.at); process.exit(0); }
     const mine = [...read('dist/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].slice(domain.length)), pages = ['/', '/about/', '/privacy/', mine.find(p => /^\/articles\/[^/]+\/$/.test(p)), mine.find(p => /^\/explainers\/[^/]+\/$/.test(p))].filter(Boolean);
-    const r = { ...await check(domain, pages, cfg.name), at: Date.now() }; fs.mkdirSync(path.dirname(memo), { recursive: true }); fs.writeFileSync(memo, JSON.stringify(r)); tell(r, r.at);
+    const r = { ...await check(domain, pages, cfg.name), at: Date.now(), many }; fs.mkdirSync(path.dirname(memo), { recursive: true }); fs.writeFileSync(memo, JSON.stringify(r)); tell(r, r.at);
   } catch (e) { console.log(`::warning::Robots: not checked: ${e.message}`); }
 }

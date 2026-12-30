@@ -36,7 +36,7 @@ What `push.php` does: it sends a notification to the readers who asked for one w
 | `publisher` | Your name, email and country, for the About, Contact and Privacy pages, and for the hidden facts that Google reads. This puts your name on no article: an article carries it only with its own line `author`. |
 | `city`, `timezone` | The default city, and when midnight falls for the daily puzzles |
 | `adsense` | See below |
-| `others` | From the day in `from` on, your own work fills the site: the front page shows it first, and at most `max` stories of other publishers stay, in one short list and in their sections. `description` is the text that Google then shows. Remove the line to go back to the full news. |
+| `others` | From the day in `from` on, your own work fills the site: the front page shows it first, and at most `max` stories of other publishers stay, in one short list and in their sections. Since December 30, 2026 `max` is 0 and `events` is `false`: no copied stories and no summaries by Wikipedia, because Google AdSense wants pages that are not copied from other sites. The program still reads those sources, but only to give the news desk its leads. `description` is the text that Google then shows. Remove the line to go back to the full news. |
 | `googleSiteVerification` | The code from Google Search Console, if you verify by HTML tag |
 | `analyticsId` | Your Google tag: `GTM-XXXX` (Tag Manager, with Google Analytics inside it) or `G-XXXX` (Google Analytics alone). Optional. |
 | `domain` | The site's address. Everything Google sees is built from it. |
