@@ -47,10 +47,14 @@ The pieces are signed "Mondovelle". His own name stands above a piece only when 
 
 ## 5. Photo
 
-- Every piece needs a photo, on the site and on Facebook, where a post is a photo with the words below it (Josué's wish of December 29, 2026). Take an id from the library list in the brief if the picture fits, or a photo from Wikimedia Commons: open its page, check that the license is free, copy the exact file name, and write a caption that says what it shows, with the place and the year.
-- Look for what the piece is about, not for the event itself: the building of the parliament or the court, the town, the coast, the animal, the machine, the plant. A broad picture of at least 1,200 pixels works best.
+- Every piece needs a photo, on the site and on Facebook, where a post is a photo with the words below it. It must belong to the subject and make people curious. Josué's wish of December 30, 2026: "Always post news with a related photo that pokes people curiosity". The check no longer lets `photo: none` pass, and news without a photo does not go to Facebook.
+- Look for the side of the subject that few people have seen, and let the caption answer the question that the picture raises. Three examples of that day: for the division of Cyprus, the airliner that was left at Nicosia's airport when it closed in 1974; for a drought in India, the statue that rises from a reservoir when the water is low; for an enthronement in Mongolia, the golden statue in the monastery. A vial or a row of servers is the last choice.
+- No shocking picture, none that promises something that the text does not hold, and none that a reader could take for the event itself.
+- Take an id from the library list in the brief if the picture fits well, or a photo from Wikimedia Commons: open its page, check that the license is free, copy the exact file name, and write a caption that says what it shows, with the place and the year. A broad picture of at least 1,200 pixels works best.
+- If the pages of Wikimedia Commons do not open: a web search in the extended mode with allowed_domains commons.wikimedia.org still shows the exact names of the files. Take a name that says clearly what the photo shows. Check the facts of the caption in another source, and leave the year out if nobody gives it. The site checks the license itself and shows only free photos, and `publish` says if a photo is missing.
+- Look at every photo that you could not see before, right after publishing: it is in the newest file `photos-DATE-….zip` of the release `live` on GitHub. If it does not fit, take another one and tell Josué which.
 - Never a photo from a newsroom, an agency, Google Images or a social network.
-- Never put a photo of a place or a group beside an accusation that has nothing to do with it. Only if nothing fits, write `photo: none`.
+- Never put a photo of a place or a group beside an accusation that has nothing to do with it.
 
 ## 6. Check, show, wait, publish
 

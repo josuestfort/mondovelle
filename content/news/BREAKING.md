@@ -37,7 +37,7 @@ If you hesitate, it is not breaking news. Most hours have none, and many days ha
 - Then the heading `## What is not known yet` and one to three sentences.
 - The line `hashtags` at the top, for the Facebook page: two to four, after part 3 of `RULES.md`, such as `hashtags: Japan, Earthquake`. Never one that names a culprit or takes a side.
 - The line `breaking: yes` at the top. No word "breaking" in the title: the site adds the red label itself.
-- A photo only if the library has one of the place or the institution. Never one that a reader could take for the event itself. Without a photo the piece stands just as well.
+- A photo of the place or the institution, from the library or from Wikimedia Commons (part 5 of `RULES.md`). Never one that a reader could take for the event itself. If none can be found quickly, the piece goes online without one, but not to Facebook (Josué's wish of December 30, 2026).
 
 `node tools/news.mjs pulse` shows the time, what stands on the site and how such a piece looks.
 

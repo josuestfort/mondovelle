@@ -19,7 +19,9 @@ On December 29, 2026 Josué asked that every new piece of Mondovelle appears on 
 
 The second point is Josué's wish of December 30, 2026: "When posting on Facebook add more text in the post to help people understand more". The program takes whole paragraphs from the top of the piece, up to 1,500 characters, about 250 words. If the opening and the first section are shorter than 600 characters, it goes on with the next one. Breaking news is short and stands there completely, with what nobody knows yet. The rest of the piece stays on the site. The numbers are in `PART` in `lib/facebook.mjs`.
 
-Not one other word is added or changed. A piece without a photo gets the card of its link instead, so every piece should have one (part 5 of the rules in `content/news` and `content/haiti`).
+Not one other word is added or changed.
+
+News without a photo does not go there. Josué's wish of December 30, 2026: "Always post news with a related photo that pokes people curiosity". The program names such a piece, and it is planned as soon as it has a photo (part 5 of the rules in `content/news` and `content/haiti`), as long as it is not older than 36 hours. Only explainers, which have no photo, show the card of their link.
 
 ## Links
 
