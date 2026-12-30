@@ -40,7 +40,7 @@ Never more than four, and only words that fit the piece. Facebook itself [advise
 `node tools/facebook.mjs FILE` decides it. FILE is Buffer's list of the posts on the page, saved to a file. The program takes our pieces and their photos from the report of the latest edition on GitHub. It
 
 - leaves out what is on the page or waiting in Buffer already, and what is older than 36 hours,
-- puts breaking news first, then Haiti, then articles, then the news of the day,
+- puts breaking news first, then Haiti, then articles, then the news of the day. If one piece cannot wait, `facebook.first` in `site.config.json` names it by its address, such as `/articles/its-name/`, and it goes before all others,
 - leaves 60 to 110 minutes between two posts, between 7:30 AM and 8 PM. The hours after that belong to the post about Haiti, which is usually approved in the evening,
 - plans no more than the ten posts that a free Buffer account keeps waiting.
 

@@ -6,7 +6,7 @@
   "otherAddresses": ["mondovelle.online"],
   "profiles": ["https://www.facebook.com/profile.php?id=61598193782222"],
   "favorites": false,
-  "facebook": { "links": 0 },
+  "facebook": { "links": 0, "first": "/articles/ukraine-russia-new-year-truce/" },
   "founded": "2026-12-22",
   "updater": "/update.php",
   "views": "/views.php",
