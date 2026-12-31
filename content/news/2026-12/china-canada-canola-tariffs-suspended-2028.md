@@ -3,10 +3,11 @@ title: China keeps its market open to Canadian canola meal, peas and lobster unt
 desc: Beijing leaves duties of up to 100 percent suspended for two more years. What canola is, what Canada gives in return, and how uneven the trade between the two countries is.
 section: Business
 photo: Prairie Rainbow Canola Flax.jpg
-caption: A rainbow over the prairie with fields of canola, which blooms yellow, and flax, which blooms blue
+caption: On the prairie: canola blooms yellow at the horizon and flax blooms blue in front. A pickup truck drives between the fields
 hashtags: Canada, China, Canola, Tariffs
 date: 2026-12-31 05:40
-approved: 2026-12-31 05:40
+updated: 2026-12-31 05:50
+approved: 2026-12-31 05:50
 ---
 China leaves its extra duties on certain farm and seafood products from Canada suspended for two more years. The finance ministry in Beijing [announced this on Thursday](https://finance.yahoo.com/economy/policy/articles/china-extends-tariff-suspensions-canadian-032214149.html), December 31. The decision applies from January 1, 2027, to December 31, 2028. For canola meal and peas, the suspended duties are 100 percent. They would double the price at the border.
 
