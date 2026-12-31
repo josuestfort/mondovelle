@@ -2,11 +2,12 @@
 title: The way around Hormuz is in danger too: the Houthis warn ships off Saudi Red Sea ports
 desc: Seven ports are named, among them Yanbu, where Saudi oil can leave without passing the Strait of Hormuz. What is claimed, what is confirmed, and why it matters.
 section: World
-photo: Fm nasa yanbu saudi arabia - rotated.jpg
-caption: Yanbu on the Red Sea coast of Saudi Arabia, seen from above in a NASA photo. Oil that leaves from here does not have to pass Hormuz
+photo: 2002 Jeddah Islamic Port KSA.jpg
+caption: The port of Jeddah on the Red Sea in 2002. It is one of the seven ports that the Houthis have named
 hashtags: RedSea, SaudiArabia, Houthis, Hormuz
 date: 2026-12-31 05:40
-approved: 2026-12-31 05:40
+updated: 2026-12-31 05:53
+approved: 2026-12-31 05:53
 ---
 Yemen’s Houthis have told ships to stay away from Saudi Arabia’s ports on the Red Sea. Late on Tuesday, December 29, they demanded that [seven ports be evacuated](https://www.yahoo.com/news/world/articles/yemens-houthis-attacked-energy-facilities-233925557.html), among them Jeddah, Yanbu and Jazan. Ships that do not comply could become targets. The same evening they claimed to have struck [energy sites in the kingdom](https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports).
 
