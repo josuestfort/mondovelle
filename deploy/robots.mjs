@@ -25,11 +25,15 @@ export async function check(domain, pages, name, { robots = ROBOTS, wait = 120 }
   for (const [who, ua] of Object.entries(robots)) for (const p of all) { await pause(wait); const no = await look(domain + p, ua, mark(p)); if (no) { out.push(`${who} (${no} at ${p})`); break; } }
   const n = Object.keys(robots).length; return out.length ? { trouble: true, say: `Robots: ${out.length} of ${n} cannot open the site: ${out.join(', ')}.` } : { trouble: false, say: `Robots: all ${n} can open the site: ${Object.keys(robots).join(', ')}.` };
 }
+/** Does the web host itself send the old address with http to https? The line in the pages does it only in browsers; a search engine may keep the http address. */
+export async function plain(domain, page = '/haiti/') {
+  const to = domain + page; try { const r = await fetch(to.replace(/^https:/, 'http:'), { redirect: 'manual', headers: { 'user-agent': ROBOTS.Google }, signal: AbortSignal.timeout(20e3) }), at = r.headers.get('location') || ''; return r.status === 301 && at === to ? 'http: leads to https.' : `http: does NOT lead to https (answer ${r.status}${at ? `, to ${at}` : ''}).`; } catch { return 'http: no answer.'; }
+}
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const root = path.resolve(path.dirname(process.argv[1]), '..'), read = f => fs.readFileSync(path.join(root, f), 'utf8'), memo = path.join(root, 'data/cache/robots.json');
   try {
     const cfg = JSON.parse(read('site.config.json')), domain = cfg.domain.replace(/\/$/, ''), last = fs.existsSync(memo) ? JSON.parse(fs.readFileSync(memo, 'utf8')) : { at: 0 }, tell = (r, at) => console.log(`${r.trouble ? '::warning::' : ''}${r.say} Checked ${new Date(at).toISOString().slice(0, 16).replace('T', ' ')} UTC.`);
-    const many = Object.keys(ROBOTS).length; if (last.many === many && Date.now() - last.at < (last.trouble ? 6 : 24) * 36e5) { tell(last, last.at); process.exit(0); }
+    console.log(await plain(domain)); const many = Object.keys(ROBOTS).length; if (last.many === many && Date.now() - last.at < (last.trouble ? 6 : 24) * 36e5) { tell(last, last.at); process.exit(0); }
     const mine = [...read('dist/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].slice(domain.length)), pages = ['/', '/about/', '/privacy/', mine.find(p => /^\/articles\/[^/]+\/$/.test(p)), mine.find(p => /^\/explainers\/[^/]+\/$/.test(p))].filter(Boolean);
     const r = { ...await check(domain, pages, cfg.name), at: Date.now(), many }; fs.mkdirSync(path.dirname(memo), { recursive: true }); fs.writeFileSync(memo, JSON.stringify(r)); tell(r, r.at);
   } catch (e) { console.log(`::warning::Robots: not checked: ${e.message}`); }
