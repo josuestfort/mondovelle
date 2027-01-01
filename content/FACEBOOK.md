@@ -43,7 +43,7 @@ Never more than four, and only words that fit the piece. Facebook itself [advise
 
 - leaves out what is on the page or waiting in Buffer already, and what is older than 36 hours,
 - puts breaking news first, then Haiti, then articles, then the news of the day. If one piece cannot wait, `facebook.first` in `site.config.json` names it by its address, such as `/articles/its-name/`, and it goes before all others,
-- leaves 60 to 110 minutes between two posts, between 7:30 AM and 8 PM. The hours after that belong to the post about Haiti, which is usually approved in the evening. What does not fit into a day goes out the next morning from 7:30 AM on, one hour apart. In this way four pieces of news, one post about Haiti and two riddles fit into each day, with room to spare,
+- leaves 60 to 110 minutes between two posts, between 7:30 AM and 8 PM. The hours after that belong to the post about Haiti, which is usually approved in the evening. What does not fit into a day goes out the next morning from 7:30 AM on, one hour apart. In this way seven pieces of news, one post about Haiti and two riddles fit into each day,
 - plans no more than the ten posts that a free Buffer account keeps waiting.
 
 If it says `NOTHING TO POST`, there is nothing to do. Without Buffer's list, or with an empty one, nothing is planned, because then nobody knows what is on the page already.
