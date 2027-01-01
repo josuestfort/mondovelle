@@ -2,11 +2,12 @@
 title: Bangladesh closes a bank for the first time, after 89 percent of its loans went unpaid
 desc: Small savers are to get their money back in January. Larger sums, among them those of a climate fund and two ports, have to wait. How the end of a bank works.
 section: Business
-photo: Shapla Chattar night view with The Bangladesh Bank.jpg
-caption: A sculpture of the water lily, the national flower of Bangladesh, near the central bank in Dhaka at night
+photo: Shapla Chottor (17013833678).jpg
+caption: A sculpture of the water lily, the national flower of Bangladesh, near the central bank in Dhaka
 hashtags: Bangladesh, PadmaBank, Banking
 date: 2027-01-01 07:15
-approved: 2027-01-01 07:15
+updated: 2027-01-01 16:44
+approved: 2027-01-01 16:44
 ---
 For the first time in its history, Bangladesh is closing a bank. The central bank decided on Thursday, December 31, [to liquidate Padma Bank](https://www.thedailystar.net/news/bangladesh/news/padma-bank-be-liquidated-first-bangladesh-4374951), The Daily Star reports. The governor announced the step without naming the bank. By the middle of 2026, it had lent 55.4 billion taka, and 49.3 billion of that was in default. This is 89 percent, or about 393 million dollars at [the present exchange rate](https://www.thedailystar.net/business/economy/news/taka-loses-26-against-dollar-2026-4373941). For September, another newspaper, The Financial Express, gives about 91 percent.
 
