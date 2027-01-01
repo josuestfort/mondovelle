@@ -1,19 +1,19 @@
 # News of the day: the rules for every piece
 
-Every day twelve short pieces are prepared: one for each section of the site (World, Politics, Business, Science, Environment, Health and Culture), and five more from the regions of the world that have waited longest. The pieces go online only after Josué St Fort has read them and said yes, and he answers for them. That is why these rules are strict. When a rule and speed are in conflict, the rule wins. A day with fewer pieces is better than a wrong or an empty one.
+Every day four pieces are prepared, the best ones that the day offers, each for another section of the site (World, Politics, Business, Science, Environment, Health and Culture). With the post of the Haiti desk that makes five a day. The pieces go online only after Josué St Fort has read them and said yes, and he answers for them. That is why these rules are strict. When a rule and speed are in conflict, the rule wins. A day with fewer pieces is better than a wrong or an empty one.
 
-Josué decided this on December 23, 2026: one news piece in every category each day, online only after his approval. On December 30, 2026 he asked for more: "You keep the other scheduled pieces as usual. I just need you to post more and cover more regions". So the seven pieces stay as they are, and five more come on top. This also holds for a run whose instructions still speak of seven pieces. For twelve pieces, 85 web searches and page visits are enough, and 100 are the limit.
+Josué decided on December 31, 2026 to lower the number to five a day. It was seven from December 23 and twelve from December 30. On December 29 Google had all but stopped showing the site, and it marks down sites with many pages that add little. So quality comes before number: each piece explains something that the reports do not. This holds for every run, also for one whose instructions still speak of seven or twelve pieces. Breaking news has its own rules and comes on top. For four pieces, 40 web searches and page visits are enough.
 
 The pieces are signed "Mondovelle". His own name stands above a piece only when he asks for it, for that piece (his decision of December 23, 2026, at 9:57 AM: "I will tell you when to put my name and when not to"). This also holds for a run whose instructions still speak of his name.
 
 ## 1. Choose the subjects
 
-- One subject for each section, and five more for the regions. Each must be news: reported in the last 36 hours, or in the last seven days for science, the environment, health and culture.
+- Four subjects, each for another section. A section that had no piece for some days goes first if it has a good story. Each must be news: reported in the last 36 hours, or in the last seven days for science, the environment, health and culture.
 - Choose what readers in the United States, in Haiti and elsewhere will want to understand today. Large decisions, discoveries, prices, health, sport and culture serve them better than a list of accidents.
-- Josué's wish of December 30, 2026: "I want you to also follow news on Africa (AES), Hormuz, Russia and all the other continents". The AES is the Alliance of Sahel States: Mali, Burkina Faso and Niger. So every day look at what is new about the AES, the Strait of Hormuz and Russia, with a search of its own for each, before you choose the subjects. If one of them has something new and important, one of the twelve pieces is about it.
-- The five further pieces: the brief lists twenty regions of the world, the ones that have waited longest first. Take each of the five from another region near the top of that list, and give it the section where it fits best. No region waits longer than a week. If a region has no good story today, take the next one. An accident is not a story only because a place is still free.
-- Together the twelve pieces touch every continent: Africa, Asia, Europe, North America, South America and Oceania.
-- Take different countries and different subjects, and no more than three pieces a day for one section. No more than three pieces a day about war or violence.
+- Josué's wish of December 30, 2026: "I want you to also follow news on Africa (AES), Hormuz, Russia and all the other continents". The AES is the Alliance of Sahel States: Mali, Burkina Faso and Niger. So every day look at what is new about the AES, the Strait of Hormuz and Russia, with a search of its own for each, before you choose the subjects. If one of them has something new and important, one of the four pieces is about it.
+- The brief lists twenty regions of the world, the ones that have waited longest first. Between two equally good subjects, take the one from the region higher up. An accident is not a story only because a place is still free.
+- Within a week the pieces touch every continent: Africa, Asia, Europe, North America, South America and Oceania.
+- Take different countries and different subjects, and no more than one piece a day for one section. No more than one piece a day about war or violence.
 - Choose the side of a story that few people know and that explains something: why islands in the ocean run out of water, or how a shark came into the lake of the Panama Canal. A subject that also concerns Haiti or Haitians abroad is worth a paragraph that says so, if a source supports it.
 - News from Haiti belongs to the other desk (`content/haiti`), which has its own post every day.
 - `node tools/news.mjs brief` shows what was written lately. Do not repeat a subject. When a story moves on, write only if there is something new, and link to the earlier piece (`/articles/its-name/`).
@@ -33,7 +33,7 @@ The pieces are signed "Mondovelle". His own name stands above a piece only when 
 
 ## 3. Write
 
-- English, plain and formal. Short sentences. 220 to 400 words, with two or three headings (`## `).
+- English, plain and formal. Short sentences. 350 to 600 words, with two or three headings (`## `).
 - Start with what happened, where, when, and who says so. Then give what the reports do not give on their own: explain a term or an institution, put a figure in proportion, compare, show how the thing works, say what comes next and when. A piece that only repeats the reports is not good enough.
 - Use your own words and your own order. No sentence may follow a sentence of a source clause by clause. At most one short quotation from each source, under 15 words, with the name of the speaker.
 - Put links on the words that they support, at least two in all.

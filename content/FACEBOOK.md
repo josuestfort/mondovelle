@@ -4,7 +4,7 @@ On December 29, 2026 Josué asked that every new piece of Mondovelle appears on 
 
 ## What goes there
 
-- Only pieces that are online on mondovelle.com: news, articles and explainers. Josué has read and approved each of them before. Nothing else, no text of its own, no comment, no answer to a comment.
+- Only pieces that are online on mondovelle.com: news, articles and explainers. Josué has read and approved each of them before. Besides these, two riddles a day with a picture (Josué's wish of December 31, 2026; how they are made stands in the scheduled task). Nothing else, no text of its own, no comment, no answer to a comment.
 - Only the page **Mondovelle**. Buffer also knows other pages of Josué. They have nothing to do with this and are never touched.
 
 ## What a post looks like
@@ -43,7 +43,7 @@ Never more than four, and only words that fit the piece. Facebook itself [advise
 
 - leaves out what is on the page or waiting in Buffer already, and what is older than 36 hours,
 - puts breaking news first, then Haiti, then articles, then the news of the day. If one piece cannot wait, `facebook.first` in `site.config.json` names it by its address, such as `/articles/its-name/`, and it goes before all others,
-- leaves 60 to 110 minutes between two posts, between 7:30 AM and 8 PM. The hours after that belong to the post about Haiti, which is usually approved in the evening. What does not fit into a day goes out the next morning from 7:30 AM on, one hour apart. In this way twelve pieces of news and one post about Haiti fit into each day,
+- leaves 60 to 110 minutes between two posts, between 7:30 AM and 8 PM. The hours after that belong to the post about Haiti, which is usually approved in the evening. What does not fit into a day goes out the next morning from 7:30 AM on, one hour apart. In this way four pieces of news, one post about Haiti and two riddles fit into each day, with room to spare,
 - plans no more than the ten posts that a free Buffer account keeps waiting.
 
 If it says `NOTHING TO POST`, there is nothing to do. Without Buffer's list, or with an empty one, nothing is planned, because then nobody knows what is on the page already.

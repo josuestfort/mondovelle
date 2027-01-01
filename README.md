@@ -79,7 +79,7 @@ Under **Haiti**, a scheduled task prepares a new post once a day: it looks for n
 
 ## News of the day
 
-A second scheduled task prepares twelve short pieces a day: one for every section (World, Politics, Business, Science, Environment, Health and Culture), and five more from the regions of the world that have waited longest. You read them. The ones that you approve go online; the build leaves out any other. They are signed "Mondovelle", and with your name only when you ask for it.
+A second scheduled task prepares four pieces a day, each for another section (World, Politics, Business, Science, Environment, Health and Culture). With the daily post about Haiti that makes five. You read them. The ones that you approve go online; the build leaves out any other. They are signed "Mondovelle", and with your name only when you ask for it.
 
 - **The rules** are in `content/news/RULES.md`. The same program checks each piece (`lib/haiti.mjs`), and `node tools/news.mjs` prepares, checks and publishes them.
 - **On the site**, the piece of the day leads its section, and **News by day** (`/news/`) lists them all.
