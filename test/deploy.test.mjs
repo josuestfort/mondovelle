@@ -38,3 +38,12 @@ test('the updater on a web host', { skip: !php && 'PHP is not installed here' },
   v.parts[0].sha256 = '0'.repeat(64); fs.writeFileSync(path.join(gh, 'version.json'), JSON.stringify(v)); rest(); r = await ask(); assert.equal(r.error, true); assert.equal(text('index.html'), 'front 3');
   assert.match(await (await fetch(site + '/update.php')).text(), /<title>Mondovelle updater/);
 });
+
+test('a site with https: the web host itself leads http there, but not the files for the certificate', () => {
+  const src = fs.readFileSync(path.join(root, 'deploy/update.php'), 'utf8'), fn = src.slice(src.indexOf('function rules()'), src.indexOf('/** What a person sees.')), d = fs.mkdtempSync(path.join(os.tmpdir(), 'mv-'));
+  const go = codes => { fs.rmSync(path.join(d, '.htaccess'), { force: true }); fs.writeFileSync(path.join(d, 't.php'), `<?php $dir = '${d}'; $SITE = 'https://mondovelle.com'; $state = ['rules' => '']; $codes = ${JSON.stringify(codes)}; function fetch($u) { global $codes; return [array_shift($codes), '']; } function put($f, $t) { return file_put_contents($f, $t) !== false; }\n${fn}\necho rules(), ' ', rules();`); return spawnSync('php', [path.join(d, 't.php')]).stdout.toString(); }, text = () => fs.readFileSync(path.join(d, '.htaccess'), 'utf8');
+  try {
+    assert.equal(go([200]), 'https https'); assert.match(text(), /HTTPS\} !=on\nRewriteCond %\{HTTP:X-Forwarded-Proto\} !=https \[NC\]\nRewriteCond %\{REQUEST_URI\} !\^\/\\\.well-known\/\nRewriteRule \^ https:\/\/mondovelle\.com%\{REQUEST_URI\} \[R=301,L\]/);
+    assert.equal(go([301, 200]), 'long long', 'the page leads to itself: without these lines, and not tried again at every call'); assert.ok(!/!=on/.test(text()));
+  } finally { fs.rmSync(d, { recursive: true }); }
+});

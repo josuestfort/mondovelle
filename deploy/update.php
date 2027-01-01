@@ -193,15 +193,25 @@ AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml text/javasc
 </IfModule>
 </IfModule>
 HT;
+    // addresses with http lead to https, except the files with which the host renews its certificate. Two conditions, because some hosts end https in front of the server: without the second one the page would lead to itself for ever
+    $plain = ['long' => $long, 'short' => $short];
+    $safe = <<<'HT'
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ SITE%{REQUEST_URI} [R=301,L]
+HT;
+    if (strpos($SITE, 'https://') === 0) $long = str_replace('RewriteRule ^(lib|src', str_replace('SITE', $SITE, $safe) . "\nRewriteRule ^(lib|src", $long);
     $file = $dir . '/.htaccess'; $old = is_file($file) ? (string) file_get_contents($file) : null;
     $rest = ltrim(preg_replace('~# BEGIN Mondovelle.*?# END Mondovelle\n?~s', '', str_replace("\r\n", "\n", (string) $old)), "\n");
-    $tries = []; foreach (['long' => $long, 'short' => $short] as $k => $b) $tries[$k] = "# BEGIN Mondovelle\n" . str_replace("\r", '', $b) . "\n# END Mondovelle\n" . ($rest === '' ? '' : "\n" . $rest);
-    foreach ($tries as $k => $new) if ($new === $old) return $k;
-    if ($state['rules'] === md5($long)) return 'none'; // this host turned them down before
+    $tries = []; foreach (($long === $plain['long'] ? [] : ['https' => $long]) + $plain as $k => $b) $tries[$k] = "# BEGIN Mondovelle\n" . str_replace("\r", '', $b) . "\n# END Mondovelle\n" . ($rest === '' ? '' : "\n" . $rest);
+    $best = key($tries); $known = $state['rules'] === md5($long); // the best lines were turned down before
+    foreach ($tries as $k => $new) if ($new === $old && ($k === $best || $known)) return $k;
+    if ($known) return 'none';
     foreach ($tries as $k => $new) {
         if (!put($file, $new)) break;
         list($code) = fetch($SITE . '/index.html?check=' . mt_rand());
-        if ($code >= 200 && $code < 500 || $code === 0 && $k === 'short') return $k; // 0: this host cannot open its own site
+        if ($k === 'https' ? $code === 200 : ($code >= 200 && $code < 500 || $code === 0 && $k === 'short')) { if ($k !== $best) $state['rules'] = md5($long); return $k; } // 0: this host cannot open its own site
     }
     if ($old === null) @unlink($file); else put($file, $old);
     $state['rules'] = md5($long); return 'none';
