@@ -2,11 +2,12 @@
 title: Fiji votes twice on February 3: on its parliament and on a whole new constitution
 desc: Candidates can sign up until Monday at noon. On the day of the election, the Pacific nation also holds its first national referendum, with one question about everything.
 section: Politics
-photo: Fiji Parliament Chambers.jpg
-caption: The chamber of the Parliament of Fiji. On February 3, voters decide who will take its 55 seats
+photo: Fiji guard.JPG
+caption: A guard on duty in Fiji
 hashtags: Fiji, Referendum, Constitution
 date: 2027-01-02 06:06
-approved: 2027-01-02 06:06
+updated: 2027-01-02 06:09
+approved: 2027-01-02 06:09
 ---
 In Fiji, an island state in the South Pacific, the time for candidates is running out. Parties and independents can hand in their names [until noon on Monday, January 4](https://fijisun.com.fj/news/nation/55-parliamentary-seats-up-for-grabs-nominations-close-january-4), at the elections office in the capital, Suva. On Wednesday, February 3, the country then votes twice. It elects the 55 members of its parliament, and it holds the first national referendum in its history. The Electoral Commission speaks of [a historic milestone](https://www.electoralcommission.org.fj/fiji-marks-historic-milestone-as-writs-issued-for-2027-general-election-and-national-referendum/).
 
